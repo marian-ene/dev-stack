@@ -12,9 +12,6 @@ roles:
   perf_issue:
     reasoning: medium
     model: inherit-session
-  hillclimb:
-    reasoning: medium
-    model: inherit-session
   judgment_prose:
     reasoning: medium
     model: inherit-session

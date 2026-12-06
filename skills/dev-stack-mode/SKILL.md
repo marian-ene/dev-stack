@@ -41,8 +41,6 @@ Choose **exactly one** playbook from the user’s request. Each playbook maps to
 
 If the ask fits none of the six, say which two playbooks are closest, ask the operator to pick one, then continue.
 
-There is no **`hillclimb`** playbook in this skill version.
-
 **Tell the operator:** “Playbook **&lt;name&gt;** — using runtime role **&lt;key&gt;**.”
 
 ## Step 4 — Apply runtime for delegation
@@ -54,11 +52,10 @@ When spawning a delegate, read **`roles.<key>`** for the role chosen in Step 3:
 | `reasoning` | Pass `low`, `medium`, or `high` when the harness supports reasoning or effort for subagents |
 | `model` | If `inherit-session`, use the **same model as the current chat**. Otherwise use the harness-specific slug in the yaml |
 
-Do not use `hillclimb` unless the operator explicitly asks for sustained metric hillclimbing.
-
 ## Step 5 — Execute
 
 - **`investigation`:** Explore, cite evidence, deliver a clear write-up. Do **not** edit application code or open a PR.
+- **`judgment`:** Enumerate options (tradeoffs, constraints), pick the better path with explicit reasoning, confirm with the operator if unclear. Do **not** implement or land changes until they ask to proceed on another playbook.
 - **`shipping`:** Focus on commit hygiene, PR description, and CI status for work already done elsewhere in the todo flow.
 - **Other playbooks:** Gather evidence, change code in child repos as needed, verify against acceptance criteria.
 

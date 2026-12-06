@@ -47,7 +47,7 @@ Do not add keys outside the locked schema.
 
 Ask the operator to set **`reasoning`** for each item. Prefer `AskQuestion` with exactly: `low`, `medium`, `high`.
 
-**Roles (one each):** `feature_refactoring`, `bug_fix`, `perf_issue`, `hillclimb`, `judgment_prose`
+**Roles (one each):** `feature_refactoring`, `bug_fix`, `perf_issue`, `judgment_prose`
 
 **Panels:** ask per list index or “same as previous” / “all medium” to avoid fatigue:
 
@@ -84,9 +84,6 @@ roles:
     reasoning: <low|medium|high>
     model: <string>
   perf_issue:
-    reasoning: <low|medium|high>
-    model: <string>
-  hillclimb:
     reasoning: <low|medium|high>
     model: <string>
   judgment_prose:
