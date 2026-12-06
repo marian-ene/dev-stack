@@ -1,78 +1,70 @@
 ---
 name: setup-dev-stack
-description: Configure dev-stack runtime for a meta-workspace. Writes .dev-stack/runtime.yaml (roles and panels). Harness-neutral. Run once when dev-stack is cloned into the meta root, or when developing the pack in this repo.
+description: Configure dev-stack runtime for a meta-workspace. Writes .dev-stack/runtime.yaml with per-role reasoning and model choices. Harness-neutral. Run after cloning dev-stack into the meta root.
 ---
 
 # Setup dev-stack
 
-Writes **`<meta-root>/.dev-stack/runtime.yaml`** in the locked schema (see Project Context `runtime-roles.yaml.md` or `examples/runtime.yaml` in this repo). Does not write IDE rules, junctions, or global config paths.
+Writes **`<meta-root>/.dev-stack/runtime.yaml`**. Skills read this file for delegate **reasoning** and **model**; SKILL defaults apply only when a role is unset.
+
+Schema: `examples/runtime.yaml` in this repo.
 
 ## User workflow
 
-1. Meta folder contains project repos and **`dev-stack/`** (clone of this content pack).
-2. Agent session **cwd / workspace root** = that meta folder.
+1. Meta folder contains project repos and **`dev-stack/`**.
+2. Workspace root = meta root.
 3. First command: **`setup-dev-stack`**.
 
-**Pack-in-place:** Workspace root is the dev-stack repo itself (`skills/setup-dev-stack/SKILL.md` exists at `./skills/...`). Meta root = workspace root; output is `./.dev-stack/runtime.yaml`.
+**Pack-in-place:** `skills/setup-dev-stack/SKILL.md` at workspace root → meta root is this repo; write `./.dev-stack/runtime.yaml`.
 
-## Step 0 — Resolve meta root and verify pack
+## Step 0 — Verify pack
 
-| Layout | Check | Meta root |
-|--------|--------|-----------|
-| Standard | `dev-stack/skills/setup-dev-stack/SKILL.md` exists | workspace root |
-| Pack-in-place | `skills/setup-dev-stack/SKILL.md` exists at workspace root | workspace root |
+| Layout | Check |
+|--------|--------|
+| Standard | `dev-stack/skills/setup-dev-stack/SKILL.md` |
+| Pack-in-place | `skills/setup-dev-stack/SKILL.md` |
 
-If neither holds, **stop:**
+If missing, stop: clone dev-stack into `./dev-stack/` or open the dev-stack repository root.
 
-`Cannot find dev-stack content pack. Clone dev-stack into <workspace>/dev-stack/ or open the dev-stack repository root.`
-
-## Step 1 — Load existing config (idempotent)
+## Step 1 — Load current state
 
 Path: `<meta-root>/.dev-stack/runtime.yaml`
 
-- If present with `version: 1`, parse `roles` and `panels` as current values for re-run.
-- If missing, use defaults below for every field.
-- If present but wrong `version`, stop and ask the operator to archive the file before re-running.
+- **`version: 1`:** treat `roles` and `panels` as current values on re-run.
+- **Missing file:** use defaults in Step 5 (all roles `reasoning: medium`, `model: inherit-session`; panels lengths 3, 2, 3).
+- **Wrong version:** stop; archive the file before re-running.
 
-**Defaults**
+Drop any role or panel key not in Step 5. There is no `hillclimb` and no `swarm_workers`.
 
-- Every role: `reasoning: medium`, `model: inherit-session`
-- `panels.no_runners`: 3 entries (same shape each)
-- `panels.no_judges`: 2 entries
-- `panels.no_reviewers`: 3 entries
+## Step 2 — Baseline reasoning and map (confirm)
 
-Do not add keys outside the locked schema.
+Adapt the setup **budget** flow to **reasoning** only (`low` | `medium` | `high`).
 
-## Step 2 — Collect reasoning (per role and panel seat)
+**(a) Ask for a baseline.** Prefer `AskQuestion`. Labels:
 
-Ask the operator to set **`reasoning`** for each item. Prefer `AskQuestion` with exactly: `low`, `medium`, `high`.
+- `high`
+- `medium` (fresh install default; matches skill defaults)
+- `low`
 
-**Roles (one each):** `feature_refactoring`, `bug_fix`, `perf_issue`, `judgment_prose`
+Name the current baseline if the yaml already encodes one (majority of roles).
 
-**Panels:** ask per list index or “same as previous” / “all medium” to avoid fatigue:
+**(b) Apply it.** Build a working table from Step 5 defaults. On re-run, keep any role or panel seat the operator previously set unless they choose to reset.
 
-- `panels.no_runners` — 3 seats
-- `panels.no_judges` — 2 seats
-- `panels.no_reviewers` — 3 seats
+- Set each **role** `reasoning` to the baseline, or keep its prior value if the operator keeps customized roles.
+- For **`judgment_prose`**, you may set reasoning one step below the baseline when baseline is `high` (prose/judgment work), if the operator agrees.
+- Each **panel** seat gets its own `reasoning`; default all seats to the baseline unless customized.
 
-On re-run, show current values and ask what to change (all vs specific roles).
+**(c) Models.** Default every role and panel seat to **`inherit-session`** (same model as the current chat). Offer once: use inherit-session everywhere? If not, ask per role and per panel seat. Accept any other string the operator types; do not validate against a vendor API.
 
-## Step 3 — Collect model (per role and panel seat)
+**(d) Show and confirm.** Show every role and every panel list (3 + 2 + 3 seats) with `reasoning` and `model`. Ask accept as-is or change specific entries.
 
-For each role and panel entry, ask for **`model`**. Default and recommended: **`inherit-session`** (same model as the current chat).
+## Step 3 — Validate
 
-- Accept any other string the operator types (harness-specific slug). **Do not** call vendor APIs to validate slugs.
-- Offer once: “use inherit-session for everything?” to skip per-seat prompts.
+Every `reasoning` must be `low`, `medium`, or `high`. Every `model` must be a non-empty string.
 
-## Step 4 — Confirm summary
+## Step 4 — Write file
 
-Show the full tree that will be written (roles + three panel lists with lengths 3, 2, 3). Ask confirm or edit.
-
-## Step 5 — Write file
-
-Create `<meta-root>/.dev-stack/` if needed.
-
-Write **`runtime.yaml`** exactly:
+Create `<meta-root>/.dev-stack/` if needed. Overwrite **`runtime.yaml`** idempotently:
 
 ```yaml
 version: 1
@@ -103,24 +95,22 @@ panels:
     - { reasoning: <...>, model: <...> }
 ```
 
-Overwrite the whole file on each successful run.
+## Step 5 — Confirm
 
-## Step 6 — Confirm
+Tell the operator the absolute path written. Re-running this skill replaces the file. Other skills load it before spawning delegates.
 
-Tell the operator:
+## Step 6 — Verification harness (optional, once)
 
-- Absolute path written
-- Other dev-stack skills should read this file before spawning delegates
-- Re-run anytime to replace the file
+If the meta workspace has no documented way to drive the real app for proof, offer once that a project verification skill may be added later. Do not invent install steps or invoke skills that are not in the pack.
 
-## Optional follow-up (do not implement unless skill exists)
+## Step 7 — Formal verification (optional, once)
 
-If the project has no behavioral verify harness, mention that a future **create-verification-skill** may be added to the pack; do not invent IDE install steps.
+If no formal verification skill exists, offer once similarly. Do not invoke missing skills.
 
 ## Errors
 
 | Situation | Message |
 |-----------|---------|
-| Pack not found | Clone `dev-stack/` under meta root or open dev-stack repo |
-| Wrong cwd (child repo only) | Open parent meta folder that contains `dev-stack/` |
-| Invalid reasoning token | Must be low, medium, or high |
+| Pack not found | Clone `dev-stack/` under meta root |
+| Invalid reasoning | Must be low, medium, or high |
+| Wrong version | Archive runtime.yaml and re-run |

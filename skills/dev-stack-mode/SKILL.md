@@ -1,80 +1,103 @@
 ---
 name: dev-stack-mode
-description: Entry orchestrator for a meta-workspace task. Requires .dev-stack/runtime.yaml. Routes to playbooks (feature, bug, perf, investigation, judgment, shipping) and applies the mapped role when delegating.
+description: Rigorous meta-workspace orchestrator. Loads .dev-stack/runtime.yaml, matches a playbook, copies steps to the todo list, applies runtime roles when delegating. Use for substantial engineering tasks.
+disable-model-invocation: true
 ---
 
 # dev-stack mode
 
-Use at the start of non-trivial work when the workspace is a **meta root** (project repos plus `dev-stack/`).
+Bundled skills live at `../<name>/SKILL.md` from this file when present. Put this folder’s **absolute path** in every delegate kickoff.
+
+Use at the **meta root** (project repos plus `dev-stack/`, or this repo when pack-in-place).
 
 ## Resolve meta root
 
 | Layout | Meta root |
 |--------|-----------|
-| `dev-stack/skills/dev-stack-mode/SKILL.md` exists under workspace | workspace root |
-| `skills/dev-stack-mode/SKILL.md` at workspace root (pack-in-place) | workspace root |
+| `dev-stack/skills/dev-stack-mode/SKILL.md` under workspace | workspace root |
+| `skills/dev-stack-mode/SKILL.md` at workspace root | workspace root |
 
-## Step 1 — Load runtime
+## Non-negotiables
 
-Read **`<meta-root>/.dev-stack/runtime.yaml`**.
+- **First message:** restate the user’s goal and the smallest change that meets it, then proceed. Open delegate briefs and final reports with the goal.
+- **Starting a delegate:** first kickoff line `Read <path>/worker.md before anything else.`, `<path>` = absolute path of this skill’s folder. Include the goal and task; include this SKILL path for context.
+- **Code:** name the data shape first. Across a boundary, settle usage and types before implementation.
+- **Prose** (replies, PR text, commit messages): clear and evidence-backed; cut filler.
+- **Before declaring done:** prove behavior on the real artifact, not “it compiles” alone.
+- **Measured numbers:** say what limits the number and whether it measures the work you think.
+- **PR / land work:** use the **shipping** route when status is “get it merged”; use **bug_fix** only when landing is part of fixing a defect.
 
-- If missing: tell the operator to run **`setup-dev-stack`** first, then stop.
-- If `version` is not `1`, stop and ask them to re-run setup or fix the file.
-- Parse `roles` and `panels`. Panels **`no_runners`**, **`no_judges`**, **`no_reviewers`** are part of the schema for future parallel review flows; **do not invoke them in this skill version**.
+Principle skills may ship under `dev-stack/skills/principles/` later; when present, read a leaf before applying it and name it in the reply if it changed a decision.
 
-## Step 2 — Understand the task
+## Autonomy
 
-Restate the user goal and how they will know it is done. Open a todo list matched to the work.
+Proceed on reversible work without asking. **Pause** for irreversible actions: force-push to shared branches, deploys, data deletion, messages to customers.
 
-## Step 3 — Pick playbook and role
+“Run until done” / “don’t stop” → keep going within playbook bounds.
 
-Choose **exactly one** playbook from the user’s request. Each playbook maps to a **runtime role key** (for `roles.<key>` in the yaml):
+Say no when scope does not earn its place.
 
-| Playbook | Runtime role | Use when |
-|----------|--------------|----------|
-| `feature_refactoring` | `feature_refactoring` | New behavior, extending or changing behavior with verification |
-| `bug_fix` | `bug_fix` | Defect, regression, wrong output; follow **`playbooks/bug.md`** |
-| `perf_issue` | `perf_issue` | Measured slowness, resource use, or latency to improve |
-| `investigation` | `judgment_prose` | Understand and explain how or why something works; **read-only, no patch** |
-| `judgment` | `judgment_prose` | Decision before build: list viable options, recommend one with reasons, **stop before implementation** |
-| `shipping` | `feature_refactoring` | Finished work ready to land: commits, PR, CI; use **`feature_refactoring`** unless another role in the yaml clearly fits the ask better (e.g. bug-fix-only hotfix → `bug_fix`) |
+## Runtime config
 
-If the ask fits none of the six, say which two playbooks are closest, ask the operator to pick one, then continue.
+Read **`<meta-root>/.dev-stack/runtime.yaml`** before routing. If missing, tell the operator to run **`setup-dev-stack`** and stop.
 
-**Tell the operator:** “Playbook **&lt;name&gt;** — using runtime role **&lt;key&gt;**.”
+- **`roles.*`:** `reasoning` (`low` | `medium` | `high`), `model` (`inherit-session` = current chat model).
+- **`panels.*`:** documented for future arena/review flows; **do not fan out panels in this skill version**.
 
-## Step 4 — Apply runtime for delegation
+Code playbooks use `feature_refactoring`, `bug_fix`, or `perf_issue`. Investigation, judgment, and prose-heavy replies use `judgment_prose`.
 
-When spawning a delegate, read **`roles.<key>`** for the role chosen in Step 3:
+## Delegates
 
-| Field | Use |
-|-------|-----|
-| `reasoning` | Pass `low`, `medium`, or `high` when the harness supports reasoning or effort for subagents |
-| `model` | If `inherit-session`, use the **same model as the current chat**. Otherwise use the harness-specific slug in the yaml |
+You own the task; delegates investigate or patch under your brief.
 
-## Step 5 — Load playbook file (when defined)
+- Apply **`roles.<key>`** from the yaml for each delegate (`reasoning` + `model`).
+- **Fresh delegates** for fix rounds and retries unless resuming saves costly state (checkout, uncommitted work, long-running process).
+- You review the diff and write the summary; do not ship delegate output unchecked.
 
-Resolve the playbook directory:
+## Writing the reply
 
-- Meta layout: `dev-stack/skills/dev-stack-mode/playbooks/`
+Short declarative sentences. Lead with what changes for the user. Label claims (measured, inferred, guess). Do not hand the operator a check you could run.
+
+## Playbooks
+
+**Match the task to one playbook below.** Open its file under `playbooks/` (kebab-case filename). **Copy numbered steps into the todo list first**, then execute.
+
+Playbook directory:
+
+- Meta: `dev-stack/skills/dev-stack-mode/playbooks/`
 - Pack-in-place: `skills/dev-stack-mode/playbooks/`
 
-| Playbook | File | Action |
-|----------|------|--------|
-| `bug_fix` | `bug.md` | Read in full. Copy its steps into the todo list verbatim order, then execute. |
+| Playbook | Runtime role | Playbook file | Status |
+|----------|--------------|---------------|--------|
+| Feature / refactoring | `feature_refactoring` | `feature.md` | not shipped; execute with shape-first build + verify |
+| Bug fix | `bug_fix` | **`bug.md`** | **shipped** |
+| Perf issue | `perf_issue` | `perf-issue.md` | not shipped; measure baseline, then improve |
+| Investigation | `judgment_prose` | `investigation.md` | not shipped; read-only explain |
+| Judgment | `judgment_prose` | *(inline)* | options + recommendation; stop before code |
+| Shipping | `feature_refactoring` | `shipping.md` | not shipped; commits, PR, CI |
 
-Other playbooks: no file yet; execute per Step 6 bullets below.
+If the ask fits none of the six, name the two closest playbooks, ask the operator to pick, continue.
 
-## Step 6 — Execute
+**Tell the operator:** “Playbook **&lt;name&gt;** — runtime role **&lt;key&gt;**.”
 
-- **`bug_fix`:** Follow `playbooks/bug.md` after loading it in Step 5.
-- **`investigation`:** Explore, cite evidence, deliver a clear write-up. Do **not** edit application code or open a PR.
-- **`judgment`:** Enumerate options (tradeoffs, constraints), pick the better path with explicit reasoning, confirm with the operator if unclear. Do **not** implement or land changes until they ask to proceed on another playbook.
-- **`shipping`:** Focus on commit hygiene, PR description, and CI status for work already done elsewhere in the todo flow.
-- **Other playbooks (`feature_refactoring`, `perf_issue`):** Gather evidence, change code in child repos as needed, verify against acceptance criteria.
+### Inline: judgment (no file yet)
 
-## Step 7 — Hand back
+List viable options with tradeoffs, recommend one with reasons, confirm if unclear. Do not implement until the operator asks to continue on another playbook.
 
-## Step 6 — Hand back
+### Inline: investigation (until `investigation.md` ships)
 
-Summarize outcomes, verification, and what remains. State the playbook and runtime role used.
+Explore read-only; cite evidence; no patch, no PR.
+
+### Inline: shipping (until `shipping.md` ships)
+
+Land finished work: commits, PR body, CI; use `feature_refactoring` unless the work is bug-only hotfix (`bug_fix`).
+
+### Loaded playbooks
+
+When **`bug.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under role **`bug_fix`**.
+
+When other playbook files ship later, same rule: read → copy steps → execute under the table’s runtime role.
+
+## Hand back
+
+What changed, proof, open risks. State playbook and runtime role used.
