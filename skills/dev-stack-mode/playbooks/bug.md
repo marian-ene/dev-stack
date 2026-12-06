@@ -4,7 +4,9 @@
 
 **You own this task.** Plan, review, verify. Delegate investigation and implementation to delegates when useful; stay in the lead. Apply `roles.bug_fix` for **model** and **reasoning** on each delegate.
 
-Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspenders changes that “might help” are hypotheses, not fixes—they do not ship. When evidence refutes a hypothesis, revert what it motivated. Ship the smallest change the evidence justifies, nothing more.
+**Stop before landing.** This playbook ends when the fix is **proven**. Do **not** commit, do **not** push, and do **not** open or update a pull request. The operator lands work separately (for example via the **shipping** route).
+
+Be scientific. Every changed line traces to runtime evidence. Belt-and-suspenders changes that “might help” are hypotheses, not fixes—they do not apply. When evidence refutes a hypothesis, revert what it motivated. Apply the smallest change the evidence justifies, nothing more.
 
 Copy the numbered steps below into the todo list in order.
 
@@ -14,12 +16,10 @@ Copy the numbered steps below into the todo list in order.
 
 3. **Plan the fix** — If the change crosses a function or module boundary, settle caller usage, types, and shape **before** editing implementation. Delegate the patch to a delegate scoped to the fix; use `roles.bug_fix` from runtime.yaml.
 
-4. **Verify on the same surface** — The original reproduction must pass. “Inconclusive” or verification on a different surface is not a pass—say so explicitly. Unit tests show branch behavior; they do not by themselves prove the user-visible bug is gone unless they encode that repro.
+4. **Apply the fix** — Implement the smallest patch at the root cause. When a **cheap local test path** exists, add or adjust a failing test first, then make it pass. Skip test-first when the test would be expensive, integration-heavy, or unclear.
 
-5. **Stage verifiable history** — Order commits so the failing reproduction (or failing test) appears before the fix in history when practical. When the bug has a **cheap local test path**, write the failing test first, then the fix. Skip test-first when the test would be expensive, integration-heavy, or unclear. Prefer small, reviewable commits that each end in a checkable state.
-
-6. **Open for review** — Open or update a pull request with a clear title and body: what broke, root cause, fix, and verification. Land only after checks you trust have run.
+5. **Verify on the same surface** — The original reproduction must pass. “Inconclusive” or verification on a different surface is not a pass—say so explicitly. Unit tests show branch behavior; they do not by themselves prove the user-visible bug is gone unless they encode that repro. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook.
 
 ## Reply
 
-State what was broken, root cause, fix, and how you verified. Paste failing-then-passing reproduction output verbatim when you have it.
+State what was broken, root cause, fix, and how you verified. Paste failing-then-passing reproduction output verbatim when you have it. Remind the operator that landing is out of scope for this playbook.
