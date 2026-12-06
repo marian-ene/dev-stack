@@ -1,6 +1,6 @@
 ---
 name: dev-stack-mode
-description: Entry orchestrator for a meta-workspace task. Requires .dev-stack/runtime.yaml. Routes to playbooks (feature, bug, perf, investigation, shipping) and applies the mapped role when delegating.
+description: Entry orchestrator for a meta-workspace task. Requires .dev-stack/runtime.yaml. Routes to playbooks (feature, bug, perf, investigation, judgment, shipping) and applies the mapped role when delegating.
 ---
 
 # dev-stack mode
@@ -36,9 +36,12 @@ Choose **exactly one** playbook from the user’s request. Each playbook maps to
 | `bug_fix` | `bug_fix` | Defect, regression, wrong output; reproduce then fix |
 | `perf_issue` | `perf_issue` | Measured slowness, resource use, or latency to improve |
 | `investigation` | `judgment_prose` | Understand and explain how or why something works; **read-only, no patch** |
+| `judgment` | `judgment_prose` | Decision before build: list viable options, recommend one with reasons, **stop before implementation** |
 | `shipping` | `feature_refactoring` | Finished work ready to land: commits, PR, CI; use **`feature_refactoring`** unless another role in the yaml clearly fits the ask better (e.g. bug-fix-only hotfix → `bug_fix`) |
 
-If the ask fits none of the five, say which two playbooks are closest, ask the operator to pick one, then continue.
+If the ask fits none of the six, say which two playbooks are closest, ask the operator to pick one, then continue.
+
+There is no **`hillclimb`** playbook in this skill version.
 
 **Tell the operator:** “Playbook **&lt;name&gt;** — using runtime role **&lt;key&gt;**.”
 
