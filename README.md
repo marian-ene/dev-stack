@@ -17,6 +17,8 @@ Portable **skills and runtime config** for rigorous agent work in a **meta-works
 
    Setup writes **`.dev-stack/runtime.yaml`** at the meta root: per-role reasoning and model choices. No IDE-specific paths.
 
+5. Run **`dev-stack-mode`** for tasks (`dev-stack/skills/dev-stack-mode/SKILL.md`).
+
 **Pack-in-place:** If you open this repository root as the workspace (developing dev-stack itself), setup writes `.dev-stack/runtime.yaml` here.
 
 ## Runtime file
