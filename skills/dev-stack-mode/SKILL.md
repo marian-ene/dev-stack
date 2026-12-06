@@ -1,6 +1,6 @@
 ---
 name: dev-stack-mode
-description: Rigorous meta-workspace orchestrator. Loads .dev-stack/runtime.yaml, matches a playbook, copies steps to the todo list, applies runtime roles when delegating. Use for substantial engineering tasks.
+description: Rigorous meta-workspace orchestrator. Loads .dev-stack/runtime.yaml and git.yaml, prepares branches, matches a playbook, applies runtime roles when delegating.
 disable-model-invocation: true
 ---
 
@@ -25,7 +25,7 @@ Use at the **meta root** (project repos plus `dev-stack/`, or this repo when pac
 - **Prose** (replies, PR text, commit messages): clear and evidence-backed; cut filler.
 - **Before declaring done:** prove behavior on the real artifact, not “it compiles” alone.
 - **Measured numbers:** say what limits the number and whether it measures the work you think.
-- **PR / land work:** use the **shipping** route when status is “get it merged”; use **bug_fix** only when landing is part of fixing a defect.
+- **PR / land work:** use the **shipping** route when status is “get it merged”. The **bug_fix** playbook never commits or opens a PR.
 
 Principle skills may ship under `dev-stack/skills/principles/` later; when present, read a leaf before applying it and name it in the reply if it changed a decision.
 
@@ -45,6 +45,30 @@ Read **`<meta-root>/.dev-stack/runtime.yaml`** before routing. If missing, tell 
 - **`panels.*`:** documented for future arena/review flows; **do not fan out panels in this skill version**.
 
 Code playbooks use `feature_refactoring`, `bug_fix`, or `perf_issue`. Investigation, judgment, and prose-heavy replies use `judgment_prose`.
+
+## Git policy (before the first edit)
+
+For playbooks **feature / refactoring**, **bug fix**, and **perf issue** only:
+
+1. Read **`<meta-root>/.dev-stack/git.yaml`**. If missing, tell the operator to run **`setup-dev-stack`** and stop.
+2. **Resolve the repo** the change belongs to: from task context, paths, or operator hint → match a key under **`repos`** (path relative to meta root). If ambiguous, **ask once** which repo.
+3. In **that repo’s directory** (not the meta root unless that is the repo), **`fetch`** from its remote.
+4. Load **`repos.<key>.trunk`** and **`repos.<key>.current_release`** for that repo only.
+5. **Choose kind** from top-level **`kinds`**:
+   - **Feature** or **perf** → `kinds.feature`.
+   - **Bug** → sprint bug on the release line → `kinds.bugfix`; production defect on trunk → `kinds.hotfix`. If unclear, **ask once**, then cut the branch.
+6. Resolve **`cut_from`** for this repo: `trunk` → that repo’s `trunk` branch name; `current_release` → that repo’s `current_release` branch name.
+7. Check out that base at its **latest** commit **in that repo**, then create the work branch using the kind’s **`branch_pattern`** (fill `{number}`, `{ticket}`, `{description}` from the task).
+8. Tell the operator: repo key, base branch, new branch name, and kind. Then run the playbook.
+
+**Investigation** and **judgment** do not require a new work branch unless the operator asks.
+
+**Shipping** (after work exists): same repo key and **`git.yaml`**. For the kind used, map each symbolic entry in **`pr_targets`** to that repo’s branch names (`trunk` → `repos.<key>.trunk`, `current_release` → `repos.<key>.current_release`). Open or update PRs to those branches in **that repo**:
+
+- **Hotfix:** that repo’s trunk **and** that repo’s current release.
+- **Bugfix / feature:** that repo’s current release unless the operator overrides.
+
+The bug playbook still must not commit, push, or open a PR; shipping owns landing.
 
 ## Delegates
 
@@ -90,7 +114,7 @@ Explore read-only; cite evidence; no patch, no PR.
 
 ### Inline: shipping (until `shipping.md` ships)
 
-Land finished work: commits, PR body, CI; use `feature_refactoring` unless the work is bug-only hotfix (`bug_fix`).
+Land finished work: commits, PR body, CI. Resolve the **same repo key** as the work, then read **`git.yaml`** **`pr_targets`** for that repo’s branch names (hotfix → that repo’s trunk + current release; sprint bugfix/feature → that repo’s current release). Use runtime role **`feature_refactoring`** unless the operator names hotfix landing explicitly.
 
 ### Loaded playbooks
 

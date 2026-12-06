@@ -1,0 +1,28 @@
+# Example shape for <meta-root>/.dev-stack/git.yaml
+# Values are project-specific; setup discovers repos and trunks, then writes git.yaml.
+
+version: 1
+kinds:
+  feature:
+    cut_from: current_release
+    pr_targets:
+      - current_release
+    branch_pattern: "feature/{ticket}-{description}"
+  bugfix:
+    cut_from: current_release
+    pr_targets:
+      - current_release
+    branch_pattern: "bugfix/{number}"
+  hotfix:
+    cut_from: trunk
+    pr_targets:
+      - trunk
+      - current_release
+    branch_pattern: "hotfix/{number}"
+repos:
+  bb-api:
+    trunk: master
+    current_release: release/26.25
+  bb-ui:
+    trunk: main
+    current_release: release/26.25

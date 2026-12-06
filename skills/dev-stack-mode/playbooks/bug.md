@@ -22,4 +22,4 @@ Copy the numbered steps below into the todo list in order.
 
 ## Reply
 
-State what was broken, root cause, fix, and how you verified. Paste failing-then-passing reproduction output verbatim when you have it. Remind the operator that landing is out of scope for this playbook.
+State what was broken, root cause, fix, and how you verified. Paste failing-then-passing reproduction output **verbatim**: first the failing run, then the passing run after the fix. If that output is missing, the playbook is not done. Remind the operator that landing is out of scope for this playbook.
