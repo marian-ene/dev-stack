@@ -40,14 +40,15 @@ Path: `<meta-root>/.dev-stack/runtime.yaml`
 - `panels.no_runners`: 3 entries (same shape each)
 - `panels.no_judges`: 2 entries
 - `panels.no_reviewers`: 3 entries
+- Role `swarm_workers`: same shape as other roles
 
-No `swarm` role. Do not add keys outside the locked schema.
+Do not add keys outside the locked schema.
 
 ## Step 2 — Collect reasoning (per role and panel seat)
 
 Ask the operator to set **`reasoning`** for each item. Prefer `AskQuestion` with exactly: `low`, `medium`, `high`.
 
-**Roles (one each):** `feature_refactoring`, `bug_fix`, `perf_issue`, `hillclimb`, `judgment_prose`
+**Roles (one each):** `feature_refactoring`, `bug_fix`, `perf_issue`, `hillclimb`, `judgment_prose`, `swarm_workers`
 
 **Panels:** ask per list index or “same as previous” / “all medium” to avoid fatigue:
 
@@ -90,6 +91,9 @@ roles:
     reasoning: <low|medium|high>
     model: <string>
   judgment_prose:
+    reasoning: <low|medium|high>
+    model: <string>
+  swarm_workers:
     reasoning: <low|medium|high>
     model: <string>
 panels:
