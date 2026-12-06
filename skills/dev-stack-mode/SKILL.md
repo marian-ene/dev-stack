@@ -1,6 +1,6 @@
 ---
 name: dev-stack-mode
-description: Entry orchestrator for a meta-workspace task. Requires .dev-stack/runtime.yaml from setup-dev-stack. Routes to feature_refactoring, bug_fix, or perf_issue and applies that role when delegating.
+description: Entry orchestrator for a meta-workspace task. Requires .dev-stack/runtime.yaml. Routes to playbooks (feature, bug, perf, investigation, shipping) and applies the mapped role when delegating.
 ---
 
 # dev-stack mode
@@ -26,37 +26,41 @@ Read **`<meta-root>/.dev-stack/runtime.yaml`**.
 
 Restate the user goal and how they will know it is done. Open a todo list matched to the work.
 
-## Step 3 — Pick playbook role
+## Step 3 — Pick playbook and role
 
-Choose **exactly one** role key from the user’s request:
+Choose **exactly one** playbook from the user’s request. Each playbook maps to a **runtime role key** (for `roles.<key>` in the yaml):
 
-| Role | Use when |
-|------|----------|
-| `feature_refactoring` | New behavior, extending or changing behavior with verification |
-| `bug_fix` | Defect, regression, wrong output; reproduce then fix |
-| `perf_issue` | Measured slowness, resource use, or latency to improve |
+| Playbook | Runtime role | Use when |
+|----------|--------------|----------|
+| `feature_refactoring` | `feature_refactoring` | New behavior, extending or changing behavior with verification |
+| `bug_fix` | `bug_fix` | Defect, regression, wrong output; reproduce then fix |
+| `perf_issue` | `perf_issue` | Measured slowness, resource use, or latency to improve |
+| `investigation` | `judgment_prose` | Understand and explain how or why something works; **read-only, no patch** |
+| `shipping` | `feature_refactoring` | Finished work ready to land: commits, PR, CI; use **`feature_refactoring`** unless another role in the yaml clearly fits the ask better (e.g. bug-fix-only hotfix → `bug_fix`) |
 
-If the ask fits none of the three, say which two roles are closest, ask the operator to pick one, then continue.
+If the ask fits none of the five, say which two playbooks are closest, ask the operator to pick one, then continue.
 
-**Tell the operator:** “Using role **&lt;key&gt;** for this task.”
+**Tell the operator:** “Playbook **&lt;name&gt;** — using runtime role **&lt;key&gt;**.”
 
 ## Step 4 — Apply runtime for delegation
 
-When spawning a delegate for work under this playbook, read **`roles.<key>`** from the yaml:
+When spawning a delegate, read **`roles.<key>`** for the role chosen in Step 3:
 
 | Field | Use |
 |-------|-----|
-| `reasoning` | Pass `low`, `medium`, or `high` to the harness when it supports a reasoning or effort level for subagents |
-| `model` | If `inherit-session`, use the **same model as the current chat** (do not name a different model). If any other string, use that harness-specific slug for the delegate |
+| `reasoning` | Pass `low`, `medium`, or `high` when the harness supports reasoning or effort for subagents |
+| `model` | If `inherit-session`, use the **same model as the current chat**. Otherwise use the harness-specific slug in the yaml |
 
-Do not use `hillclimb` or `judgment_prose` unless the operator explicitly names that kind of work; this orchestrator version only routes the three playbooks above.
+Do not use `hillclimb` unless the operator explicitly asks for sustained metric hillclimbing.
 
 ## Step 5 — Execute
 
-Work the todo list: gather evidence, change code in child repos as needed, verify against the user’s acceptance criteria. Keep replies focused on proof and outcomes.
+- **`investigation`:** Explore, cite evidence, deliver a clear write-up. Do **not** edit application code or open a PR.
+- **`shipping`:** Focus on commit hygiene, PR description, and CI status for work already done elsewhere in the todo flow.
+- **Other playbooks:** Gather evidence, change code in child repos as needed, verify against acceptance criteria.
 
-Full playbook markdown under `dev-stack/skills/dev-stack-mode/playbooks/` may be added later; until then, apply rigorous engineering judgment for the chosen role.
+Full playbook markdown under `dev-stack/skills/dev-stack-mode/playbooks/` may be added later; until then, apply rigorous judgment for the chosen playbook.
 
 ## Step 6 — Hand back
 
-Summarize what changed, what was verified, and what remains. Mention the role used.
+Summarize outcomes, verification, and what remains. State the playbook and runtime role used.
