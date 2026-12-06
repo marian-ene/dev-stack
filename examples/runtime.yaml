@@ -18,9 +18,6 @@ roles:
   judgment_prose:
     reasoning: medium
     model: inherit-session
-  swarm_workers:
-    reasoning: medium
-    model: inherit-session
 panels:
   no_runners:
     - { reasoning: medium, model: inherit-session }
