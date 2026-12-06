@@ -1,0 +1,32 @@
+# Example output shape for <meta>/.dev-stack/runtime.yaml
+# Written by setup-dev-stack. Locked schema — do not add keys without updating the schema doc.
+
+version: 1
+roles:
+  feature_refactoring:
+    reasoning: medium
+    model: inherit-session
+  bug_fix:
+    reasoning: medium
+    model: inherit-session
+  perf_issue:
+    reasoning: medium
+    model: inherit-session
+  hillclimb:
+    reasoning: medium
+    model: inherit-session
+  judgment_prose:
+    reasoning: medium
+    model: inherit-session
+panels:
+  no_runners:
+    - { reasoning: medium, model: inherit-session }
+    - { reasoning: medium, model: inherit-session }
+    - { reasoning: medium, model: inherit-session }
+  no_judges:
+    - { reasoning: medium, model: inherit-session }
+    - { reasoning: medium, model: inherit-session }
+  no_reviewers:
+    - { reasoning: medium, model: inherit-session }
+    - { reasoning: medium, model: inherit-session }
+    - { reasoning: medium, model: inherit-session }
