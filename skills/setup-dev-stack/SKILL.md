@@ -185,11 +185,11 @@ Tell the operator the absolute path of **`git.yaml`**.
 
 ## Step 7 — Verification harness (optional, once)
 
-If the meta workspace has no documented way to drive the real app for proof, offer once that a project verification skill may be added later. Do not invent install steps or invoke skills that are not in the pack.
+If the meta workspace has no documented way to drive the real app for proof, offer once that **create-verification-skill** can generate a repo-local `skills/verify-<app>/` skill when the operator wants it. Do not invent install steps or invoke skills that are not in the pack until the operator accepts.
 
-## Step 8 — Formal verification (optional, once)
+## Step 8 — Verification upkeep (optional, once)
 
-If no formal verification skill exists, offer once similarly. Do not invoke missing skills.
+If a verification skill exists but the feature map may be stale, offer once that **maintain-verification-skill** can audit it. Do not invoke missing skills.
 
 ## Errors
 

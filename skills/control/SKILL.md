@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Reproduce and verify on the surface users touch, not a proxy.
 
-- Prefer a project verification skill documented in the meta workspace when one exists.
+- Prefer a project verification skill documented in the meta workspace when one exists (`skills/verify-*/` in the target repo). When none exists, read **create-verification-skill** to add one, or **maintain-verification-skill** to audit an existing map.
 - Otherwise follow documented launch and drive steps: HTTP for APIs, CLI commands, UI flows, or scheduled jobs the project already uses to prove behavior.
 - Capture evidence the operator can inspect: command output, logs, screenshots, traces, or recordings.
 - Run it yourself before asking the operator to reproduce. Ask the operator only when you state a specific reason the surface cannot be driven yet, and only after you exhaust what you can run locally.

@@ -139,15 +139,19 @@ Playbook directory:
 | Perf issue | `perf_issue` | **`perf.md`** | **shipped** |
 | Investigation | `judgment_prose` | **`investigation.md`** | **shipped** |
 | Judgment | `judgment_prose` | **`judgment.md`** | **shipped** |
+| Prototype | `judgment_prose` | **`prototype.md`** | **shipped** |
+| Figure it out | `feature_refactoring` | **`../figure-it-out/SKILL.md`** | **shipped** |
 | Shipping *(reserved)* | `feature_refactoring` | `shipping.md` | **unused** — orchestrator must not load; operator-only |
 
-If the ask is only to land work (commit, push, PR), say landing is outside current playbooks and stop. If the ask fits none of the other routes, name the two closest playbooks (feature vs refactor when the task is structural reshape vs new behavior), ask the operator to pick, continue.
+If the ask is only to land work (commit, push, PR), say landing is outside current playbooks and stop. If the ask fits none of the other routes, consider **figure-it-out** (large migration, multi-part design, or audit trail) or **prototype** (cheap design fork before feature work); otherwise name the two closest playbooks (feature vs refactor when the task is structural reshape vs new behavior), ask the operator to pick, continue.
 
 **Tell the operator:** “Playbook **&lt;name&gt;** — runtime role **&lt;key&gt;**.”
 
 ### Loaded playbooks
 
-When **`bug.md`**, **`feature.md`**, **`refactor.md`**, **`perf.md`**, **`investigation.md`**, or **`judgment.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under the table’s runtime role.
+When **`bug.md`**, **`feature.md`**, **`refactor.md`**, **`perf.md`**, **`investigation.md`**, **`judgment.md`**, or **`prototype.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under the table’s runtime role.
+
+When **figure-it-out** applies: read **`../figure-it-out/SKILL.md`** fully, copy its phases to the todo list, then run under the table’s runtime role (including git policy for **`feature_refactoring`** when you touch product repos).
 
 When other playbook files ship later, same rule: read → copy steps → execute under the table’s runtime role.
 

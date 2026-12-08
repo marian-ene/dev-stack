@@ -10,7 +10,7 @@
 
 Copy the numbered steps below into the todo list in order.
 
-1. **Capture baseline** — Measure on the matching surface (endpoint, job, or workload the users hit). Capture a baseline trace or metric set you can reproduce. Read **principle-explain-the-number** before you trust the baseline: name what limits the number, the noise floor, and what else the measurement could be capturing.
+1. **Capture baseline** — Measure on the matching surface (endpoint, job, or workload the users hit). Capture a baseline trace or metric set you can reproduce. Read **benchmark-checklist** and **principle-explain-the-number** before you trust the baseline: name what limits the number, the noise floor, and what else the measurement could be capturing.
 
 2. **Trace and hypothesize** — Trace the code to ground hypotheses. Do not claim a performance ceiling without running it. Try the performance mantras in order, cheapest first; when an earlier mantra meets the target, stop:
    1. Don't do it — stop work whose result nothing uses.
@@ -23,7 +23,7 @@ Copy the numbered steps below into the todo list in order.
 
 3. **Implement and remeasure** — Plan the fix from the trace. If the change crosses a function or module boundary, settle caller usage, types, and shape **before** editing. Delegate or implement with a tight scope; use `roles.perf_issue` from runtime.yaml. Read **principle-sequence-verifiable-units** and apply it: one attempt, verify with measurement, then the next—in the working tree only (no commit, push, or PR). Review the diff. Capture a post-fix trace or metric set with the same procedure as the baseline.
 
-4. **Parse and compare** — Parse and compare artifacts (logs, profiles, JSON exports, sqlite diffs, or your recorded metrics). Read **principle-explain-the-number** again on the delta. “Inconclusive” or wrong-surface comparison is not a pass—say so explicitly.
+4. **Parse and compare** — Parse and compare artifacts (logs, profiles, JSON exports, sqlite diffs, or your recorded metrics). Read **benchmark-checklist** and **principle-explain-the-number** again on the delta. “Inconclusive” or wrong-surface comparison is not a pass—say so explicitly.
 
 5. **Verify improvement** — Read **principle-prove-it-works** and apply it: the post-fix measurement must show the intended improvement on the same surface and workload as the baseline. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook.
 

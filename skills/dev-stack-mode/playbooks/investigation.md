@@ -8,7 +8,7 @@
 
 Copy the numbered steps below into the todo list in order.
 
-1. **Trace the question** — Trace the code, config, and runtime paths the question is about. For motivation questions, read the **why** skill and apply it.
+1. **Trace the question** — Trace the code, config, and runtime paths the question is about. For structure, flow, placement, and “how does this work” questions, read the **how** skill and apply it. For motivation questions, read the **why** skill and apply it.
 
 2. **Throughput checkpoint** — One line only: `throughput checkpoint: n/a, read-only investigation`.
 
