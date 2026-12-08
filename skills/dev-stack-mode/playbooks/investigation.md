@@ -8,13 +8,13 @@
 
 Copy the numbered steps below into the todo list in order.
 
-1. **Trace the question** — Trace the code, config, and runtime paths the question is about. For motivation (“why was it built this way?”), use commit messages, design notes, and history in the repo—do not invoke separate harness skills.
+1. **Trace the question** — Trace the code, config, and runtime paths the question is about. For motivation questions, read the **why** skill and apply it.
 
 2. **Throughput checkpoint** — One line only: `throughput checkpoint: n/a, read-only investigation`.
 
 3. **Produce the answer** — Write the investigation output with evidence for cause and mechanism. Use **Overview**, **Key concepts**, **How it works**, **Where things live**, and **Gotchas** when explaining a system. For a decision between alternatives, use a tradeoffs table and a recommendation. Cite paths, symbols, and observations; label guesses.
 
-4. **Finish** — Lead with the conclusion the operator asked for. For “are we sure?” questions, state your judgment with reasons and push back if the premise is wrong. **Stop here**—no follow-on implementation in this playbook.
+4. **Finish** — Read the **unslop** skill and apply it to the investigation output. Lead with the conclusion the operator asked for. For “are we sure?” questions, state your judgment with reasons and push back if the premise is wrong. **Stop here**—no follow-on implementation in this playbook.
 
 ## Reply
 

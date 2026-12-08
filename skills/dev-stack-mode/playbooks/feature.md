@@ -10,7 +10,7 @@ Copy the numbered steps below into the todo list in order.
 
 1. **Trace the subsystem** — Map the affected subsystem: entry points, data flow, and files you may touch.
 
-2. **Name the shape** — If the change crosses a function or module boundary, settle caller usage, types, and organizing structure **before** implementation. Choose the data shape and how it is represented (state machine vs scattered booleans, registry vs branching, typed model vs repeated assumptions).
+2. **Name the shape** — Read the **architect** skill and apply it. Choose the data shape and how it is represented (state machine vs scattered booleans, registry vs branching, typed model vs repeated assumptions).
 
 3. **Throughput checkpoint** — Write four todo items. A dimension that genuinely does not apply (single file, no parallel work) keeps its item with `n/a: <reason>` rather than being dropped:
    - **Blocking first steps.** Gates run before parallel implementation.
