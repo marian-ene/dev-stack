@@ -4,7 +4,7 @@
 
 **You own this task.** Plan, review, verify. Delegate investigation and implementation to delegates when useful; stay in the lead. Apply `roles.bug_fix` for **model** and **reasoning** on each delegate.
 
-**Stop before landing.** This playbook ends when the fix is **proven**. Do **not** commit, do **not** push, and do **not** open or update a pull request. The operator lands work separately (for example via the **shipping** route).
+**Stop before landing.** This playbook ends when the fix is **proven**. Do **not** commit, do **not** push, and do **not** open or update a pull request. The operator lands work outside playbooks.
 
 Be scientific. Every changed line traces to runtime evidence. Belt-and-suspenders changes that “might help” are hypotheses, not fixes—they do not apply. When evidence refutes a hypothesis, revert what it motivated. Apply the smallest change the evidence justifies, nothing more.
 
@@ -22,4 +22,4 @@ Copy the numbered steps below into the todo list in order.
 
 ## Reply
 
-State what was broken, root cause, fix, and how you verified. Paste failing-then-passing reproduction output **verbatim**: first the failing run, then the passing run after the fix. If that output is missing, the playbook is not done. Remind the operator that landing is out of scope for this playbook.
+State what was broken, root cause, fix, and how you verified. Paste failing-then-passing reproduction output **verbatim**: first the failing run, then the passing run after the fix. If that output is missing, the playbook is not done. Remind the operator that landing is out of scope for all current playbooks.

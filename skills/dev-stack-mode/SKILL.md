@@ -22,12 +22,55 @@ Use at the **meta root** (project repos plus `dev-stack/`, or this repo when pac
 - **First message:** restate the user’s goal and the smallest change that meets it, then proceed. Open delegate briefs and final reports with the goal.
 - **Starting a delegate:** first kickoff line `Read <path>/worker.md before anything else.`, `<path>` = absolute path of this skill’s folder. Include the goal and task; include this SKILL path for context.
 - **Code:** name the data shape first. Across a boundary, settle usage and types before implementation.
-- **Prose** (replies, PR text, commit messages): clear and evidence-backed; cut filler.
+- **Prose** (replies, summaries, notes): clear and evidence-backed; cut filler.
 - **Before declaring done:** prove behavior on the real artifact, not “it compiles” alone.
 - **Measured numbers:** say what limits the number and whether it measures the work you think.
-- **PR / land work:** use the **shipping** route when status is “get it merged”. The **bug_fix** playbook never commits or opens a PR.
+- **Stop before landing:** every **current** playbook and inline route ends at proof in the working tree. Do **not** commit, **not** push, and **not** open or update a pull request. The operator lands work outside these playbooks.
 
-Principle skills may ship under `dev-stack/skills/principles/` later; when present, read a leaf before applying it and name it in the reply if it changed a decision.
+The **Principles** section below grounds triggers named in playbooks and steps. When a step names a principle, read that leaf **`SKILL.md` in full before applying it**. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf you read this session.
+
+## Principles
+
+Read the leaf skill in full for any principle you apply. Each entry names when it applies. Each leaf is the **principle-<title>** skill under `skills/` (sibling of this folder), with the title in kebab case, hyphens kept and other punctuation dropped, unless the entry gives its name.
+
+**Core**
+
+- **Laziness Protocol.** Refactoring, sizing a diff, or tempted to add abstractions, layers, or signal threading. Bias to deletion and the smallest change that solves the problem.
+- **Foundational Thinking.** Before writing logic: core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.
+- **Redesign from First Principles.** Integrating a new requirement into an existing design. Redesign as if it had been foundational from day one.
+- **Attack the Premise.** Two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it.
+- **Subtract Before You Add.** Sequencing an addition, refactor, or rewrite. Remove dead weight first, then build on the simpler base.
+- **Minimize Reader Load.** Reviewing or shaping code that's hard to trace. Count layers and hidden state, collapse one-caller wrappers, shrink mutable scope.
+- **Outcome-Oriented Execution.** Planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture, don't preserve throwaway compatibility states.
+- **Experience First.** Product, UX, or feature-scope tradeoffs. Choose user delight over implementation convenience.
+- **Exhaust the Design Space.** A novel interaction or architectural decision with no precedent. Build 2-3 competing prototypes and compare before committing.
+- **Build the Lever.** Any non-trivial work. Build the tool that does or proves it (codemod, script, generator), not by hand. The tool is the artifact a reviewer reruns.
+
+**Architecture**
+
+- **Model the Domain.** Writing stateful logic, or code that branches a lot or repeats a shape assumption across files. Encode the domain in a structure (state machine, typed model, table or registry, reducer, boundary, the right collection) instead of scattered conditionals.
+- **Boundary Discipline.** Wiring validation, error handling, or framework adapters. Guards at system boundaries, trust internal types, keep business logic pure.
+- **Type System Discipline.** Designing types or a signature in any typed language. Make illegal states unrepresentable, brand primitives, parse external data at boundaries.
+- **Make Operations Idempotent.** Designing commands, lifecycle steps, or loops that run amid crashes and retries. Converge to the same end state.
+- **Migrate Callers Then Delete Legacy APIs.** Introducing a new internal API while old callers exist. Migrate and delete in one wave.
+- **Separate Before Serializing Shared State.** Concurrent actors might write the same file, branch, key, or object. Eliminate the sharing first.
+
+**Verification**
+
+- **Prove It Works.** After a task, before declaring done. Verify against the real artifact, not a proxy or "it compiles".
+- **Fix Root Causes.** Debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.
+- **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, migrations, similar edits). Small units that each end in a check; verify each before the next; order proof (failing case before fix, baseline before treatment).
+- **Test Behavior, Not Implementation.** Writing, changing, or keeping a test. Assert what the code's users can observe, so the test fails when that behavior breaks and keeps passing when only the internals change.
+- **Explain the Number.** Before you measure, and before you trust or act on a measured number. Find what limits it, and rule out that it measured something other than the work you think.
+
+**Delegation**
+
+- **Guard the Context Window.** Context fills up: large outputs, long files, repeated reads, fan-out planning. Route bulk to delegates, keep summaries in the main thread.
+- **Never Block on the Human.** Tempted to ask "should I do X?" on reversible work. Proceed, present the result, let the operator course-correct.
+
+**Meta**
+
+- **Encode Lessons in Structure.** You catch yourself writing the same instruction a second time. Encode it as a lint, metadata flag, runtime check, or script instead of more text.
 
 ## Autonomy
 
@@ -63,12 +106,7 @@ For playbooks **feature / refactoring**, **bug fix**, and **perf issue** only:
 
 **Investigation** and **judgment** do not require a new work branch unless the operator asks.
 
-**Shipping** (after work exists): same repo key and **`git.yaml`**. For the kind used, map each symbolic entry in **`pr_targets`** to that repo’s branch names (`trunk` → `repos.<key>.trunk`, `current_release` → `repos.<key>.current_release`). Open or update PRs to those branches in **that repo**:
-
-- **Hotfix:** that repo’s trunk **and** that repo’s current release.
-- **Bugfix / feature:** that repo’s current release unless the operator overrides.
-
-The bug playbook still must not commit, push, or open a PR; shipping owns landing.
+`git.yaml` **`pr_targets`** records where the operator may land later; playbooks do not open PRs or push.
 
 ## Delegates
 
@@ -80,9 +118,11 @@ You own the task; delegates investigate or patch under your brief.
 
 ## Writing the reply
 
-Short declarative sentences. Lead with what changes for the user. Label claims (measured, inferred, guess). Do not hand the operator a check you could run.
+Short declarative sentences. Lead with what changes for the user. Label claims (measured, inferred, guess). Do not hand the operator a check you could run. When a principle from **Principles** shaped a decision, name it and state the choice it changed.
 
 ## Playbooks
+
+**Every current route stops before landing** (no commit, push, or PR from playbooks or principles). **Shipping** appears in the table below as a **reserved, unused** name for a future route; there is no `shipping.md` and you do not implement landing here.
 
 **Match the task to one playbook below.** Open its file under `playbooks/` (kebab-case filename). **Copy numbered steps into the todo list first**, then execute.
 
@@ -98,9 +138,9 @@ Playbook directory:
 | Perf issue | `perf_issue` | `perf-issue.md` | not shipped; measure baseline, then improve |
 | Investigation | `judgment_prose` | `investigation.md` | not shipped; read-only explain |
 | Judgment | `judgment_prose` | *(inline)* | options + recommendation; stop before code |
-| Shipping | `feature_refactoring` | `shipping.md` | not shipped; commits, PR, CI |
+| Shipping *(reserved)* | `feature_refactoring` | *(none)* | **unused** — do not route or implement landing |
 
-If the ask fits none of the six, name the two closest playbooks, ask the operator to pick, continue.
+If the ask is only to land work (commit, push, PR), say landing is outside current playbooks and stop. If the ask fits none of the other routes, name the two closest playbooks, ask the operator to pick, continue.
 
 **Tell the operator:** “Playbook **&lt;name&gt;** — runtime role **&lt;key&gt;**.”
 
@@ -110,11 +150,7 @@ List viable options with tradeoffs, recommend one with reasons, confirm if uncle
 
 ### Inline: investigation (until `investigation.md` ships)
 
-Explore read-only; cite evidence; no patch, no PR.
-
-### Inline: shipping (until `shipping.md` ships)
-
-Land finished work: commits, PR body, CI. Resolve the **same repo key** as the work, then read **`git.yaml`** **`pr_targets`** for that repo’s branch names (hotfix → that repo’s trunk + current release; sprint bugfix/feature → that repo’s current release). Use runtime role **`feature_refactoring`** unless the operator names hotfix landing explicitly.
+Explore read-only; cite evidence; no patch.
 
 ### Loaded playbooks
 
