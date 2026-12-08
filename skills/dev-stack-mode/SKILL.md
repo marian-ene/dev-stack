@@ -138,20 +138,16 @@ Playbook directory:
 | Bug fix | `bug_fix` | **`bug.md`** | **shipped** |
 | Perf issue | `perf_issue` | **`perf.md`** | **shipped** |
 | Investigation | `judgment_prose` | **`investigation.md`** | **shipped** |
-| Judgment | `judgment_prose` | *(inline)* | options + recommendation; stop before code |
+| Judgment | `judgment_prose` | **`judgment.md`** | **shipped** |
 | Shipping *(reserved)* | `feature_refactoring` | *(none)* | **unused** — do not route or implement landing |
 
 If the ask is only to land work (commit, push, PR), say landing is outside current playbooks and stop. If the ask fits none of the other routes, name the two closest playbooks (feature vs refactor when the task is structural reshape vs new behavior), ask the operator to pick, continue.
 
 **Tell the operator:** “Playbook **&lt;name&gt;** — runtime role **&lt;key&gt;**.”
 
-### Inline: judgment (no file yet)
-
-List viable options with tradeoffs, recommend one with reasons, confirm if unclear. Do not implement until the operator asks to continue on another playbook.
-
 ### Loaded playbooks
 
-When **`bug.md`**, **`feature.md`**, **`refactor.md`**, **`perf.md`**, or **`investigation.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under the table’s runtime role.
+When **`bug.md`**, **`feature.md`**, **`refactor.md`**, **`perf.md`**, **`investigation.md`**, or **`judgment.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under the table’s runtime role.
 
 When other playbook files ship later, same rule: read → copy steps → execute under the table’s runtime role.
 
