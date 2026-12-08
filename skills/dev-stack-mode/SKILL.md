@@ -91,14 +91,14 @@ Code playbooks use `feature_refactoring`, `bug_fix`, or `perf_issue`. Investigat
 
 ## Git policy (before the first edit)
 
-For playbooks **feature / refactoring**, **bug fix**, and **perf issue** only:
+For playbooks **feature**, **refactor**, **bug fix**, and **perf issue** only:
 
 1. Read **`<meta-root>/.dev-stack/git.yaml`**. If missing, tell the operator to run **`setup-dev-stack`** and stop.
 2. **Resolve the repo** the change belongs to: from task context, paths, or operator hint → match a key under **`repos`** (path relative to meta root). If ambiguous, **ask once** which repo.
 3. In **that repo’s directory** (not the meta root unless that is the repo), **`fetch`** from its remote.
 4. Load **`repos.<key>.trunk`** and **`repos.<key>.current_release`** for that repo only.
 5. **Choose kind** from top-level **`kinds`**:
-   - **Feature** or **perf** → `kinds.feature`.
+   - **Feature**, **refactor**, or **perf** → `kinds.feature`.
    - **Bug** → sprint bug on the release line → `kinds.bugfix`; production defect on trunk → `kinds.hotfix`. If unclear, **ask once**, then cut the branch.
 6. Resolve **`cut_from`** for this repo: `trunk` → that repo’s `trunk` branch name; `current_release` → that repo’s `current_release` branch name.
 7. Check out that base at its **latest** commit **in that repo**, then create the work branch using the kind’s **`branch_pattern`** (fill `{number}`, `{ticket}`, `{description}` from the task).
@@ -133,14 +133,15 @@ Playbook directory:
 
 | Playbook | Runtime role | Playbook file | Status |
 |----------|--------------|---------------|--------|
-| Feature / refactoring | `feature_refactoring` | `feature.md` | not shipped; execute with shape-first build + verify |
+| Feature | `feature_refactoring` | **`feature.md`** | **shipped** |
+| Refactor | `feature_refactoring` | **`refactor.md`** | **shipped** |
 | Bug fix | `bug_fix` | **`bug.md`** | **shipped** |
 | Perf issue | `perf_issue` | `perf-issue.md` | not shipped; measure baseline, then improve |
 | Investigation | `judgment_prose` | `investigation.md` | not shipped; read-only explain |
 | Judgment | `judgment_prose` | *(inline)* | options + recommendation; stop before code |
 | Shipping *(reserved)* | `feature_refactoring` | *(none)* | **unused** — do not route or implement landing |
 
-If the ask is only to land work (commit, push, PR), say landing is outside current playbooks and stop. If the ask fits none of the other routes, name the two closest playbooks, ask the operator to pick, continue.
+If the ask is only to land work (commit, push, PR), say landing is outside current playbooks and stop. If the ask fits none of the other routes, name the two closest playbooks (feature vs refactor when the task is structural reshape vs new behavior), ask the operator to pick, continue.
 
 **Tell the operator:** “Playbook **&lt;name&gt;** — runtime role **&lt;key&gt;**.”
 
@@ -154,7 +155,7 @@ Explore read-only; cite evidence; no patch.
 
 ### Loaded playbooks
 
-When **`bug.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under role **`bug_fix`**.
+When **`bug.md`**, **`feature.md`**, or **`refactor.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under the table’s runtime role.
 
 When other playbook files ship later, same rule: read → copy steps → execute under the table’s runtime role.
 
