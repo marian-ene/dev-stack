@@ -137,7 +137,7 @@ Playbook directory:
 | Refactor | `feature_refactoring` | **`refactor.md`** | **shipped** |
 | Bug fix | `bug_fix` | **`bug.md`** | **shipped** |
 | Perf issue | `perf_issue` | **`perf.md`** | **shipped** |
-| Investigation | `judgment_prose` | `investigation.md` | not shipped; read-only explain |
+| Investigation | `judgment_prose` | **`investigation.md`** | **shipped** |
 | Judgment | `judgment_prose` | *(inline)* | options + recommendation; stop before code |
 | Shipping *(reserved)* | `feature_refactoring` | *(none)* | **unused** — do not route or implement landing |
 
@@ -149,13 +149,9 @@ If the ask is only to land work (commit, push, PR), say landing is outside curre
 
 List viable options with tradeoffs, recommend one with reasons, confirm if unclear. Do not implement until the operator asks to continue on another playbook.
 
-### Inline: investigation (until `investigation.md` ships)
-
-Explore read-only; cite evidence; no patch.
-
 ### Loaded playbooks
 
-When **`bug.md`**, **`feature.md`**, **`refactor.md`**, or **`perf.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under the table’s runtime role.
+When **`bug.md`**, **`feature.md`**, **`refactor.md`**, **`perf.md`**, or **`investigation.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under the table’s runtime role.
 
 When other playbook files ship later, same rule: read → copy steps → execute under the table’s runtime role.
 
