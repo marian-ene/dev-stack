@@ -122,7 +122,7 @@ Short declarative sentences. Lead with what changes for the user. Label claims (
 
 ## Playbooks
 
-**Every current route stops before landing** (no commit, push, or PR from playbooks or principles). **Shipping** appears in the table below as a **reserved, unused** name for a future route; there is no `shipping.md` and you do not implement landing here.
+**Every routed playbook stops before landing** (no commit, push, or PR from bug, feature, refactor, perf, investigation, or judgment). **Shipping** is **reserved and unused** in the orchestrator: do **not** select it or load `playbooks/shipping.md` unless the operator explicitly invokes landing; the file exists for that explicit call only.
 
 **Match the task to one playbook below.** Open its file under `playbooks/` (kebab-case filename). **Copy numbered steps into the todo list first**, then execute.
 
@@ -139,7 +139,7 @@ Playbook directory:
 | Perf issue | `perf_issue` | **`perf.md`** | **shipped** |
 | Investigation | `judgment_prose` | **`investigation.md`** | **shipped** |
 | Judgment | `judgment_prose` | **`judgment.md`** | **shipped** |
-| Shipping *(reserved)* | `feature_refactoring` | *(none)* | **unused** — do not route or implement landing |
+| Shipping *(reserved)* | `feature_refactoring` | `shipping.md` | **unused** — orchestrator must not load; operator-only |
 
 If the ask is only to land work (commit, push, PR), say landing is outside current playbooks and stop. If the ask fits none of the other routes, name the two closest playbooks (feature vs refactor when the task is structural reshape vs new behavior), ask the operator to pick, continue.
 
