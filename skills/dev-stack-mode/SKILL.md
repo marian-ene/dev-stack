@@ -136,7 +136,7 @@ Playbook directory:
 | Feature | `feature_refactoring` | **`feature.md`** | **shipped** |
 | Refactor | `feature_refactoring` | **`refactor.md`** | **shipped** |
 | Bug fix | `bug_fix` | **`bug.md`** | **shipped** |
-| Perf issue | `perf_issue` | `perf-issue.md` | not shipped; measure baseline, then improve |
+| Perf issue | `perf_issue` | **`perf.md`** | **shipped** |
 | Investigation | `judgment_prose` | `investigation.md` | not shipped; read-only explain |
 | Judgment | `judgment_prose` | *(inline)* | options + recommendation; stop before code |
 | Shipping *(reserved)* | `feature_refactoring` | *(none)* | **unused** — do not route or implement landing |
@@ -155,7 +155,7 @@ Explore read-only; cite evidence; no patch.
 
 ### Loaded playbooks
 
-When **`bug.md`**, **`feature.md`**, or **`refactor.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under the table’s runtime role.
+When **`bug.md`**, **`feature.md`**, **`refactor.md`**, or **`perf.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under the table’s runtime role.
 
 When other playbook files ship later, same rule: read → copy steps → execute under the table’s runtime role.
 
