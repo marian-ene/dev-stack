@@ -10,7 +10,7 @@ Copy the numbered steps below into the todo list in order.
 
 1. **Trace the subsystem** — Map the affected subsystem: entry points, data flow, and files you may touch.
 
-2. **Name the shape** — Read the **architect** skill and apply it. Choose the data shape and how it is represented (state machine vs scattered booleans, registry vs branching, typed model vs repeated assumptions).
+2. **Name the shape (panel)** — Read the **architect** skill and apply it to frame the decision. Run **runners → judges → reviewers** per **dev-stack-mode** Panels: each runner in `panels.no_runners` proposes and optionally sketches a distinct data shape (state machine vs scattered booleans, registry vs branching, typed model vs repeated assumptions) with the smallest proof they can run; lead picks; judges in `panels.no_judges` compare runner outputs (not the implementer role’s model); reviewers in `panels.no_reviewers` hole-check the winner. **Record the chosen shape** before continuing.
 
 3. **Throughput checkpoint** — Write four todo items. A dimension that genuinely does not apply (single file, no parallel work) keeps its item with `n/a: <reason>` rather than being dropped:
    - **Blocking first steps.** Gates run before parallel implementation.

@@ -14,7 +14,7 @@ Copy the numbered steps below into the todo list in order.
 
 2. **Name the missing structure** — Read **principle-model-the-domain** and apply it. Boring code stays when the shape is already clear and local. The reshape must delete branches or invalid states, not add indirection.
 
-3. **Name the target shape** — State what the module layout, types, and call graph should be if built today. Read **principle-foundational-thinking** and **principle-redesign-from-first-principles** and apply them. If the target crosses a function or module boundary, read the **architect** skill and apply it before moves.
+3. **Name the target shape (panel)** — Read **principle-foundational-thinking**, **principle-redesign-from-first-principles**, and **architect** when the target crosses a boundary. Run **runners → judges → reviewers** per **dev-stack-mode** Panels: each runner in `panels.no_runners` proposes a distinct target layout, types, and call graph; lead picks; judges in `panels.no_judges` compare; reviewers in `panels.no_reviewers` hole-check behavior-preservation and blast radius. **Record the target shape** before moves.
 
 4. **Subtract before you add** — Delete dead code, collapse one-caller wrappers, drop redundant validators, and remove orphan references before introducing the new shape. Read **principle-subtract-before-you-add** and **principle-laziness-protocol** and apply them. A speculative cleanup that “might help” gets reverted.
 

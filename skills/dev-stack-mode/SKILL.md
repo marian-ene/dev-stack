@@ -88,10 +88,40 @@ Say no when scope does not earn its place.
 
 Read **`<meta-root>/.dev-stack/runtime.yaml`** before routing. If missing, tell the operator to run **`setup-dev-stack`** and stop.
 
-- **`roles.*`:** `reasoning` (`low` | `medium` | `high`), `model` (`inherit-session` = current chat model).
-- **`panels.*`:** documented for future arena/review flows; **do not fan out panels in this skill version**.
+- **`roles.*`:** `reasoning` (`low` | `medium` | `high`), `model` (`inherit-session` = current chat model). Apply to **implementation and investigation delegates** that are not panel judges or reviewers.
+- **`panels.*`:** `no_runners`, `no_judges`, `no_reviewers` — each a list of `{ reasoning, model }`. **Parallel panels are mandatory** wherever a playbook step names a panel (shape, fix, variant, or recommendation choice). Read the lists every time; list length is how many delegates to spawn in that phase.
 
 Code playbooks use `feature_refactoring`, `bug_fix`, or `perf_issue`. Investigation, judgment, and prose-heavy replies use `judgment_prose`.
+
+## Panels (runners → judges → reviewers)
+
+The lead coordinator owns synthesis; panel delegates do the parallel work. Playbooks that **choose or implement a shape** run all three phases unless a step says a phase is `n/a` with reason.
+
+### Runner phase — `panels.no_runners`
+
+- Spawn **one fresh delegate per entry** in `panels.no_runners`, **in parallel** when outputs do not touch the same mutable paths. When they would, isolate per **principle-separate-before-serializing-shared-state** (disjoint scratch dirs, serialized attempts with saved diffs/artifacts, or separate worktrees).
+- Each runner uses **only** that entry’s `reasoning` and `model` from `panels.no_runners[i]` for the delegate kickoff—not `roles.*` unless the playbook explicitly says the runner also mirrors the runtime role for task context (model/reasoning still come from the panel entry).
+- `inherit-session` on a panel entry means **the session model for that runner pass**; it is still a separate delegate, not the lead reusing one implementer thread.
+- Runners compete: different shapes, fixes, prototypes, or developed options per the playbook brief. Each returns a concrete deliverable (patch, plan, scratch artifact, or option write-up) plus how they verified what they could.
+- **Lead picks the winning runner output** with explicit reasons before judges run. If runners tie, say so; judges break the tie.
+
+### Judge phase — `panels.no_judges`
+
+- After runners, spawn **one fresh delegate per entry** in `panels.no_judges`.
+- Each judge uses **only** `panels.no_judges[i]` for `reasoning` and `model`. **Never** inherit the implementer or runtime role model/reasoning for judges.
+- Judges compare runner outputs (and the lead’s provisional pick). Each returns a choice with reasons. Lead reconciles to **one** selected output for the next step.
+- `inherit-session` on a judge entry is still a **separate judge pass** on the session model.
+
+### Reviewer phase — `panels.no_reviewers`
+
+- After judges, spawn **one fresh delegate per entry** in `panels.no_reviewers`.
+- Each reviewer uses **only** `panels.no_reviewers[i]` for `reasoning` and `model`. **Never** inherit the implementer or runtime role model/reasoning for reviewers.
+- Reviewers attack the chosen output for holes, missing proof, scope creep, and regressions. Lead fixes, reverts, or documents open holes before the playbook continues or hands back.
+- `inherit-session` on a reviewer entry is still a **separate reviewer pass** on the session model.
+
+### Panel reporting
+
+In the reply, name how many runners, judges, and reviewers ran, the `model`/`reasoning` per entry (or “inherit-session” labeled as session model), which output won, and what reviewers flagged.
 
 ## Git policy (before the first edit)
 
@@ -116,8 +146,9 @@ For playbooks **feature**, **refactor**, **bug fix**, and **perf issue** only:
 
 You own the task; delegates investigate or patch under your brief.
 
-- Apply **`roles.<key>`** from the yaml for each delegate (`reasoning` + `model`).
-- **Fresh delegates** for fix rounds and retries unless resuming saves costly state (checkout, uncommitted work, long-running process).
+- Apply **`roles.<key>`** from the yaml for implementation and research delegates (`reasoning` + `model`).
+- **Panel runners, judges, and reviewers** use **`panels.*` entries only**, as in **Panels** above—judges and reviewers must not reuse the implementer role’s model or reasoning.
+- **Fresh delegates** for fix rounds, panel phases, and retries unless resuming saves costly state (checkout, uncommitted work, long-running process).
 - You review the diff and write the summary; do not ship delegate output unchecked.
 
 ## Writing the reply
