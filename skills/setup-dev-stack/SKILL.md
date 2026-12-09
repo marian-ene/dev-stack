@@ -1,16 +1,19 @@
 ---
 name: setup-dev-stack
-description: Configure dev-stack for a meta-workspace. Writes .dev-stack/runtime.yaml and git.yaml. Harness-neutral. Run after cloning dev-stack into the meta root.
+description: Configure dev-stack for a meta-workspace. Writes .dev-stack/runtime.yaml, git.yaml, and project.yaml. Harness-neutral. Run after cloning dev-stack into the meta root. Points at the project brain. Does not create it.
 ---
 
 # Setup dev-stack
 
 Writes at the meta root:
 
-- **`.dev-stack/runtime.yaml`** — delegate reasoning and model per role
+- **`.dev-stack/runtime.yaml`** — planning role (reasoning high) and code roles (reasoning medium), plus panels
 - **`.dev-stack/git.yaml`** — per-repo trunk and release, shared branch/PR kinds
+- **`.dev-stack/project.yaml`** — paths to the project brain index and link journal. Does not create the brain.
 
-Schemas: `examples/runtime.yaml` and `examples/git.yaml` in this repo.
+Schemas: `examples/runtime.yaml`, `examples/git.yaml`, and `examples/project.yaml` in this repo.
+
+The brain is project data at `<meta-root>/docs/brain/README.md` when that file exists (business logic and code). The pack does not contain those pages and does not copy them from another repository.
 
 ## User workflow
 
@@ -34,32 +37,35 @@ If missing, stop: clone dev-stack into `./dev-stack/` or open the dev-stack repo
 Path: `<meta-root>/.dev-stack/runtime.yaml`
 
 - **`version: 1`:** treat `roles` and `panels` as current values on re-run.
-- **Missing file:** use defaults in Step 5 (all roles `reasoning: medium`, `model: inherit-session`; panels lengths 3, 2, 3).
+- **Missing file:** use the Step 4 defaults. `planning` is reasoning `high`. Code roles (`feature_refactoring`, `bug_fix`, `perf_issue`) and `judgment_prose` are reasoning `medium`. Every model is `inherit-session`. Panels are lengths 3, 2, and 3, reasoning `medium`.
 - **Wrong version:** stop; archive the file before re-running.
 
-Drop any role or panel key not in Step 5. There is no `hillclimb` and no `swarm_workers`.
+Drop any role or panel key not in Step 4. Add `planning` when it is missing: reasoning `high`, model `inherit-session`. There is no `hillclimb` and no `swarm_workers`.
 
 ## Step 2 — Baseline reasoning and map (confirm)
 
 Adapt the setup **budget** flow to **reasoning** only (`low` | `medium` | `high`).
 
-**(a) Ask for a baseline.** Prefer `AskQuestion`. Labels:
+**(a) Ask for a baseline for code roles and panels.** Prefer `AskQuestion`. Labels:
 
-- `high`
-- `medium` (fresh install default; matches skill defaults)
-- `low`
+- `medium` (fresh install default for implement; planning stays `high`)
+- `high` (raises code roles and panel seats; planning stays `high`)
+- `low` (lowers code roles and panel seats; planning stays `high`)
 
-Name the current baseline if the yaml already encodes one (majority of roles).
+Name the current code-role reasoning if the yaml already sets one.
 
-**(b) Apply it.** Build a working table from Step 5 defaults. On re-run, keep any role or panel seat the operator previously set unless they choose to reset.
+**(b) Apply it.** Build a working table from the Step 4 defaults. On re-run, keep any role or panel seat the operator previously set unless they choose to reset.
 
-- Set each **role** `reasoning` to the baseline, or keep its prior value if the operator keeps customized roles.
-- For **`judgment_prose`**, you may set reasoning one step below the baseline when baseline is `high` (prose/judgment work), if the operator agrees.
-- Each **panel** seat gets its own `reasoning`; default all seats to the baseline unless customized.
+- **`planning` stays `high`** unless the operator changes that role in the confirm step. Do not pull it down to the baseline.
+- Set each **code role** (`feature_refactoring`, `bug_fix`, `perf_issue`) to the baseline, or keep its prior value. The fresh default for implement is `medium`.
+- For **`judgment_prose`**, you may set reasoning one step below the baseline when baseline is `high`, if the operator agrees. Otherwise it follows the baseline. Fresh default is `medium`.
+- Each **panel** seat gets its own `reasoning`. Default all seats to the baseline unless customized. Fresh default is `medium`.
 
-**(c) Models.** Default every role and panel seat to **`inherit-session`** (same model as the current chat). Offer once: use inherit-session everywhere? If not, ask per role and per panel seat. Accept any other string the operator types; do not validate against a vendor API.
+**(c) Models.** Default every role and panel seat to **`inherit-session`** (the current chat model). Offer once: name a stronger model string for `roles.planning` than for the code roles? If the operator does not name one, leave `planning.model` as `inherit-session` and keep reasoning `high`. Accept any other string the operator types. Do not validate against a vendor API.
 
-**(d) Show and confirm.** Show every role and every panel list (3 + 2 + 3 seats) with `reasoning` and `model`. Ask accept as-is or change specific entries.
+Do **not** copy a code-role model onto `no_judges` or `no_reviewers`. Those seats stay `inherit-session` unless the operator sets them one by one. Runner seats (`no_runners`) may use the code-role model when the operator wants the variants written with that model. Otherwise runners stay `inherit-session`.
+
+**(d) Show and confirm.** Show every role and every panel list (3 runners + 2 judges + 3 reviewers) with `reasoning` and `model`. Ask accept as-is or change specific entries. Say that judges and reviewers are not the implementer.
 
 ## Step 3 — Validate
 
@@ -72,6 +78,9 @@ Create `<meta-root>/.dev-stack/` if needed. Overwrite **`runtime.yaml`** idempot
 ```yaml
 version: 1
 roles:
+  planning:
+    reasoning: high
+    model: <string>
   feature_refactoring:
     reasoning: <low|medium|high>
     model: <string>
@@ -191,6 +200,27 @@ If the meta workspace has no documented way to drive the real app for proof, off
 
 If a verification skill exists but the feature map may be stale, offer once that **maintain-verification-skill** can audit it. Do not invoke missing skills.
 
+## Step 9 — Project brain pointer
+
+Write **`<meta-root>/.dev-stack/project.yaml`**. Idempotent re-run may update it. This step records paths. It does **not** create `docs/brain/`, does not copy pages from another repository, and does not write anything inside `dev-stack/` except when pack-in-place already is the meta root (still do not create a brain there).
+
+Look for `<meta-root>/docs/brain/README.md`.
+
+- When it exists, tell the operator the brain is present (business logic and code) and record that path.
+- When it is absent, still record the conventional path. Say that full-meta project-mapping, which the operator starts on purpose, creates the index. A feature or bug run only reads the brain and does not build it.
+
+Default paths, relative to the meta root:
+
+```yaml
+version: 1
+docs_index: docs/brain/README.md
+journal: docs/brain/link-usage.json
+```
+
+If the operator names a different index or journal, accept it only when the path stays under `<meta-root>/docs/` and outside `dev-stack/`. Refuse a path inside the pack.
+
+Tell the operator the absolute path of **`project.yaml`**, whether `docs/brain/README.md` is present, and that the pack does not hold the brain.
+
 ## Errors
 
 | Situation | Message |
@@ -199,3 +229,4 @@ If a verification skill exists but the feature map may be stale, offer once that
 | Invalid reasoning | Must be low, medium, or high |
 | Wrong version | Archive runtime.yaml or git.yaml and re-run |
 | No git remote | Ask operator for trunk and release branch names manually |
+| Brain path inside the pack | Refuse. The brain stays at the meta root under `docs/` |

@@ -1,8 +1,23 @@
 # Example output shape for <meta>/.dev-stack/runtime.yaml
-# Written by setup-dev-stack. Locked schema — do not add keys without updating the schema doc.
+# Written by setup-dev-stack. Locked schema — do not add keys without updating setup-dev-stack.
+#
+# planning: stronger model, reasoning high.
+#   project-mapping, grill-reqs, to-spec, to-tasks, and the brain update after a change.
+# feature_refactoring, bug_fix, perf_issue: code roles for implement.
+#   Default reasoning stays medium. Feature implement uses feature_refactoring.
+#   Bug implement uses bug_fix.
+# no_runners: 3 seats. Each writes a variant.
+# no_judges: 2 seats. They pick. Do not copy a code-role model onto these seats.
+# no_reviewers: 3 seats. They attack the winner. Do not copy a code-role model onto these seats.
+# The leading session applies the fixes.
+# inherit-session means the current chat model. A stronger planning model is whatever
+# string the operator sets on roles.planning. This example does not name a vendor slug.
 
 version: 1
 roles:
+  planning:
+    reasoning: high
+    model: inherit-session
   feature_refactoring:
     reasoning: medium
     model: inherit-session

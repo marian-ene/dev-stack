@@ -1,6 +1,6 @@
 ---
 name: dev-stack-mode
-description: Rigorous meta-workspace orchestrator. Loads .dev-stack/runtime.yaml and git.yaml, prepares branches, matches a playbook, applies runtime roles when delegating.
+description: Rigorous meta-workspace orchestrator. Loads .dev-stack/runtime.yaml, git.yaml, and project.yaml. A feature or bug reads the project brain, grills, asks once whether to write a spec and tasks, runs the matching playbook, then updates only brain pages the change touched. Full-meta mapping is a separate operator request. Stops before commit, push, and pull request.
 disable-model-invocation: true
 ---
 
@@ -88,14 +88,20 @@ Say no when scope does not earn its place.
 
 Read **`<meta-root>/.dev-stack/runtime.yaml`** before routing. If missing, tell the operator to run **`setup-dev-stack`** and stop.
 
-- **`roles.*`:** `reasoning` (`low` | `medium` | `high`), `model` (`inherit-session` = current chat model). Apply to **implementation and investigation delegates** that are not panel judges or reviewers.
-- **`panels.*`:** `no_runners`, `no_judges`, `no_reviewers` — each a list of `{ reasoning, model }`. **Parallel panels are mandatory** wherever a playbook step names a panel (shape, fix, variant, or recommendation choice). Read the lists every time; list length is how many delegates to spawn in that phase.
+Also read **`<meta-root>/.dev-stack/project.yaml`** when it exists. `docs_index` and `journal` are paths relative to the meta root. When `project.yaml` is absent and `<meta-root>/docs/brain/README.md` exists, that file is the brain index. The brain is the project's business logic and code. Do not read or write it inside the `dev-stack/` pack, and do not copy another repository's pages. In pack-in-place, do not create `docs/brain/` in this repository.
 
-Code playbooks use `feature_refactoring`, `bug_fix`, or `perf_issue`. Investigation, judgment, and prose-heavy replies use `judgment_prose`.
+- **`roles.planning`:** reasoning `high`, and that role's model (the stronger planning model). Use it for `project-mapping`, `grill-reqs`, `to-spec`, `to-tasks`, and the brain update after a change. Do not use a code role for those skills.
+- **Code roles** `feature_refactoring`, `bug_fix`, `perf_issue`: implementation. Default reasoning is `medium`. Feature implement uses `feature_refactoring`. Bug implement uses `bug_fix`. Perf implement uses `perf_issue`.
+- **`roles.judgment_prose`:** investigation, judgment, and prose-heavy replies.
+- **`panels.*`:** `no_runners`, `no_judges`, `no_reviewers` — each a list of `{ reasoning, model }`. **Parallel panels are mandatory** wherever a playbook step names a panel (shape, fix, variant, or recommendation choice). Read the lists every time; list length is how many delegates to spawn in that phase. The shipped lists are 3 runners, 2 judges, and 3 reviewers.
+
+`inherit-session` means the current chat model. It is not a copy of another role's model.
 
 ## Panels (runners → judges → reviewers)
 
 The lead coordinator owns synthesis; panel delegates do the parallel work. Playbooks that **choose or implement a shape** run all three phases unless a step says a phase is `n/a` with reason.
+
+Shipped seats: **3 runners write variants**, **2 judges pick**, **3 reviewers attack the winner**, and the **leading session applies the fixes**. Spawn one delegate per yaml entry, so an operator who edits the lists changes the counts. Judges and reviewers never use the implementer code-role model. Do not copy `roles.feature_refactoring`, `roles.bug_fix`, or `roles.perf_issue` onto a judge or reviewer.
 
 ### Runner phase — `panels.no_runners`
 
@@ -108,15 +114,15 @@ The lead coordinator owns synthesis; panel delegates do the parallel work. Playb
 ### Judge phase — `panels.no_judges`
 
 - After runners, spawn **one fresh delegate per entry** in `panels.no_judges`.
-- Each judge uses **only** `panels.no_judges[i]` for `reasoning` and `model`. **Never** inherit the implementer or runtime role model/reasoning for judges.
+- Each judge uses **only** `panels.no_judges[i]` for `reasoning` and `model`. **Never** inherit the implementer or code-role model or reasoning for judges. Do not assign `roles.feature_refactoring.model`, `roles.bug_fix.model`, or `roles.perf_issue.model` to a judge.
 - Judges compare runner outputs (and the lead’s provisional pick). Each returns a choice with reasons. Lead reconciles to **one** selected output for the next step.
 - `inherit-session` on a judge entry is still a **separate judge pass** on the session model.
 
 ### Reviewer phase — `panels.no_reviewers`
 
 - After judges, spawn **one fresh delegate per entry** in `panels.no_reviewers`.
-- Each reviewer uses **only** `panels.no_reviewers[i]` for `reasoning` and `model`. **Never** inherit the implementer or runtime role model/reasoning for reviewers.
-- Reviewers attack the chosen output for holes, missing proof, scope creep, and regressions. Lead fixes, reverts, or documents open holes before the playbook continues or hands back.
+- Each reviewer uses **only** `panels.no_reviewers[i]` for `reasoning` and `model`. **Never** inherit the implementer or code-role model or reasoning for reviewers. Do not assign `roles.feature_refactoring.model`, `roles.bug_fix.model`, or `roles.perf_issue.model` to a reviewer.
+- Reviewers attack the chosen output for holes, missing proof, scope creep, and regressions. The **leading session applies the fixes**: it fixes, reverts, or documents open holes before the playbook continues or hands back. Applying a fix uses the playbook code role when the edit is delegated. The reviewer pass itself does not.
 - `inherit-session` on a reviewer entry is still a **separate reviewer pass** on the session model.
 
 ### Panel reporting
@@ -146,8 +152,8 @@ For playbooks **feature**, **refactor**, **bug fix**, and **perf issue** only:
 
 You own the task; delegates investigate or patch under your brief.
 
-- Apply **`roles.<key>`** from the yaml for implementation and research delegates (`reasoning` + `model`).
-- **Panel runners, judges, and reviewers** use **`panels.*` entries only**, as in **Panels** above—judges and reviewers must not reuse the implementer role’s model or reasoning.
+- Apply **`roles.planning`** to planning delegates (`project-mapping`, `grill-reqs`, `to-spec`, `to-tasks`, brain update). Apply the playbook **code role** to implementation delegates. Apply **`roles.judgment_prose`** to investigation and prose delegates.
+- **Panel runners, judges, and reviewers** use **`panels.*` entries only**, as in **Panels** above. Judges and reviewers must not reuse the implementer code role’s model or reasoning.
 - **Fresh delegates** for fix rounds, panel phases, and retries unless resuming saves costly state (checkout, uncommitted work, long-running process).
 - You review the diff and write the summary; do not ship delegate output unchecked.
 
@@ -186,18 +192,71 @@ Playbook directory:
 
 If the ask is only to land work (commit, push, PR), say landing is outside current playbooks and stop. If the ask is a multi-phase or stacked plan without implementation, open **multi-phase-plan.md**. If the ask is to resume one prior agent session or branch, open **session-pickup.md**. If the ask fits none of the other routes, consider **figure-it-out** (large migration, multi-part design, or audit trail) or **prototype** (cheap design fork before feature work); otherwise name the two closest playbooks (feature vs refactor when the task is structural reshape vs new behavior), ask the operator to pick, continue.
 
-**Tell the operator:** “Playbook **&lt;name&gt;** — runtime role **&lt;key&gt;**.”
+**Tell the operator:** “Playbook **&lt;name&gt;** — code role **&lt;key&gt;**.” For feature and bug, also say that planning uses **`roles.planning`**.
 
-### Loaded playbooks
+## Feature and bug chain
 
-When **`bug.md`**, **`feature.md`**, **`refactor.md`**, **`perf.md`**, **`investigation.md`**, **`judgment.md`**, **`prototype.md`**, **`visual-parity.md`**, **`trace-forensics.md`**, **`session-pickup.md`**, or **`multi-phase-plan.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under the table’s runtime role.
+When the matched playbook is **feature** or **bug**, one run follows the order below. Copy these steps into the todo list, then copy the playbook’s own steps, then the brain update. Do **not** load `playbooks/shipping.md`. Stop before commit, push, and pull request.
 
-When **figure-it-out** applies: read **`../figure-it-out/SKILL.md`** fully, copy its phases to the todo list, then run under the table’s runtime role (including git policy for **`feature_refactoring`** when you touch product repos).
+Other playbooks do not run this chain. If `project.yaml` `docs_index` or `<meta-root>/docs/brain/README.md` exists, read it for constraints. Do not start full-meta `project-mapping` unless the operator asks for that mode by name. A story never builds the whole brain.
 
-When **teach**, **recall**, **tdd**, **correct**, or **show-me-your-work** is named by a step or the operator, read that skill’s **`SKILL.md`** in full before applying it.
+Paths below are relative to this skill’s folder (`dev-stack-mode/`).
+
+### 1. Branch, before the first write
+
+Once the route is feature or bug and the target repo is known, run **Git policy** for that repo. Feature uses `kinds.feature`. A sprint bug uses `kinds.bugfix`. A production defect on trunk uses `kinds.hotfix`. If the bug kind is unclear, ask once. Brain and story files under `<meta-root>/docs/` are written on that branch when the meta root is the repo. When docs sit outside the child repo, write them at `<meta-root>/docs/` and still cut the code branch before the playbook edits code.
+
+### 2. Read the brain
+
+Read `<meta-root>/docs/brain/README.md` when it exists (or `docs_index` from `project.yaml`). Use it as business logic and code context. Do not run `project-mapping`. Do not create the brain. Do not start full-meta mode. If the index is missing, say so and continue from code and tests.
+
+Full-meta mapping is a separate request. The operator starts `project-mapping` full-meta mode on purpose. That mode interviews in rounds until architecture, business logic, and flows for the whole meta folder are in `docs/brain`. A feature or bug run never does that.
+
+### 3. Grill
+
+Read **`../grill-reqs/SKILL.md`** in full. Role `planning`. One change. Agree behavior, boundaries, acceptance, and the code design. Application code, tests, and configuration stay read-only. Keep that agreement. Implement uses it when spec and tasks are skipped.
+
+### 4. Spec and tasks, ask once
+
+Ask once whether to write them. One question covers both `to-spec` and `to-tasks`. Do not ask twice.
+
+- **Write them.** Role `planning`. Read **`../to-spec/SKILL.md`** and write `<meta-root>/docs/stories/<spec-name>/spec.md`, then read **`../to-tasks/SKILL.md`** and write `tasks/` in that folder. On a feature, this spec and these tasks stay the contract for the medium implement model (`feature_refactoring`).
+- **Skip them.** Write nothing. On a small bug, skipping is an expected choice. Implement, including a bug fix, follows what grill agreed.
+
+Recommend writing them on a feature. Recommend skipping them on a small bug. Accept the operator’s answer either way.
+
+### 5. Playbook
+
+Read the playbook file and copy its steps. Feature uses code role `feature_refactoring`. Bug uses code role `bug_fix`. Both default to reasoning medium. That role is the implementer model. When spec and tasks exist, implement follows them. When they were skipped, implement follows the grill agreement.
+
+The playbook step that names a panel runs **runners → judges → reviewers**: 3 runners write variants, the lead picks a provisional winner, 2 judges pick, 3 reviewers attack the winner, and the leading session applies the fixes. Judges and reviewers use only their panel entries, never the code role.
+
+**Red then Green.** Every implementation, feature or bug, writes a failing test, runs it, then makes the change that makes it pass. A feature loads `tdd-plan` and does not stop there. A bug loads `tdd`, and that cheap failing test is required. `tdd-plan` and `tdd` stay separate.
+
+Feature implement reads **`../implement/SKILL.md`**, which reads **`../tdd-plan/SKILL.md`** only to name the test, then writes that failing test and the change that makes it pass. It does not read **`../tdd/SKILL.md`**. Bug implement reads **`../tdd/SKILL.md`** and writes the cheap failing test before the fix. That test is required. It does not read `tdd-plan` or `implement`.
+
+After the code is in the tree, read **`../code-review/SKILL.md`**. That pass uses a `panels.no_reviewers` entry, not the code role. The leading session applies confirmed findings. If implement already returned that review and the leading session applied the fixes, do not review a second time.
+
+### 6. Brain pages this change touched
+
+Read **`../project-mapping/SKILL.md`** and run only the story touch update. Role `planning`. Update pages this change touched. Do not interview. Do not remap the meta folder. If the brain has no page for the change, say so and do not build one.
+
+### 7. Stop
+
+Proof stays in the working tree. Do not commit, push, or open a pull request. Shipping stays unused.
+
+## Loaded playbooks
+
+When **`bug.md`** or **`feature.md`** applies: run **Feature and bug chain** first. The chain’s playbook step reads that file, copies its steps, and runs them under the table’s code role.
+
+When **`refactor.md`**, **`perf.md`**, **`investigation.md`**, **`judgment.md`**, **`prototype.md`**, **`visual-parity.md`**, **`trace-forensics.md`**, **`session-pickup.md`**, or **`multi-phase-plan.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under the table’s runtime role. Do not run the feature and bug chain.
+
+When **figure-it-out** applies: read **`../figure-it-out/SKILL.md`** fully, copy its phases to the todo list, then run under the table’s runtime role (including git policy for **`feature_refactoring`** when you touch product repos). Do not run the feature and bug chain.
+
+When **teach**, **recall**, **tdd**, **tdd-plan**, **implement**, **code-review**, **project-mapping**, **grill-reqs**, **to-spec**, **to-tasks**, **correct**, or **show-me-your-work** is named by a step or the operator, read that skill’s **`SKILL.md`** in full before applying it. `tdd` and `tdd-plan` stay distinct.
 
 When other playbook files ship later, same rule: read → copy steps → execute under the table’s runtime role.
 
 ## Hand back
 
-What changed, proof, open risks. State playbook and runtime role used.
+What changed, proof, open risks. For feature and bug, state `roles.planning` and the code role. For any other playbook, state its runtime role.

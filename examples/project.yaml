@@ -1,0 +1,8 @@
+# Example shape for <meta>/.dev-stack/project.yaml
+# Written by setup-dev-stack. Paths are relative to the meta root.
+# The pack does not contain these pages. They are project data: business logic and code.
+# Setup records the paths. It does not create the brain.
+
+version: 1
+docs_index: docs/brain/README.md
+journal: docs/brain/link-usage.json

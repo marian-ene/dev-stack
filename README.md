@@ -15,15 +15,21 @@ Portable **skills and runtime config** for rigorous agent work in a **meta-works
 
 4. Run **`setup-dev-stack`** (slash skill or by reading `dev-stack/skills/setup-dev-stack/SKILL.md`).
 
-   Setup writes **`.dev-stack/runtime.yaml`** at the meta root: per-role reasoning and model choices. No IDE-specific paths.
+   Setup writes three files at the meta root. No IDE-specific paths.
+
+   - **`.dev-stack/runtime.yaml`** — `planning` (reasoning high, stronger model) and the code roles (default reasoning medium), plus panels: 3 runners, 2 judges, 3 reviewers.
+   - **`.dev-stack/git.yaml`** — per-repo trunk, release, and branch kinds.
+   - **`.dev-stack/project.yaml`** — pointers to `docs/brain/README.md` and the link journal. Setup does not create the brain.
 
 5. Run **`dev-stack-mode`** for tasks (`dev-stack/skills/dev-stack-mode/SKILL.md`).
 
-**Pack-in-place:** If you open this repository root as the workspace (developing dev-stack itself), setup writes `.dev-stack/runtime.yaml` here.
+   A feature or bug run reads the project brain, grills the change, and asks once whether to write a spec and tasks. It then runs the matching playbook and updates only the brain pages the change touched. It does not map the whole meta folder. Full-meta mapping is a separate request: the operator starts `project-mapping` on purpose. The run stops before commit, push, and pull request.
+
+**Pack-in-place:** If you open this repository root as the workspace (developing dev-stack itself), setup writes `.dev-stack/` here. Do not create `docs/brain/` in this repository. The brain belongs at a project meta root.
 
 ## Runtime file
 
-See [docs/runtime roles schema](https://github.com/marian-ene/dev-stack) in Project Context, or `examples/runtime.yaml` in this repo.
+See `examples/runtime.yaml` and `examples/project.yaml` in this repo.
 
 ## License
 

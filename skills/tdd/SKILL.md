@@ -1,29 +1,29 @@
 ---
 name: tdd
-description: "Use only when the user explicitly asks for TDD, a failing test, or a regression test, OR when the bug has an obvious cheap local test target. Skip when the test path is unclear, expensive, integration-heavy, or not requested."
+description: "Bug playbook test. Write the cheap failing regression test, run it, then make the change that makes it pass. Required on every bug implementation. Not tdd-plan. Do not skip the failing test."
 disable-model-invocation: true
 ---
 
 # TDD Bug Fix
 
-When fixing a bug with a clear, cheap test path, make the broken behavior executable before changing production code. The goal is a focused regression test that fails before the fix and passes after it.
+**Red then Green.** Every implementation, feature or bug, writes a failing test, runs it, then makes the change that makes it pass. A feature loads `tdd-plan` and does not stop there. A bug loads `tdd`, and that cheap failing test is required. `tdd-plan` and `tdd` stay separate.
 
-Do not force a test when it would be impractical. If the available test would require broad harness setup, brittle mocks, slow end-to-end infrastructure, production-only state, vague reproduction steps, or large unrelated fixture churn, skip adding a new test and use the closest useful verification instead.
+This skill writes the cheap failing regression test for a bug. It is not `tdd-plan`. `tdd-plan` only plans a cycle and does not edit tests. Feature implement loads `tdd-plan`, then writes its own failing test. Do not merge the two procedures.
+
+The failing test is required. Make the broken behavior executable before changing production code. Use the cheapest focused test that fails for this bug. Do not skip Red because the path is unclear, and do not reach for a broad harness, brittle mocks, slow end-to-end infrastructure, or large unrelated fixture churn.
 
 ## Workflow
 
 1. **Understand the bug.** Identify the intended behavior, current behavior, affected path, and smallest observable reproduction.
-2. **Choose the narrowest executable check.** Prefer the closest unit, component, integration, or regression test already used for that codepath. If no practical test path is obvious, do not create one from scratch just to satisfy the workflow.
+2. **Choose the narrowest executable check.** Prefer the closest unit, component, integration, or regression test already used for that codepath. The cheap failing test is required. Write it on the narrowest boundary that can fail for this bug.
 3. **Write the failing test first.** Add the smallest focused test that would have caught the bug. The test should encode intended behavior, not mirror the current implementation.
 4. **Run the new test before fixing.** Confirm it fails for the intended reason. If it passes or fails for an unrelated reason, correct the test or reproduction before editing the implementation.
 5. **Fix the bug.** Make the smallest production change that satisfies the intended behavior while preserving nearby contracts.
 6. **Rerun the regression test.** Confirm the test now passes.
 
-## If a Failing Test Is Impractical
+## Keep the test cheap
 
-Use the closest executable regression check instead: a targeted script, manual reproduction command, browser automation, snapshot comparison, log assertion, or focused integration check.
-
-Prefer no new test over a bad test. A bad test is one that mostly tests mocks, encodes current implementation details, depends on timing or unrelated global state, needs expensive infrastructure for a small fix, or would be deleted immediately after proving the fix.
+The failing test stays the cheapest check that fails for this bug. A bad test mostly tests mocks, encodes current implementation details, depends on timing or unrelated global state, or needs expensive infrastructure. Replace a bad test with a cheaper focused one. Do not skip the failing test.
 
 ## Guardrails
 
@@ -37,8 +37,7 @@ Prefer no new test over a bad test. A bad test is one that mostly tests mocks, e
 
 Report the evidence, not just the outcome:
 
-- Name the failing-before test or executable check and the failure it produced.
+- Name the failing-before test and the failure it produced.
 - Name the passing-after test run and any nearby validation performed.
-- If failing-before evidence could not be demonstrated, state why and describe the closest regression check used instead.
 
 This skill does not commit, push, or open pull requests.
