@@ -45,7 +45,7 @@ Each unit is an experiment. State the hypothesis, make the smallest change, meas
 
 ## Phase D: Keep the audit trail
 
-Keep a decision log the operator can read without the chat: a scratch markdown file under the meta workspace or a structured section in the final reply. Record hypothesis, choice, evidence, and verdict per major step. The trail plus the diff is what lets a human come back and trust the work. This phase does not imply commit, push, or pull request.
+Read **show-me-your-work** and keep the canonical TSV decision log; add a scratch note only when the operator also wants prose. Record hypothesis, choice, evidence, and verdict per major step. The trail plus the diff is what lets a human come back and trust the work. This phase does not imply commit, push, or pull request.
 
 ## Phase E: Verify and hand back
 

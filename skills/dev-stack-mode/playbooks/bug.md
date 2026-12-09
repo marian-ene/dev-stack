@@ -16,7 +16,7 @@ Copy the numbered steps below into the todo list in order.
 
 3. **Plan the fix** — If the change crosses a function or module boundary, read the **architect** skill and apply it before editing implementation. Delegate the patch to a delegate scoped to the fix; use `roles.bug_fix` from runtime.yaml.
 
-4. **Apply the fix** — Read **principle-sequence-verifiable-units** and apply it: one change, then check, in the working tree only (no commit, push, or PR). Implement the smallest patch at the root cause. When a **cheap local test path** exists, add or adjust a failing test first, then make it pass. Skip test-first when the test would be expensive, integration-heavy, or unclear.
+4. **Apply the fix** — Read **principle-sequence-verifiable-units** and apply it: one change, then check, in the working tree only (no commit, push, or PR). When the operator asked for TDD, a failing test, or a regression test, or when a **cheap local test path** exists, read the **tdd** skill and apply it before changing production code. Otherwise implement the smallest patch at the root cause.
 
 5. **Verify on the same surface** — Read **principle-prove-it-works** and apply it on this surface. The original reproduction must pass. “Inconclusive” or verification on a different surface is not a pass—say so explicitly. Unit tests show branch behavior; they do not by themselves prove the user-visible bug is gone unless they encode that repro. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook.
 

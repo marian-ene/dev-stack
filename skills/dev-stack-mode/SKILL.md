@@ -22,10 +22,14 @@ Use at the **meta root** (project repos plus `dev-stack/`, or this repo when pac
 - **First message:** restate the user’s goal and the smallest change that meets it, then proceed. Open delegate briefs and final reports with the goal.
 - **Starting a delegate:** first kickoff line `Read <path>/worker.md before anything else.`, `<path>` = absolute path of this skill’s folder. Include the goal and task; include this SKILL path for context.
 - **Code:** name the data shape first. Across a boundary, settle usage and types before implementation.
-- **Prose** (replies, summaries, notes): clear and evidence-backed; cut filler.
+- **Prose** (replies, summaries, notes): read **unslop** and apply it. Docs, RFCs, readmes, or landing text the operator asked you to draft → **technical-writing**.
 - **Before declaring done:** prove behavior on the real artifact, not “it compiles” alone.
-- **Measured numbers:** say what limits the number and whether it measures the work you think.
-- **Stop before landing:** every **current** playbook and inline route ends at proof in the working tree. Do **not** commit, **not** push, and **not** open or update a pull request. The operator lands work outside these playbooks.
+- **Measured numbers:** read **benchmark-checklist** and apply it before you trust or report the number.
+- **Long, multi-phase, or unattended work:** read **show-me-your-work** and keep a decision log.
+- **Explain plainly:** read **teach** when the operator wants to understand a change or subsystem (runs **how** and **why**).
+- **Catch up across chats:** read **recall** before starting; route one specific prior session to **session-pickup.md**.
+- **Recurring agent mistakes in the repo:** read **correct** when the operator asks to stop repeats (**principle-encode-lessons-in-structure**).
+- **Stop before landing:** every **code** playbook and routed skill ends at proof in the working tree. Do **not** commit, **not** push, and **not** open or update a pull request unless the operator explicitly invokes **shipping** or asks you to land. **multi-phase-plan.md** only writes a plan file. **trace-forensics.md**, **investigation.md**, and **teach** stay read-only or explanatory. The operator lands work outside these playbooks.
 
 The **Principles** section below grounds triggers named in playbooks and steps. When a step names a principle, read that leaf **`SKILL.md` in full before applying it**. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf you read this session.
 
@@ -122,7 +126,7 @@ Short declarative sentences. Lead with what changes for the user. Label claims (
 
 ## Playbooks
 
-**Every routed playbook stops before landing** (no commit, push, or PR from bug, feature, refactor, perf, investigation, or judgment). **Shipping** is **reserved and unused** in the orchestrator: do **not** select it or load `playbooks/shipping.md` unless the operator explicitly invokes landing; the file exists for that explicit call only.
+**Every code playbook stops before landing** (no commit, push, or PR from bug, feature, refactor, perf, visual parity, or figure-it-out execution). **Shipping** is **reserved and unused** in the orchestrator: do **not** select it or load `playbooks/shipping.md` unless the operator explicitly invokes landing; the file exists for that explicit call only.
 
 **Match the task to one playbook below.** Open its file under `playbooks/` (kebab-case filename). **Copy numbered steps into the todo list first**, then execute.
 
@@ -141,17 +145,25 @@ Playbook directory:
 | Judgment | `judgment_prose` | **`judgment.md`** | **shipped** |
 | Prototype | `judgment_prose` | **`prototype.md`** | **shipped** |
 | Figure it out | `feature_refactoring` | **`../figure-it-out/SKILL.md`** | **shipped** |
+| Visual parity | `feature_refactoring` | **`visual-parity.md`** | **shipped** |
+| Trace forensics | `judgment_prose` | **`trace-forensics.md`** | **shipped** |
+| Session pickup | `feature_refactoring` * | **`session-pickup.md`** | **shipped** |
+| Multi-phase plan | `judgment_prose` | **`multi-phase-plan.md`** | **shipped** — plan only |
 | Shipping *(reserved)* | `feature_refactoring` | `shipping.md` | **unused** — orchestrator must not load; operator-only |
 
-If the ask is only to land work (commit, push, PR), say landing is outside current playbooks and stop. If the ask fits none of the other routes, consider **figure-it-out** (large migration, multi-part design, or audit trail) or **prototype** (cheap design fork before feature work); otherwise name the two closest playbooks (feature vs refactor when the task is structural reshape vs new behavior), ask the operator to pick, continue.
+\*Session pickup uses `judgment_prose` when the remainder is read-only; use `feature_refactoring` when product repos need a work branch.
+
+If the ask is only to land work (commit, push, PR), say landing is outside current playbooks and stop. If the ask is a multi-phase or stacked plan without implementation, open **multi-phase-plan.md**. If the ask is to resume one prior agent session or branch, open **session-pickup.md**. If the ask fits none of the other routes, consider **figure-it-out** (large migration, multi-part design, or audit trail) or **prototype** (cheap design fork before feature work); otherwise name the two closest playbooks (feature vs refactor when the task is structural reshape vs new behavior), ask the operator to pick, continue.
 
 **Tell the operator:** “Playbook **&lt;name&gt;** — runtime role **&lt;key&gt;**.”
 
 ### Loaded playbooks
 
-When **`bug.md`**, **`feature.md`**, **`refactor.md`**, **`perf.md`**, **`investigation.md`**, **`judgment.md`**, or **`prototype.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under the table’s runtime role.
+When **`bug.md`**, **`feature.md`**, **`refactor.md`**, **`perf.md`**, **`investigation.md`**, **`judgment.md`**, **`prototype.md`**, **`visual-parity.md`**, **`trace-forensics.md`**, **`session-pickup.md`**, or **`multi-phase-plan.md`** applies: read it fully, copy its steps to the todo list verbatim, then run them under the table’s runtime role.
 
 When **figure-it-out** applies: read **`../figure-it-out/SKILL.md`** fully, copy its phases to the todo list, then run under the table’s runtime role (including git policy for **`feature_refactoring`** when you touch product repos).
+
+When **teach**, **recall**, **tdd**, **correct**, or **show-me-your-work** is named by a step or the operator, read that skill’s **`SKILL.md`** in full before applying it.
 
 When other playbook files ship later, same rule: read → copy steps → execute under the table’s runtime role.
 

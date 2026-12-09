@@ -6,6 +6,8 @@
 
 **Stop before code.** Do not patch, commit, push, or open a pull request. If the operator wants work done next, hand back so they can route to **feature.md**, **refactor.md**, **bug.md**, or another playbook.
 
+When the operator wants recurring agent mistakes fixed in the repo, read the **correct** skill and apply it alongside any judgment output.
+
 Copy the numbered steps below into the todo list in order.
 
 1. **Frame the decision** — Restate what must be decided, the constraints, and what “good” looks like. If the ask is vague, narrow it with one clarifying question only when you cannot proceed otherwise.
