@@ -19,13 +19,13 @@ Portable **skills and runtime config** for rigorous agent work in a **meta-works
 
    - **`.dev-stack/runtime.yaml`** — `planning` (reasoning high, stronger model) and the code roles (default reasoning medium), plus panels: 3 runners, 2 judges, 3 reviewers.
    - **`.dev-stack/git.yaml`** — per-repo trunk, release, and branch kinds.
-   - **`.dev-stack/project.yaml`** — pointers to `docs/brain/README.md` and the link journal. Setup does not create the brain.
+   - **`.dev-stack/project.yaml`** — points at `.dev-stack/brain/README.md` and the link journal. Setup does not create the brain. Stories, when a run writes them, go in `.dev-stack/stories/`. An existing `docs/brain/` may be read once. New pages are not written under `docs/`.
 
 5. Run **`dev-stack-mode`** for tasks (`dev-stack/skills/dev-stack-mode/SKILL.md`).
 
    A feature or bug run reads the project brain, grills the change, and asks once whether to write a spec and tasks. It then runs the matching playbook and updates only the brain pages the change touched. It does not map the whole meta folder. Full-meta mapping is a separate request: the operator starts `project-mapping` on purpose. The run stops before commit, push, and pull request.
 
-**Pack-in-place:** If you open this repository root as the workspace (developing dev-stack itself), setup writes `.dev-stack/` here. Do not create `docs/brain/` in this repository. The brain belongs at a project meta root.
+**Pack-in-place:** If you open this repository root as the workspace (developing dev-stack itself), do not create `.dev-stack/brain/` or `.dev-stack/stories/` here. Project pages belong at a meta root that contains this pack as `dev-stack/`.
 
 ## Runtime file
 

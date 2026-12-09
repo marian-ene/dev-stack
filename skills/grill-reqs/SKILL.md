@@ -15,13 +15,13 @@ dev-stack-mode runs this skill after reading the brain and before the optional s
 
 ## Where the brain lives
 
-The brain is project data at the meta root, not in this pack. Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. When this file is `<workspace>/skills/grill-reqs/SKILL.md` (pack-in-place), do not create `docs/brain/` in the pack.
+The brain is project data at `<meta>/.dev-stack/brain/`, not in this pack and not under `docs/`. Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. When this file is `<workspace>/skills/grill-reqs/SKILL.md` (pack-in-place), do not create `.dev-stack/brain/` or `.dev-stack/stories/` in the pack.
 
-1. Read `<meta>/.dev-stack/project.yaml` when it exists. Open `docs_index`. The journal path is `journal`.
-2. When that file is absent and `<meta>/docs/brain/README.md` exists, that file is the index and the journal is `<meta>/docs/brain/link-usage.json`.
-3. Do not copy pages from another repository. If the index is missing, say so and continue from code and tests. Do not start full-meta project-mapping. The operator starts that mode on purpose.
+1. Read `<meta>/.dev-stack/project.yaml` when it exists. `docs_index` is `.dev-stack/brain/README.md`. `journal` is `.dev-stack/brain/link-usage.json`.
+2. When `<meta>/docs/brain/README.md` already exists, read it once. Do not write under `docs/`.
+3. Do not copy pages from another repository. If `<meta>/.dev-stack/brain/README.md` is missing, say so and continue from code and tests. Do not start full-meta project-mapping. The operator starts that mode on purpose.
 
-Follow the [page contract](../project-mapping/references/page-contract.md). Story files go under `<meta>/docs/stories/`, never inside the pack.
+Follow the [page contract](../project-mapping/references/page-contract.md). Story files go under `<meta>/.dev-stack/stories/`, never inside the pack. New brain writes go only to `<meta>/.dev-stack/brain/`.
 
 ## Communicate with the developer
 
@@ -37,7 +37,7 @@ Use the user's language for the conversation. When it is a language other than E
 
 - Start from the requirements, story, or use case supplied by the developer. Use any existing acceptance criteria and constraints to frame the discussion. Identify the affected flow, the user-facing outcome where relevant, and any project workflow it touches.
 - When the developer brings a paused implementation handoff, read the task, spec, evidence, and the recorded question. Treat any partial code as work in progress. Clarify whether to retain the agreed scope, revise it, defer part of it, or drop the change. Record the developer's decision and what it changes for To Spec and To Tasks.
-- Follow the applicable repo instructions and start from `docs/brain/README.md` or the existing docs entry point if the project has yet to adopt this layout. Open the relevant flow pages, glossary entries, coding standards, or ADRs. Follow their links into code and tests to verify current behavior and constraints. Use focused code search to fill gaps where the docs are sparse.
+- Follow the applicable repo instructions and start from `<meta>/.dev-stack/brain/README.md`. If that index is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. Open the relevant flow pages, glossary entries, coding standards, or ADRs. Follow their links into code and tests to verify current behavior and constraints. Use focused code search to fill gaps where the docs are sparse.
 - If the developer prepared a scaffold to show the intended code structure, inspect the relevant folders and files, including empty files, stubs, and relevant untracked files. Use the scaffold as the starting structure for the code design discussion.
 - Surface discrepancies that affect the story, with links to the evidence. Keep current behavior, requested behavior, and open decisions distinct.
 
@@ -75,4 +75,4 @@ Before proposing the design, read [Load applicable coding practices](../code-rev
 
 ## Hand off the agreed decisions
 
-Summarize the agreed scope, clarified acceptance criteria, code design with file paths and method responsibilities, decisions and rationale, suggested verification, and any remaining blockers. Include the coding practices that shaped the design and any agreed departures. Check links in changed Markdown. Pass the existing story folder path if there is one. To Spec can use the handoff to write `<meta>/docs/stories/<spec-name>/spec.md`, and To Tasks can write the breakdown under `tasks/` in the same folder.
+Summarize the agreed scope, clarified acceptance criteria, code design with file paths and method responsibilities, decisions and rationale, suggested verification, and any remaining blockers. Include the coding practices that shaped the design and any agreed departures. Check links in changed Markdown. Pass the existing story folder path if there is one. To Spec can use the handoff to write `<meta>/.dev-stack/stories/<spec-name>/spec.md`, and To Tasks can write the breakdown under `tasks/` in the same folder.

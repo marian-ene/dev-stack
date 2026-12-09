@@ -8,11 +8,11 @@ The journal is project data. It does not live in the dev-stack pack.
 
 Resolve `<meta>` as the parent of the `dev-stack/` directory that contains the skill. When the skill file is at `<workspace>/skills/<skill>/SKILL.md` (pack-in-place), do not create a journal inside the pack. Use the meta root the operator names.
 
-1. If `<meta>/.dev-stack/project.yaml` sets `journal`, use that path, resolved from `<meta>`.
-2. Otherwise use `docs/brain/link-usage.json` relative to `<meta>`.
+1. If `<meta>/.dev-stack/project.yaml` sets `journal`, use that path, resolved from `<meta>`. The default is `.dev-stack/brain/link-usage.json`.
+2. Otherwise use `.dev-stack/brain/link-usage.json` relative to `<meta>`.
 3. Honor a path override in the active workspace instructions when it still satisfies the bounds below.
 
-The journal must stay inside that workspace's `docs/` directory, outside the `dev-stack/` pack, and outside separate child checkouts. Preserve a configured format when the workspace explicitly requires it.
+The journal must stay inside `<meta>/.dev-stack/brain/`, outside the `dev-stack/` pack directory, and outside separate child checkouts. Do not write it under `docs/`. If `docs/brain/link-usage.json` already exists, read it once when creating the new journal and leave it unchanged. Preserve a configured format when the workspace explicitly requires it.
 
 Create the parent directory on the first write. Keep new journals local and untracked. If the selected journal cannot be read or written safely, report the limitation and continue verifying links within scope. For read-only work, keep observations in the conversation.
 
@@ -28,8 +28,8 @@ Version 2 groups edges by source and then by destination. Each date map uses inv
 {
   "version": 2,
   "links": {
-    "docs/brain/flows/example-flow.md": {
-      "docs/brain/GLOSSARY.md": {"firstSeenAt":"2026-01-15T09:00:00Z","lastUsedAt":"2026-01-15T09:00:00Z","recentSeen":{"a3c4b8e2-7d11-4f26-8a9d-13b715d11e62":"2026-01-15T09:00:00Z"},"recentUsed":{"a3c4b8e2-7d11-4f26-8a9d-13b715d11e62":"2026-01-15T09:00:00Z"}}
+    ".dev-stack/brain/flows/example-flow.md": {
+      ".dev-stack/brain/GLOSSARY.md": {"firstSeenAt":"2026-01-15T09:00:00Z","lastUsedAt":"2026-01-15T09:00:00Z","recentSeen":{"a3c4b8e2-7d11-4f26-8a9d-13b715d11e62":"2026-01-15T09:00:00Z"},"recentUsed":{"a3c4b8e2-7d11-4f26-8a9d-13b715d11e62":"2026-01-15T09:00:00Z"}}
     }
   }
 }

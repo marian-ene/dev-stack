@@ -2,7 +2,7 @@
 
 **Code role:** `bug_fix` from `<meta-root>/.dev-stack/runtime.yaml`. Default reasoning is `medium`. This is the implementer model.
 
-**Planning already ran** in dev-stack-mode under `roles.planning` (reasoning high): read the brain, grill, then one ask about spec and tasks. This playbook does not map the meta folder and does not build the brain. The brain index is `project.yaml` `docs_index`, or `<meta-root>/docs/brain/README.md` when that file exists. On a small bug the operator may have skipped spec and tasks. The fix then follows what grill agreed. When spec and tasks exist, follow them.
+**Planning already ran** in dev-stack-mode under `roles.planning` (reasoning high): read the brain, grill, then one ask about spec and tasks. This playbook does not map the meta folder and does not build the brain. The brain index is `<meta-root>/.dev-stack/brain/README.md` (`project.yaml` `docs_index`). If that file is missing and `<meta-root>/docs/brain/README.md` exists, it was read once and is not a write target. Specs and tasks, when written, are under `<meta-root>/.dev-stack/stories/`. On a small bug the operator may have skipped spec and tasks. The fix then follows what grill agreed. When spec and tasks exist, follow them.
 
 **You own this task.** Plan, review, verify. Delegate investigation and implementation to delegates when useful; stay in the lead. Apply `roles.bug_fix` for **model** and **reasoning** on implementation and investigation delegates that are not panel judges or reviewers. Judges and reviewers do not use this role.
 

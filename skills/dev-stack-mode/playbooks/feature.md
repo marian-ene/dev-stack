@@ -2,7 +2,7 @@
 
 **Code role:** `feature_refactoring` from `<meta-root>/.dev-stack/runtime.yaml`. Default reasoning is `medium`. This is the implementer model.
 
-**Planning already ran** in dev-stack-mode under `roles.planning` (reasoning high): read the brain, grill, then one ask about spec and tasks. This playbook does not map the meta folder and does not build the brain. The brain index is `project.yaml` `docs_index`, or `<meta-root>/docs/brain/README.md` when that file exists. When spec and tasks were written, they are the contract for this medium model. When the operator skipped them, follow what grill agreed.
+**Planning already ran** in dev-stack-mode under `roles.planning` (reasoning high): read the brain, grill, then one ask about spec and tasks. This playbook does not map the meta folder and does not build the brain. The brain index is `<meta-root>/.dev-stack/brain/README.md` (`project.yaml` `docs_index`). If that file is missing and `<meta-root>/docs/brain/README.md` exists, it was read once and is not a write target. Specs and tasks, when written, are under `<meta-root>/.dev-stack/stories/`. When spec and tasks were written, they are the contract for this medium model. When the operator skipped them, follow what grill agreed.
 
 **You own the design.** Plan, review, verify. Delegate implementation when useful; stay in the lead. Apply `roles.feature_refactoring` for **model** and **reasoning** on implementation delegates. Judges and reviewers do not use this role.
 

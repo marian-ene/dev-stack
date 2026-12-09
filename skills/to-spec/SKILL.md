@@ -15,20 +15,20 @@ dev-stack-mode asks once whether to write this spec and the tasks. Skip this ski
 
 ## Project brain and stories
 
-Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. Read `<meta>/.dev-stack/project.yaml` when it exists and open `docs_index`. When that file is absent and `<meta>/docs/brain/README.md` exists, read it. Write the spec at `<meta>/docs/stories/`, never inside the pack. In pack-in-place, do not create `docs/` in the pack. Do not copy pages from another repository.
+Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. Read `<meta>/.dev-stack/project.yaml` when it exists and open `docs_index` (`.dev-stack/brain/README.md`). If that index is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. Write the spec at `<meta>/.dev-stack/stories/<spec-name>/spec.md`, never under `docs/` and never inside the pack. In pack-in-place, do not create `.dev-stack/stories/` in the pack. Do not copy pages from another repository. A path the developer supplies must still stay under `<meta>/.dev-stack/`.
 
 ## Gather the decisions
 
-- Use the supplied requirements, conversation, Grill Reqs handoff, or linked artifact. Use `docs/brain/` to find the relevant project docs, glossary, and ADRs. Verify current behavior and constraints against code and tests.
+- Use the supplied requirements, conversation, Grill Reqs handoff, or linked artifact. Use `<meta>/.dev-stack/brain/` to find the relevant project docs, glossary, and ADRs. Verify current behavior and constraints against code and tests.
 - Preserve the project's business terms and the developer's confirmed choices. Keep current behavior, intended behavior, and proposed options distinct. Capture unresolved decisions as open questions and say which work they block. If essential source material is unavailable, ask for that input and label any partial spec as a draft.
 - When revising a spec after an implementation pause, link the handoff and capture the confirmed scope decision and rationale. Update affected criteria and preserve IDs for unchanged behaviors. Mark a deferral or cancellation explicitly and carry forward any unresolved decision.
 - Reuse an existing verification point where it can demonstrate the outcome, such as an API contract, service boundary, or user flow. Cite the evidence and mark new verification ideas as proposed.
 
 ## Write the spec
 
-Use `<meta>/docs/stories/<spec-name>/spec.md` unless the developer supplies a different path. When creating a story folder, derive `<spec-name>` from the spec title in kebab-case. Reuse the story folder identified by the handoff or existing artifacts for the same change, even if the title is revised. Update the existing spec when rerunning in that folder.
+Use `<meta>/.dev-stack/stories/<spec-name>/spec.md` unless the developer supplies a different path under `<meta>/.dev-stack/`. When creating a story folder, derive `<spec-name>` from the spec title in kebab-case. Reuse the story folder identified by the handoff or existing artifacts for the same change, even if the title is revised. Update the existing spec when rerunning in that folder.
 
-Link relevant Draw.io diagrams from `<meta>/docs/diagrams/`. Save any Draw.io file requested with the spec in that directory.
+Link relevant Draw.io diagrams from `<meta>/.dev-stack/diagrams/`. Save any Draw.io file requested with the spec in that directory.
 
 Write for a developer or model that has the repository and this document, with no access to the conversation. Replace conversational references such as "as discussed" with the actual decision and its source.
 

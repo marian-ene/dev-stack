@@ -1,6 +1,6 @@
 ---
 name: project-mapping
-description: Map a repository and build or refresh its linked developer documentation. Full-meta mode, started by the operator, interviews in rounds until the whole meta folder is mapped into docs/brain. A story run does not use that mode. It only reads the brain and, at the end, updates pages the change touched. Proactively interview the developer to resolve gaps in intent. Does not copy another repository's pages and does not write the brain into the dev-stack pack.
+description: Map a repository and build or refresh its linked developer documentation. Full-meta mode, started by the operator, interviews in rounds until the whole meta folder is mapped into .dev-stack/brain. A story run does not use that mode. It only reads the brain and, at the end, updates pages the change touched. New writes go only to the meta folder's .dev-stack/. Proactively interview the developer to resolve gaps in intent. Does not copy another repository's pages and does not write the brain into the dev-stack pack.
 ---
 
 # Project Mapping
@@ -18,15 +18,15 @@ Two uses. Do not mix them.
 
 ## Where the brain lives
 
-The brain is project data: business logic and code. This pack does not contain it and does not copy pages from another repository.
+The brain is project data: business logic and code. It lives at `<meta>/.dev-stack/brain/`. This pack does not contain it and does not copy pages from another repository.
 
-Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. When this file is `<workspace>/skills/project-mapping/SKILL.md` (pack-in-place), do not create `docs/brain/` in the pack. Ask for the meta root that holds the project.
+Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. When this file is `<workspace>/skills/project-mapping/SKILL.md` (pack-in-place), do not create `.dev-stack/brain/` or `.dev-stack/stories/` in the pack. Ask for the meta root that holds the project.
 
-1. Read `<meta>/.dev-stack/project.yaml` when it exists. `docs_index` is the index. `journal` is the link journal. Both paths are relative to `<meta>`.
-2. When that file is absent and `<meta>/docs/brain/README.md` exists, that file is the index and the journal is `<meta>/docs/brain/link-usage.json`.
-3. Create `<meta>/docs/brain/README.md` only in full-meta mode, when the operator has started that mode and the index does not exist yet. A story run does not create the brain.
+1. Read `<meta>/.dev-stack/project.yaml` when it exists. `docs_index` is `.dev-stack/brain/README.md`. `journal` is `.dev-stack/brain/link-usage.json`. Both paths are relative to `<meta>`.
+2. When `<meta>/docs/brain/README.md` already exists, read it once for context. Do not write under `docs/`.
+3. Create `<meta>/.dev-stack/brain/README.md` only in full-meta mode, when the operator has started that mode and that index does not exist yet. A story run does not create the brain.
 
-Refuse a `docs_index` or journal path that points inside `dev-stack/`. Follow [page contract](references/page-contract.md) on every page you create or update.
+`runtime.yaml`, `git.yaml`, and `project.yaml` stay in `<meta>/.dev-stack/`. Stories go in `<meta>/.dev-stack/stories/`. Refuse a `docs_index` or journal path inside the `dev-stack/` pack directory, and refuse one under `docs/`. Follow [page contract](references/page-contract.md) on every page you create or update.
 
 ## Communicate with the developer
 
@@ -42,7 +42,7 @@ Use the user's language for the conversation. When it is a language other than E
 
 Use this mode only when the operator starts it on purpose: they ask to map the meta folder, the project, or the whole brain. A feature or bug story must not start it.
 
-Map the whole `<meta>` folder into `<meta>/docs/brain/`: architecture, business logic, and flows. Include every major component, shared module, and external integration that affects the architecture. Begin at the meta root.
+Map the whole `<meta>` folder into `<meta>/.dev-stack/brain/`: architecture, business logic, and flows. Include every major component, shared module, and external integration that affects the architecture. Begin at the meta root.
 
 Interview in rounds, using the session rules below, until that coverage is in the brain or the operator says stop. Do not treat one component as a finished map of the meta folder. After each round, name what is mapped and the next unmapped area. When work remains, the next round is the default offer. Stop a round when the operator asks, and save the continuation note. On a later invocation of this same mode, resume from that note until the meta folder is mapped.
 
@@ -50,7 +50,7 @@ A named component or flow is not full-meta mode. It narrows the scope to that co
 
 ## Story touch update
 
-A feature or bug run does not build the brain. It reads `<meta>/docs/brain/README.md` when that index exists. At the end, dev-stack-mode may ask for a touch update: limit the pass to the pages that change edited and the code that change edited. Update observed behavior on those pages. Do not interview. Do not open a repository-wide pass. Do not create the index or fill in unmapped areas. If the brain has no page for the change, say so and leave the brain unbuilt.
+A feature or bug run does not build the brain. It reads `<meta>/.dev-stack/brain/README.md` when that index exists. If that file is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. At the end, dev-stack-mode may ask for a touch update: limit the pass to the pages that change edited and the code that change edited. Write those updates only under `<meta>/.dev-stack/brain/`. Do not interview. Do not open a repository-wide pass. Do not create the index or fill in unmapped areas. If the brain has no page for the change, say so and leave the brain unbuilt.
 
 ## Choose the scope
 
@@ -58,7 +58,7 @@ A request to reconcile recent changes uses the sync workflow below. Full-meta mo
 
 ## Discover and map the project
 
-1. Read the applicable repository instructions and start from `docs/brain/README.md` or the existing docs entry point if the project has yet to adopt this layout. Survey the components and entry points in scope, how they fit together, and the data, contracts, or dependencies they share.
+1. Read the applicable repository instructions and start from `<meta>/.dev-stack/brain/README.md`. If that index is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. Survey the components and entry points in scope, how they fit together, and the data, contracts, or dependencies they share.
 2. Identify the main business flows and user journeys and trace representative ones through the relevant screens, code, tests, or configuration. Record the trigger, rules, handoffs, and outcome. Link consequential claims to files and name the relevant symbols or test scenarios. In a broad review, give each major component a place in the map and identify which flows have been traced in depth.
 3. Build or refresh the linked Markdown documentation as you go. Create or update a short entry point and an architecture map with the verified relationships. Add flow pages, glossary entries, coding standards, and decisions as the evidence and discussion warrant. Keep visible which findings describe observed behavior, which reflect confirmed intent, and which questions remain open.
 
@@ -99,14 +99,14 @@ Read [link usage and review](references/link-usage.md) when working with project
 
 ## Build and maintain the documentation
 
-Keep the linked project documentation in `<meta>/docs/brain/`. Start with a short `docs/brain/README.md` linking to the first useful page. Add pages as evidence and scope warrant:
+Keep the linked project documentation in `<meta>/.dev-stack/brain/`. Start with a short `README.md` there linking to the first useful page. Add pages as evidence and scope warrant:
 
-- An architecture overview and pages under `docs/brain/flows/` for system behavior, user journeys, and project workflows. Link to the screens, code, tests, or project instructions that support the account.
-- `docs/brain/GLOSSARY.md` for verified or developer-confirmed domain terms.
-- `docs/brain/CODING_STANDARDS.md` for established team conventions for the codebase that require judgment. Treat repeated patterns in code as candidates until a documented rule or the developer confirms them. Link to automated checks for existing mechanical rules.
-- `docs/brain/adr/` for confirmed consequential decisions and their rationale. Preserve the distinction between an observed design and a decision whose rationale is known.
+- An architecture overview and pages under `.dev-stack/brain/flows/` for system behavior, user journeys, and project workflows. Link to the screens, code, tests, or project instructions that support the account.
+- `.dev-stack/brain/GLOSSARY.md` for verified or developer-confirmed domain terms.
+- `.dev-stack/brain/CODING_STANDARDS.md` for established team conventions for the codebase that require judgment. Treat repeated patterns in code as candidates until a documented rule or the developer confirms them. Link to automated checks for existing mechanical rules.
+- `.dev-stack/brain/adr/` for confirmed consequential decisions and their rationale. Preserve the distinction between an observed design and a decision whose rationale is known.
 
-Use `docs/stories/<spec-name>/` under `<meta>` to locate specs and tasks that provide context for a page. Save requested Draw.io files in `docs/diagrams/` and link to them from the relevant project or story pages.
+Use `.dev-stack/stories/<spec-name>/` under `<meta>` to locate specs and tasks that provide context for a page. Save requested Draw.io files in `<meta>/.dev-stack/diagrams/` and link to them from the relevant project or story pages. Do not write these files under `docs/` or inside the pack.
 
 Update the page that already owns a topic. Use descriptive relative links between related pages and to relevant source files. On repeat runs, recheck the pages touched by the exploration, repair broken links, and consolidate duplicates when the surviving path preserves useful context. Use low relevance as a reason to review a page and evidence of redundancy or supersession to decide what to retire.
 

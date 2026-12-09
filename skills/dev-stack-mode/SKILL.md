@@ -88,7 +88,7 @@ Say no when scope does not earn its place.
 
 Read **`<meta-root>/.dev-stack/runtime.yaml`** before routing. If missing, tell the operator to run **`setup-dev-stack`** and stop.
 
-Also read **`<meta-root>/.dev-stack/project.yaml`** when it exists. `docs_index` and `journal` are paths relative to the meta root. When `project.yaml` is absent and `<meta-root>/docs/brain/README.md` exists, that file is the brain index. The brain is the project's business logic and code. Do not read or write it inside the `dev-stack/` pack, and do not copy another repository's pages. In pack-in-place, do not create `docs/brain/` in this repository.
+Also read **`<meta-root>/.dev-stack/project.yaml`** when it exists. `docs_index` is `.dev-stack/brain/README.md`. `journal` is `.dev-stack/brain/link-usage.json`. Both are relative to the meta root. The brain is the project's business logic and code, under `<meta-root>/.dev-stack/brain/`. Stories are `<meta-root>/.dev-stack/stories/<name>/`. `runtime.yaml`, `git.yaml`, and `project.yaml` stay in `<meta-root>/.dev-stack/`. If `<meta-root>/docs/brain/README.md` already exists, read it once and do not write under `docs/`. New writes go only to `<meta-root>/.dev-stack/brain/`. Do not write project pages inside the `dev-stack/` pack, and do not copy another repository's pages. In pack-in-place, do not create `.dev-stack/brain/` or `.dev-stack/stories/` in this repository.
 
 - **`roles.planning`:** reasoning `high`, and that role's model (the stronger planning model). Use it for `project-mapping`, `grill-reqs`, `to-spec`, `to-tasks`, and the brain update after a change. Do not use a code role for those skills.
 - **Code roles** `feature_refactoring`, `bug_fix`, `perf_issue`: implementation. Default reasoning is `medium`. Feature implement uses `feature_refactoring`. Bug implement uses `bug_fix`. Perf implement uses `perf_issue`.
@@ -198,19 +198,19 @@ If the ask is only to land work (commit, push, PR), say landing is outside curre
 
 When the matched playbook is **feature** or **bug**, one run follows the order below. Copy these steps into the todo list, then copy the playbook’s own steps, then the brain update. Do **not** load `playbooks/shipping.md`. Stop before commit, push, and pull request.
 
-Other playbooks do not run this chain. If `project.yaml` `docs_index` or `<meta-root>/docs/brain/README.md` exists, read it for constraints. Do not start full-meta `project-mapping` unless the operator asks for that mode by name. A story never builds the whole brain.
+Other playbooks do not run this chain. Read `<meta-root>/.dev-stack/brain/README.md` when it exists. If it is missing and `<meta-root>/docs/brain/README.md` exists, read that old index once and do not write to it. Do not start full-meta `project-mapping` unless the operator asks for that mode by name. A story never builds the whole brain.
 
 Paths below are relative to this skill’s folder (`dev-stack-mode/`).
 
 ### 1. Branch, before the first write
 
-Once the route is feature or bug and the target repo is known, run **Git policy** for that repo. Feature uses `kinds.feature`. A sprint bug uses `kinds.bugfix`. A production defect on trunk uses `kinds.hotfix`. If the bug kind is unclear, ask once. Brain and story files under `<meta-root>/docs/` are written on that branch when the meta root is the repo. When docs sit outside the child repo, write them at `<meta-root>/docs/` and still cut the code branch before the playbook edits code.
+Once the route is feature or bug and the target repo is known, run **Git policy** for that repo. Feature uses `kinds.feature`. A sprint bug uses `kinds.bugfix`. A production defect on trunk uses `kinds.hotfix`. If the bug kind is unclear, ask once. Brain and story files under `<meta-root>/.dev-stack/` are written on that branch when the meta root is the repo. When those files sit outside the child repo, write them at `<meta-root>/.dev-stack/` and still cut the code branch before the playbook edits code. Do not write them under `docs/` or inside the pack.
 
 ### 2. Read the brain
 
-Read `<meta-root>/docs/brain/README.md` when it exists (or `docs_index` from `project.yaml`). Use it as business logic and code context. Do not run `project-mapping`. Do not create the brain. Do not start full-meta mode. If the index is missing, say so and continue from code and tests.
+Read `<meta-root>/.dev-stack/brain/README.md` (`docs_index` in `project.yaml`). Use it as business logic and code context. If that file is missing and `<meta-root>/docs/brain/README.md` exists, read the old index once and do not write to it. Do not run `project-mapping`. Do not create the brain. Do not start full-meta mode. If neither index exists, say so and continue from code and tests.
 
-Full-meta mapping is a separate request. The operator starts `project-mapping` full-meta mode on purpose. That mode interviews in rounds until architecture, business logic, and flows for the whole meta folder are in `docs/brain`. A feature or bug run never does that.
+Full-meta mapping is a separate request. The operator starts `project-mapping` full-meta mode on purpose. That mode interviews in rounds until architecture, business logic, and flows for the whole meta folder are in `<meta-root>/.dev-stack/brain/`. A feature or bug run never does that.
 
 ### 3. Grill
 
@@ -220,7 +220,7 @@ Read **`../grill-reqs/SKILL.md`** in full. Role `planning`. One change. Agree be
 
 Ask once whether to write them. One question covers both `to-spec` and `to-tasks`. Do not ask twice.
 
-- **Write them.** Role `planning`. Read **`../to-spec/SKILL.md`** and write `<meta-root>/docs/stories/<spec-name>/spec.md`, then read **`../to-tasks/SKILL.md`** and write `tasks/` in that folder. On a feature, this spec and these tasks stay the contract for the medium implement model (`feature_refactoring`).
+- **Write them.** Role `planning`. Read **`../to-spec/SKILL.md`** and write `<meta-root>/.dev-stack/stories/<spec-name>/spec.md`, then read **`../to-tasks/SKILL.md`** and write `tasks/` in that folder. On a feature, this spec and these tasks stay the contract for the medium implement model (`feature_refactoring`). Do not write them under `docs/` or inside the pack.
 - **Skip them.** Write nothing. On a small bug, skipping is an expected choice. Implement, including a bug fix, follows what grill agreed.
 
 Recommend writing them on a feature. Recommend skipping them on a small bug. Accept the operator’s answer either way.

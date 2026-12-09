@@ -9,11 +9,11 @@ Writes at the meta root:
 
 - **`.dev-stack/runtime.yaml`** — planning role (reasoning high) and code roles (reasoning medium), plus panels
 - **`.dev-stack/git.yaml`** — per-repo trunk and release, shared branch/PR kinds
-- **`.dev-stack/project.yaml`** — paths to the project brain index and link journal. Does not create the brain.
+- **`.dev-stack/project.yaml`** — points at `.dev-stack/brain/README.md` and `.dev-stack/brain/link-usage.json`. Does not create the brain.
 
 Schemas: `examples/runtime.yaml`, `examples/git.yaml`, and `examples/project.yaml` in this repo.
 
-The brain is project data at `<meta-root>/docs/brain/README.md` when that file exists (business logic and code). The pack does not contain those pages and does not copy them from another repository.
+A run's project output lives under `<meta-root>/.dev-stack/`: `brain/` (index, pages, link journal), `stories/<name>/`, plus `runtime.yaml`, `git.yaml`, and `project.yaml`. Nothing a run produces goes under `docs/`. The pack directory `dev-stack/` does not receive project pages. If `<meta-root>/docs/brain/` already exists, a later mode run may read it once. Setup does not copy it.
 
 ## User workflow
 
@@ -202,24 +202,25 @@ If a verification skill exists but the feature map may be stale, offer once that
 
 ## Step 9 — Project brain pointer
 
-Write **`<meta-root>/.dev-stack/project.yaml`**. Idempotent re-run may update it. This step records paths. It does **not** create `docs/brain/`, does not copy pages from another repository, and does not write anything inside `dev-stack/` except when pack-in-place already is the meta root (still do not create a brain there).
+Write **`<meta-root>/.dev-stack/project.yaml`**. Idempotent re-run may update it. This step records paths. It does **not** create `.dev-stack/brain/`, does not copy pages from another repository, and does not write project pages inside the `dev-stack/` pack. In pack-in-place, do not create a brain or stories in this repository.
 
-Look for `<meta-root>/docs/brain/README.md`.
+Look for `<meta-root>/.dev-stack/brain/README.md` and, separately, `<meta-root>/docs/brain/README.md`.
 
-- When it exists, tell the operator the brain is present (business logic and code) and record that path.
-- When it is absent, still record the conventional path. Say that full-meta project-mapping, which the operator starts on purpose, creates the index. A feature or bug run only reads the brain and does not build it.
+- When `.dev-stack/brain/README.md` exists, tell the operator the brain is present (business logic and code).
+- When only `docs/brain/README.md` exists, say a mode run may read that old brain once and that new writes go to `.dev-stack/brain/`. Do not copy it.
+- When neither exists, say full-meta project-mapping, which the operator starts on purpose, creates `<meta-root>/.dev-stack/brain/README.md`. A feature or bug run only reads the brain and does not build it.
 
 Default paths, relative to the meta root:
 
 ```yaml
 version: 1
-docs_index: docs/brain/README.md
-journal: docs/brain/link-usage.json
+docs_index: .dev-stack/brain/README.md
+journal: .dev-stack/brain/link-usage.json
 ```
 
-If the operator names a different index or journal, accept it only when the path stays under `<meta-root>/docs/` and outside `dev-stack/`. Refuse a path inside the pack.
+If the operator names a different index or journal, accept it only when the path stays under `<meta-root>/.dev-stack/` and outside the `dev-stack/` pack directory. Refuse a path under `docs/` or inside the pack.
 
-Tell the operator the absolute path of **`project.yaml`**, whether `docs/brain/README.md` is present, and that the pack does not hold the brain.
+Tell the operator the absolute path of **`project.yaml`**, whether `.dev-stack/brain/README.md` is present, whether an old `docs/brain/README.md` exists, and that the pack does not hold the brain.
 
 ## Errors
 
@@ -229,4 +230,4 @@ Tell the operator the absolute path of **`project.yaml`**, whether `docs/brain/R
 | Invalid reasoning | Must be low, medium, or high |
 | Wrong version | Archive runtime.yaml or git.yaml and re-run |
 | No git remote | Ask operator for trunk and release branch names manually |
-| Brain path inside the pack | Refuse. The brain stays at the meta root under `docs/` |
+| Brain path inside the pack or under docs/ | Refuse. New brain and story writes stay under the meta root `.dev-stack/` |

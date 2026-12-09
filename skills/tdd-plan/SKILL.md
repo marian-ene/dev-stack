@@ -13,9 +13,9 @@ Planning this cycle uses `roles.planning` when a delegate is spawned only to wri
 
 ## Project brain and stories
 
-Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. Read `<meta>/.dev-stack/project.yaml` when it exists and open `docs_index`. When that file is absent and `<meta>/docs/brain/README.md` exists, read it. Write a standalone plan under `<meta>/docs/stories/`, never inside the pack.
+Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. Read `<meta>/.dev-stack/project.yaml` when it exists and open `docs_index` (`.dev-stack/brain/README.md`). If that index is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. Write a standalone plan under `<meta>/.dev-stack/stories/`, never under `docs/` and never inside the pack.
 
-Read the acceptance criteria in the relevant `<meta>/docs/stories/` spec or task, or use the supplied bug report. Read applicable project instructions, verification guidance in the project brain, and nearby code and tests. Prepare one Red–Green cycle per observable behavior for the implementer.
+Read the acceptance criteria in the relevant `<meta>/.dev-stack/stories/` spec or task, or use the supplied bug report. Read applicable project instructions, verification guidance in the project brain, and nearby code and tests. Prepare one Red–Green cycle per observable behavior for the implementer.
 
 ## Choose a test boundary
 
@@ -32,4 +32,4 @@ The plan does not end the code pass. Implement still writes the failing test and
 
 ## Hand off the test plan
 
-When invoked by Implement, return the focused plan to the caller. For a standalone request, use the requested documentation path or add it to the relevant spec or task's verification section. When there is no existing spec or task, use `<meta>/docs/stories/<spec-name>/test-plan.md`. Reuse an existing story folder or derive the folder name from the change name in kebab-case. Honor a no-write request by returning the plan in the conversation.
+When invoked by Implement, return the focused plan to the caller. For a standalone request, use the requested documentation path or add it to the relevant spec or task's verification section. When there is no existing spec or task, use `<meta>/.dev-stack/stories/<spec-name>/test-plan.md`. Reuse an existing story folder or derive the folder name from the change name in kebab-case. Honor a no-write request by returning the plan in the conversation.

@@ -1,6 +1,6 @@
 # Page contract
 
-Project mapping and grill-reqs use this contract for every linked Markdown page they create or update. The brain pages stay in the project, under the meta root `docs/brain/`. They are not part of the dev-stack pack.
+Project mapping and grill-reqs use this contract for every linked Markdown page they create or update. The brain pages stay in the project, under the meta root `.dev-stack/brain/`. They are not part of the dev-stack pack. Do not write them under `docs/`.
 
 ## Frontmatter
 

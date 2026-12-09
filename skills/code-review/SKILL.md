@@ -13,13 +13,13 @@ Do not use the implementer code role for this review (`feature_refactoring`, `bu
 
 ## Project brain and stories
 
-Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. Read `<meta>/.dev-stack/project.yaml` when it exists and open `docs_index`. When that file is absent and `<meta>/docs/brain/README.md` exists, read it. For a named story, look in `<meta>/docs/stories/`. Do not write review notes inside the pack.
+Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. Read `<meta>/.dev-stack/project.yaml` when it exists and open `docs_index` (`.dev-stack/brain/README.md`). If that index is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. For a named story, look in `<meta>/.dev-stack/stories/`. Do not write review notes inside the pack or under `docs/`.
 
 ## Establish the diff and sources
 
 - For a PR, use its target branch, head, changed files, and description from the repository's hosting workflow. For a branch comparison, use the specified base and head, or the confirmed target branch and its merge base with the head. Respect an explicit diff range. Resolve the refs and report the scope examined.
 - For staged changes, use the index diff. For working changes or a self-review, inspect the net change against the starting revision, check the staged and unstaged diffs for differences between the index and working tree, and read relevant untracked files separately. In a self-review, use the initial worktree state supplied by Implement to account for pre-existing edits. With an unspecified local scope, start with pending worktree changes if present. Check the file list against the patch and read changed files and callers as needed.
-- Read the supplied or linked spec, tasks, issues, and acceptance criteria. For a named story, look in `docs/stories/`. Use the PR description or other explicit requirements where available. If intent is unavailable, review correctness and standards and report the gap. Read the repository instructions that apply to the changed paths and the relevant coding standards, architecture decisions, and test conventions in the project brain.
+- Read the supplied or linked spec, tasks, issues, and acceptance criteria. For a named story, look in `.dev-stack/stories/`. Use the PR description or other explicit requirements where available. If intent is unavailable, review correctness and standards and report the gap. Read the repository instructions that apply to the changed paths and the relevant coding standards, architecture decisions, and test conventions in the project brain.
 
 ## Load applicable coding practices
 

@@ -17,11 +17,11 @@ A dev-stack-mode feature or bug run stops before commit, push, and pull request.
 
 ## Project brain and stories
 
-Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. Read `<meta>/.dev-stack/project.yaml` when it exists and open `docs_index`. When that file is absent and `<meta>/docs/brain/README.md` exists, read it. Read and write story files under `<meta>/docs/stories/`, never inside the pack.
+Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. Read `<meta>/.dev-stack/project.yaml` when it exists and open `docs_index` (`.dev-stack/brain/README.md`). If that index is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. Read and write story files under `<meta>/.dev-stack/stories/`, never under `docs/` and never inside the pack.
 
 ## Establish scope
 
-1. Resolve the supplied task, spec, task index, issue reference, or grill agreement. Look in `<meta>/docs/stories/` for a named story. For an issue, use the repository's tracker workflow to read it and identify it by title. For a spec, read `tasks/README.md` in the same story folder if available. For a task, follow its links to the spec, acceptance criteria, and prerequisites. A single task scopes the work to that task. A spec or task index scopes it to the applicable task set. When dev-stack-mode skipped spec and tasks, the grill agreement is the contract. Follow that agreement. Do not write a spec or task file to replace it. On a feature, a written spec and tasks stay the contract for this medium model.
+1. Resolve the supplied task, spec, task index, issue reference, or grill agreement. Look in `<meta>/.dev-stack/stories/` for a named story. For an issue, use the repository's tracker workflow to read it and identify it by title. For a spec, read `tasks/README.md` in the same story folder if available. For a task, follow its links to the spec, acceptance criteria, and prerequisites. A single task scopes the work to that task. A spec or task index scopes it to the applicable task set. When dev-stack-mode skipped spec and tasks, the grill agreement is the contract. Follow that agreement. Do not write a spec or task file to replace it. On a feature, a written spec and tasks stay the contract for this medium model.
 2. Read the applicable repository instructions, linked architecture decisions and coding standards in the project brain, existing code, and tests. Capture the requested behavior, constraints, preserved behavior, and planned verification. Reuse the existing verification boundaries named by the spec or task. When choosing a routine boundary, use a supported entry point and the project's established tests.
 3. Record the starting revision and inspect the staged and unstaged diffs and relevant untracked files before editing. For any affected files with pre-existing edits, retain enough of their initial contents to identify your own changes in review. Preserve unrelated work. Work through ready tasks in dependency order. Treat a recorded prerequisite as satisfied when its required behavior is present and verified. Carry forward open decisions that block work, and continue independent tasks when possible.
 
@@ -37,7 +37,7 @@ If discovery, implementation, or review shows that delivering the agreed outcome
 
 ## Record a pause
 
-Record the pause in the active task or in the spec if there is no task file. If neither exists locally, use `<meta>/docs/stories/<spec-name>/implementation-handoff.md` and reuse the story folder if it already exists. If there is no spec title, derive the folder name from the change name in kebab-case. Use the project's status convention or **Paused pending scaffold** or **Paused pending scope decision**, as applicable. Include:
+Record the pause in the active task or in the spec if there is no task file. If neither exists locally, use `<meta>/.dev-stack/stories/<spec-name>/implementation-handoff.md` and reuse the story folder if it already exists. If there is no spec title, derive the folder name from the change name in kebab-case. Use the project's status convention or **Paused pending scaffold** or **Paused pending scope decision**, as applicable. Include:
 
 - The spec, task, and acceptance criterion IDs or links, plus the exact prerequisite or decision needed.
 - The discrepancy found in the database, code, tests, or review, with evidence and the effect on the task. For a scope decision, note the options and their consequences where known, including deferring or dropping the change.
@@ -68,7 +68,7 @@ Before editing affected C# code, load [C# implementation practices](../code-revi
 
 ## Prepare scripts for the developer
 
-Save final runnable scripts that the developer needs to run directly beside the spec. For a task, use the parent spec's folder. If there is no local spec, use the story folder under `<meta>/docs/stories/<spec-name>/` as for an implementation handoff. When multiple scripts must run in sequence, prefix their filenames with zero-padded numbers in execution order (`01_`, `02_`, `03_`).
+Save final runnable scripts that the developer needs to run directly beside the spec. For a task, use the parent spec's folder. If there is no local spec, use the story folder under `<meta>/.dev-stack/stories/<spec-name>/` as for an implementation handoff. When multiple scripts must run in sequence, prefix their filenames with zero-padded numbers in execution order (`01_`, `02_`, `03_`).
 
 Keep application-managed migration source files in their conventional project location. If the project generates deployment SQL from migrations, use its generator and identify the migration range. Include schema changes and any required backfill or data changes. Check ordering, compatibility with the deployed application, and what happens if execution fails partway or needs to be retried. Include the scripts and their planned order in the self-review. Where feasible, verify database scripts on an authorized disposable database and record the outcome.
 
