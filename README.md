@@ -15,6 +15,15 @@ Portable **skills and runtime config** for rigorous agent work in a **meta-works
 
 4. Run **`setup-dev-stack`** (slash skill or by reading `dev-stack/skills/setup-dev-stack/SKILL.md`).
 
+   The slash menu only lists skills the harness already indexes. The pack stays in `dev-stack/skills/`. From the folder you opened (the meta root, or a single project root that contains `dev-stack/`), link that folder once:
+
+   ```text
+   Windows: cmd /c mklink /J .agents\skills dev-stack\skills
+   macOS and Linux: ln -s dev-stack/skills .agents/skills
+   ```
+
+   `.agents/skills` is the shared place Copilot, Codex, Cursor, and Claude Code read. After a new chat, `/setup-dev-stack` (Copilot, Cursor, Claude Code) or `$setup-dev-stack` (Codex). The name is the skill name in the file, not the path. If `.agents/skills` already exists, do not replace it.
+
    Setup writes three files at the meta root. No IDE-specific paths.
 
    - **`.dev-stack/runtime.yaml`** — planning (grill, spec, tasks), brain (Sol or Opus, for page writes), code roles (implement stays medium), and the M panel lists. Judges and reviewers are not the implement model.
