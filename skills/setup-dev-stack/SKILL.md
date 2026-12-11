@@ -7,7 +7,7 @@ description: Configure dev-stack for a meta-workspace. Writes .dev-stack/runtime
 
 Writes at the meta root:
 
-- **`.dev-stack/runtime.yaml`** — planning role (reasoning high) and code roles (reasoning medium), plus panels
+- **`.dev-stack/runtime.yaml`** — planning, brain, code roles (implement stays medium), and the M panel lists
 - **`.dev-stack/git.yaml`** — per-repo trunk and release, shared branch/PR kinds
 - **`.dev-stack/project.yaml`** — points at `.dev-stack/brain/README.md` and `.dev-stack/brain/link-usage.json`. Does not create the brain.
 
@@ -37,10 +37,10 @@ If missing, stop: clone dev-stack into `./dev-stack/` or open the dev-stack repo
 Path: `<meta-root>/.dev-stack/runtime.yaml`
 
 - **`version: 1`:** treat `roles` and `panels` as current values on re-run.
-- **Missing file:** use the Step 4 defaults. `planning` is reasoning `high`. Code roles (`feature_refactoring`, `bug_fix`, `perf_issue`) and `judgment_prose` are reasoning `medium`. Every model is `inherit-session`. Panels are lengths 3, 2, and 3, reasoning `medium`.
+- **Missing file:** use the Step 4 defaults. `planning` and `brain` are reasoning `high`. Code roles (`feature_refactoring`, `bug_fix`, `perf_issue`) and `judgment_prose` are reasoning `medium`. Panel lists stay 3, 2, and 3.
 - **Wrong version:** stop; archive the file before re-running.
 
-Drop any role or panel key not in Step 4. Add `planning` when it is missing: reasoning `high`, model `inherit-session`. There is no `hillclimb` and no `swarm_workers`.
+Drop any role or panel key not in Step 4. Add `planning` and `brain` when missing. There is no `hillclimb` and no `swarm_workers`. Re-running overwrites `runtime.yaml` and `git.yaml`. It does not delete `.dev-stack/brain/` or `.dev-stack/stories/`.
 
 ## Step 2 — Baseline reasoning and map (confirm)
 
@@ -56,16 +56,22 @@ Name the current code-role reasoning if the yaml already sets one.
 
 **(b) Apply it.** Build a working table from the Step 4 defaults. On re-run, keep any role or panel seat the operator previously set unless they choose to reset.
 
-- **`planning` stays `high`** unless the operator changes that role in the confirm step. Do not pull it down to the baseline.
+- **`planning` and `brain` stay `high`** unless the operator changes that role in the confirm step. Do not pull them down to the baseline. `brain` stays a different model from implement.
 - Set each **code role** (`feature_refactoring`, `bug_fix`, `perf_issue`) to the baseline, or keep its prior value. The fresh default for implement is `medium`.
 - For **`judgment_prose`**, you may set reasoning one step below the baseline when baseline is `high`, if the operator agrees. Otherwise it follows the baseline. Fresh default is `medium`.
 - Each **panel** seat gets its own `reasoning`. Default all seats to the baseline unless customized. Fresh default is `medium`.
 
-**(c) Models.** Default every role and panel seat to **`inherit-session`** (the current chat model). Offer once: name a stronger model string for `roles.planning` than for the code roles? If the operator does not name one, leave `planning.model` as `inherit-session` and keep reasoning `high`. Accept any other string the operator types. Do not validate against a vendor API.
+**(c) Models.** Ask each question with who uses the model and why. Accept any non-empty string. Do not validate it against a vendor API. Do not copy the implement model onto judges, reviewers, or `roles.brain`.
 
-Do **not** copy a code-role model onto `no_judges` or `no_reviewers`. Those seats stay `inherit-session` unless the operator sets them one by one. Runner seats (`no_runners`) may use the code-role model when the operator wants the variants written with that model. Otherwise runners stay `inherit-session`.
+1. **Planning.** Who: `grill-reqs`, `to-spec`, `to-tasks`. Why: they settle behavior and the contract before any code. Reasoning stays `high`. Default `inherit-session` if the operator names none.
+2. **Brain.** Who: `project-mapping` and every brain page write or edit. Why: those pages are the project's business logic and must not be written by the implement model. Ask for a strong model, Sol or Opus. The operator types the slug. Reasoning `high`. If they name the same string as implement, ask again.
+3. **Implement.** Who: `feature_refactoring`, `bug_fix`, `perf_issue`. Why: the spec or the grill agreement already holds the decisions, so this model writes code. Default reasoning `medium`. Default model `inherit-session`.
+4. **Judges.** Who: `no_judges`. Why: they pick among variants and must not use the implement model. S and M seats are non-Opus. Default `inherit-session` only when that is not the implement slug and not Opus.
+5. **Reviewers.** Who: `no_reviewers`. Why: they attack the winner and must not use the implement model. S and M seats are non-Opus. Opus is allowed on at most one seat, and only as the L final review.
 
-**(d) Show and confirm.** Show every role and every panel list (3 runners + 2 judges + 3 reviewers) with `reasoning` and `model`. Ask accept as-is or change specific entries. Say that judges and reviewers are not the implementer.
+Runner seats may use the implement model. They stay non-Opus on S and M.
+
+**(d) Show and confirm.** Show planning, brain, each code role, and the M lists (3 runners, 2 judges, 3 reviewers) with `reasoning` and `model`. Ask accept as-is or change specific entries. Say that judges and reviewers are not the implementer.
 
 ## Step 3 — Validate
 
@@ -81,6 +87,9 @@ roles:
   planning:
     reasoning: high
     model: <string>
+  brain:
+    reasoning: high
+    model: <sol-or-opus-slug>
   feature_refactoring:
     reasoning: <low|medium|high>
     model: <string>
@@ -109,7 +118,7 @@ panels:
 
 ## Step 5 — Confirm runtime
 
-Tell the operator the absolute path of **`runtime.yaml`**. Re-running replaces the file.
+Tell the operator the absolute path of **`runtime.yaml`**. Re-running replaces `runtime.yaml` and `git.yaml` only. It does not delete `.dev-stack/brain/` or `.dev-stack/stories/`.
 
 ## Step 6 — Git policy (same run)
 
@@ -135,9 +144,11 @@ Do **not** assume one trunk for the whole meta folder.
 
 ### 6c — Current release per repo
 
-For **each** repo, discover the latest branch matching `release/*` on that repo’s remote (commit date or version sort). Show the candidate for that repo; ask confirm or pick another `release/...` for that repo. Do not hardcode a version label. Sprint integration is that repo’s **`current_release`** branch (not its trunk).
+A release is one sprint. Store the branch pattern and the last known release. Default pattern is `release/*`. Ask the operator to confirm or replace that pattern.
 
-If every repo shares the same release name, you may ask once and apply to all unless the operator wants per-repo values.
+For **each** repo, discover the latest branch matching the pattern on that repo’s remote (commit date or version sort). Show the candidate. Ask confirm or pick another branch that matches the pattern. Do not hardcode a version label. That branch is the repo’s **`current_release`** and the workspace **`release.last_known`** when the repos share it. Sprint integration is `current_release`, not trunk.
+
+If every repo shares the same release name, ask once and apply it to all unless the operator wants per-repo values. A later story confirms this release again before cutting a branch, and updates `git.yaml`.
 
 ### 6d — Shared kinds (once per meta workspace)
 
@@ -153,8 +164,9 @@ Kinds use symbolic **`cut_from`** and **`pr_targets`**: `trunk` and `current_rel
 
 Show:
 
-1. **Repos:** each key with `trunk` and `current_release`.
-2. **Kinds:** `feature`, `bugfix`, `hotfix` with `cut_from`, `pr_targets`, `branch_pattern` (note that `trunk` / `current_release` mean per-repo values at run time).
+1. **Release:** `pattern` and `last_known`. A release is one sprint.
+2. **Repos:** each key with `trunk` and `current_release`.
+3. **Kinds:** `feature`, `bugfix`, `hotfix` with `cut_from`, `pr_targets`, `branch_pattern` (note that `trunk` / `current_release` mean per-repo values at run time).
 
 Ask accept or edit fields.
 
@@ -162,6 +174,9 @@ Ask accept or edit fields.
 
 ```yaml
 version: 1
+release:
+  pattern: release/*
+  last_known: release/<confirmed sprint>
 kinds:
   feature:
     cut_from: current_release

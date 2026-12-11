@@ -30,7 +30,7 @@ Treat each task file as the implementer's entry point. Include the concrete outc
 
 Give each task a name and a short description of its outcome. Link to the source spec when one exists so the implementer can find the change's `why`. Add a one-sentence `why` to a task only when it explains a task-specific constraint, dependency, or trade-off that affects implementation. Ground it in the agreed requirements or verified evidence.
 
-Write checks with the relevant setup or input, action, and expected result. Carry forward the verification boundary from the spec and name existing test commands or reproducible manual steps when available. State behavior that must be preserved and prerequisite changes or decisions that matter. If work depends on an unresolved decision, mark the task blocked and name the exact decision needed. An implementer should be able to pick up the file with the repository open and use its links without reading the planning conversation.
+Write checks with the relevant setup or input, action, and expected result. Each task states the proof: the surface, what is real versus mocked, and the exact assertions. Carry forward the verification boundary from the spec and name existing test commands or reproducible manual steps when available. Name the test project path the implementer must verify before Red. State behavior that must be preserved and prerequisite changes or decisions that matter. If work depends on an unresolved decision, mark the task blocked and name the exact decision needed. An implementer should be able to pick up the file with the repository open and use its links without reading the planning conversation.
 
 ## Save and hand off the breakdown
 

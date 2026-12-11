@@ -1,23 +1,22 @@
 # Example output shape for <meta>/.dev-stack/runtime.yaml
 # Written by setup-dev-stack. Locked schema — do not add keys without updating setup-dev-stack.
 #
-# planning: stronger model, reasoning high.
-#   project-mapping, grill-reqs, to-spec, to-tasks, and the brain update after a change.
-# feature_refactoring, bug_fix, perf_issue: code roles for implement.
-#   Default reasoning stays medium. Feature implement uses feature_refactoring.
-#   Bug implement uses bug_fix.
-# no_runners: 3 seats. Each writes a variant.
-# no_judges: 2 seats. They pick. Do not copy a code-role model onto these seats.
-# no_reviewers: 3 seats. They attack the winner. Do not copy a code-role model onto these seats.
-# The leading session applies the fixes.
-# inherit-session means the current chat model. A stronger planning model is whatever
-# string the operator sets on roles.planning. This example does not name a vendor slug.
+# planning: grill, to-spec, to-tasks. Reasoning high.
+# brain: project-mapping and every brain page edit. Strong model (Sol or Opus). Not implement.
+# feature_refactoring, bug_fix, perf_issue: implement. Default reasoning stays medium.
+# Panel lists below are the M lists (3, 2, 3). Size selects how many run.
+# S and M seats are non-Opus. Opus at most once, and only on an L final review.
+# Judges and reviewers do not use a code-role model.
+# inherit-session means the current chat model. Setup stores the slug the operator types.
 
 version: 1
 roles:
   planning:
     reasoning: high
     model: inherit-session
+  brain:
+    reasoning: high
+    model: sol
   feature_refactoring:
     reasoning: medium
     model: inherit-session

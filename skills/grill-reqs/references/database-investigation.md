@@ -2,6 +2,8 @@
 
 Use the database MCP configured for this project. Do not reuse a connection, server, or catalog from a different repository.
 
+One owner asks one precise question. At most 6 read-only queries. Stop after 2 failures, then continue from source.
+
 Use an available database MCP connection when database behavior matters to the current flow or story. Verify the environment and the connection's permitted scope. Prefer catalog metadata and narrowly scoped read-only queries. Inspect definitions without executing business procedures, functions, or other operations that could have side effects. Keep data and schema read-only. Read actual rows only when necessary and permitted. Request the minimum columns and rows and prefer aggregates when they can answer the question.
 
 Record the environment, verification date, objects checked, and scope alongside the finding. Keep personal data and secrets out of documentation. An observation applies to the environment checked. Limited metadata visibility or permissions leave object existence unverified. If MCP, the database, or a required permission is unavailable, document the limit and continue from available source such as ORM mappings, migrations, SQL, and tests. Label findings based on source evidence accordingly.

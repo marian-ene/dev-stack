@@ -9,7 +9,7 @@ Learn enough about the repository to give a developer or another agent a verifie
 
 ## Runtime role
 
-When `<meta>/.dev-stack/runtime.yaml` exists, run under `roles.planning`: reasoning `high`, and that role's model. That model is the stronger planning model. Do not use `feature_refactoring`, `bug_fix`, or `perf_issue` for this skill.
+When `<meta>/.dev-stack/runtime.yaml` exists, every write or edit of a brain page runs under `roles.brain`: reasoning `high`, and that role's model (Sol or Opus, chosen at setup). Do not use `roles.planning` or a code role (`feature_refactoring`, `bug_fix`, `perf_issue`) for those writes.
 
 Two uses. Do not mix them.
 

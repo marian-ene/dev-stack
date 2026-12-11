@@ -16,7 +16,7 @@ Copy the numbered steps below into the todo list in order.
 
 3. **Build throwaway** — Work in an isolated scratch directory, separate from production source. For a visual decision, vanilla HTML/CSS/JS or the lightest stack that renders the idea, CDN deps, a dev server with hot reload. For a behavioral or timing decision, the smallest script that exercises the question. No production framework, no tests, no abstractions.
 
-4. **Compare alternatives (panel)** — Read **principle-exhaust-the-design-space**. Run **runners → judges → reviewers** per **dev-stack-mode** Panels: each runner in `panels.no_runners` builds a distinct labeled variant in scratch (or one switcher demo per runner when isolation requires serial runs); lead picks; judges in `panels.no_judges` compare evidence; reviewers in `panels.no_reviewers` challenge whether the choice settles the scoped decision. Combine survivors behind one switcher when useful for step 5.
+4. **Compare alternatives (panel)** — Read **principle-exhaust-the-design-space**. Run **runners → judges → reviewers** per `../panels.md`: each runner in `panels.no_runners` builds a distinct labeled variant in scratch (or one switcher demo per runner when isolation requires serial runs); lead picks; judges in `panels.no_judges` compare evidence; reviewers in `panels.no_reviewers` challenge whether the choice settles the scoped decision. Combine survivors behind one switcher when useful for step 5.
 
 5. **Verify on the matching surface** — For a visual decision, screenshot each variant via the **control** skill and drive the interaction. For a behavioral or timing decision, observe what you are deciding by logging timing, printing output, or watching the render. The observation is the test, not an assertion.
 

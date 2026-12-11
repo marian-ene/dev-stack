@@ -29,7 +29,7 @@ A run is one agent conversation. When a run adds to a log that already has rows,
 
 ## Where it lives
 
-By default the log is a working artifact, not committed. Keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once, and leave it out of git unless the operator asks to land the trail.
+By default the log is a working artifact, not committed. On a feature or bug story, keep it at `<meta>/.dev-stack/stories/<id>/decisions.tsv`. Otherwise keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once. Leave it out of git unless the operator asks to land the trail. A story log includes a `sizing` row (`phase` sizing, `decision` S, M, or L, `why` the signal that set the tier, `evidence` the five signals) and a `close` row (`phase` close, `decision` stop before landing, `evidence` configured vs actual model for the lead and each delegate, `result` match or mismatch).
 
 ## Rules
 

@@ -14,7 +14,7 @@ Copy the numbered steps below into the todo list in order.
 
 2. **Throughput checkpoint** — One line only: `throughput checkpoint: n/a, judgment only`.
 
-3. **Enumerate options (panel)** — Run **runners → judges → reviewers** per **dev-stack-mode** Panels: each runner in `panels.no_runners` develops a distinct viable option (including “do nothing” or “defer”) with tradeoffs; lead picks a frontrunner with reasons; judges in `panels.no_judges` compare using **only** their panel models; reviewers in `panels.no_reviewers` hunt holes. Read **principle-experience-first** for product tradeoffs and **principle-attack-the-premise** when every option shares a hidden premise.
+3. **Enumerate options (panel)** — Run **runners → judges → reviewers** per `../panels.md`: each runner in `panels.no_runners` develops a distinct viable option (including “do nothing” or “defer”) with tradeoffs; lead picks a frontrunner with reasons; judges in `panels.no_judges` compare using **only** their panel models; reviewers in `panels.no_reviewers` hunt holes. Read **principle-experience-first** for product tradeoffs and **principle-attack-the-premise** when every option shares a hidden premise.
 
 4. **Recommend** — Synthesize the panel into one option table and **name one recommendation** with reasons and evidence. State what you would reject and why. If the premise of the question is wrong, say so plainly. Report panel models and reviewer flags per dev-stack-mode Panel reporting.
 

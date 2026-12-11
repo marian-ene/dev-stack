@@ -1,7 +1,13 @@
 # Example shape for <meta-root>/.dev-stack/git.yaml
 # Values are project-specific; setup discovers repos and trunks, then writes git.yaml.
 
+# A release is one sprint. pattern finds release branches. last_known is the last confirmed sprint.
+# A story confirms last_known before the branch is cut and updates this file.
+
 version: 1
+release:
+  pattern: release/*
+  last_known: release/26.25
 kinds:
   feature:
     cut_from: current_release

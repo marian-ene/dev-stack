@@ -9,7 +9,7 @@ Interview the developer about the requirements for one change until its behavior
 
 ## Runtime role
 
-When `<meta>/.dev-stack/runtime.yaml` exists, run under `roles.planning`: reasoning `high`, and that role's model. That model is the stronger planning model. Do not use `feature_refactoring`, `bug_fix`, or `perf_issue` for this skill.
+When `<meta>/.dev-stack/runtime.yaml` exists, this interview runs under `roles.planning`: reasoning `high`, and that role's model. Do not use a code role. Any write or edit of a brain page uses `roles.brain`, not `roles.planning` and not the implement model.
 
 dev-stack-mode runs this skill after reading the brain and before the optional spec, for one change. The story does not build the brain. If the operator skips spec and tasks, the agreement from this skill is what implement follows. A direct invocation uses the same role.
 

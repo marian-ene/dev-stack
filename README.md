@@ -17,13 +17,15 @@ Portable **skills and runtime config** for rigorous agent work in a **meta-works
 
    Setup writes three files at the meta root. No IDE-specific paths.
 
-   - **`.dev-stack/runtime.yaml`** — `planning` (reasoning high, stronger model) and the code roles (default reasoning medium), plus panels: 3 runners, 2 judges, 3 reviewers.
-   - **`.dev-stack/git.yaml`** — per-repo trunk, release, and branch kinds.
+   - **`.dev-stack/runtime.yaml`** — planning (grill, spec, tasks), brain (Sol or Opus, for page writes), code roles (implement stays medium), and the M panel lists. Judges and reviewers are not the implement model.
+   - **`.dev-stack/git.yaml`** — per-repo trunk, the release pattern, and the last known sprint. A story confirms that release before the branch is cut.
    - **`.dev-stack/project.yaml`** — points at `.dev-stack/brain/README.md` and the link journal. Setup does not create the brain. Stories, when a run writes them, go in `.dev-stack/stories/`. An existing `docs/brain/` may be read once. New pages are not written under `docs/`.
 
 5. Run **`dev-stack-mode`** for tasks (`dev-stack/skills/dev-stack-mode/SKILL.md`).
 
-   A feature or bug run reads the project brain, grills the change, and asks once whether to write a spec and tasks. It then runs the matching playbook and updates only the brain pages the change touched. It does not map the whole meta folder. Full-meta mapping is a separate request: the operator starts `project-mapping` on purpose. The run stops before commit, push, and pull request.
+   A feature or bug run reads the project brain, grills the change, asks once whether to write a spec and tasks, and sizes the task before any git command. It confirms the current sprint, cuts a branch only in the repos in scope, runs the matching playbook, and updates only the brain pages the change touched. It does not map the whole meta folder. Full-meta mapping is a separate request: the operator starts `project-mapping` on purpose. The run stops before commit, push, and pull request.
+
+   Disable MCP servers this session does not need. Unused servers add noise and extra tool surface.
 
 **Pack-in-place:** If you open this repository root as the workspace (developing dev-stack itself), do not create `.dev-stack/brain/` or `.dev-stack/stories/` here. Project pages belong at a meta root that contains this pack as `dev-stack/`.
 
