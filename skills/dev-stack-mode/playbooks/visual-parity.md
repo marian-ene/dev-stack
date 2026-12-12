@@ -16,7 +16,7 @@ Copy the numbered steps below into the todo list in order.
 
 4. **Verify each component** — Image diff on the matching surface via the **control** skill. A nonzero diff is a fail; investigate the pixel delta and iterate in the working tree until zero or you report a blocker.
 
-5. **Stop when diff is zero** — Read **principle-prove-it-works** on the visual predicate. **Stop here.** Report per-component results and baseline harness location.
+5. **Stop when diff is zero** — Read **principle-prove-it-works** on the visual predicate. **Stop here.** Report per-component results and baseline harness location. Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
 
 ## Reply
 

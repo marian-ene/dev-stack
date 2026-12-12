@@ -20,7 +20,7 @@ Copy the numbered steps below into the todo list in order.
 
 6. **Merge bottom-up when stacked** — If multiple PRs depend on each other, merge the lowest unmerged PR first, retarget dependents onto the new base, re-push if needed, re-verify, then merge upward. Stop at the first PR without a pass verdict. Use the forge the operator uses (GitHub, Origin, or other); do not assume a specific CLI.
 
-7. **Confirm landed** — Read each merged PR back from the forge and confirm `merged` against the intended base. **Stop here** once the requested scope is on the target branches.
+7. **Confirm landed** — Read each merged PR back from the forge and confirm `merged` against the intended base. **Stop here** once the requested scope is on the target branches. Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
 
 ## Reply
 

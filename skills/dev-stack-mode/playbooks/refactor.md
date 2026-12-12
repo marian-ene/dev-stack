@@ -22,7 +22,7 @@ Copy the numbered steps below into the todo list in order.
 
 6. **Prove behavior unchanged** — Read **principle-prove-it-works** and apply it on the real artifact, not “it compiles.” For larger reshapes, run an equivalence check: a script that diffs old-vs-new outputs, a recorded baseline replayed against the new code, or a smoke run via the **control** skill on the matching surface users touch.
 
-7. **Confirm reader load** — Read **principle-minimize-reader-load** and apply it. If the diff does not lower reader load somewhere, revert it. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook.
+7. **Confirm reader load** — Read **principle-minimize-reader-load** and apply it. If the diff does not lower reader load somewhere, revert it. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook. Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
 
 ## Reply
 

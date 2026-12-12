@@ -22,6 +22,8 @@ Copy the numbered steps below into the todo list in order.
 
 6. **Recommend and hand off** — Present alternatives, tradeoffs, and a recommendation. The output is the decision plus the throwaway artifact, not shippable code. Hand the chosen direction to **feature.md** for the real build; read **control** if the operator needs a verification path before feature work.
 
+Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
+
 ## Reply
 
 State the variants explored, the evidence (screenshots for a visual decision; observed output or timing for a behavioral one), tradeoffs, your recommendation, and the scratch path. Say plainly that the prototype is throwaway and that landing and production implementation are out of scope for this playbook.

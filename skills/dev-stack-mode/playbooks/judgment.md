@@ -18,7 +18,7 @@ Copy the numbered steps below into the todo list in order.
 
 4. **Recommend** — Synthesize the panel into one option table and **name one recommendation** with reasons and evidence. State what you would reject and why. If the premise of the question is wrong, say so plainly. Report panel models and reviewer flags per dev-stack-mode Panel reporting.
 
-5. **Stop** — Deliver the recommendation. Do not implement until the operator explicitly continues on a code playbook. **Stop here.**
+5. **Stop** — Deliver the recommendation. Do not implement until the operator explicitly continues on a code playbook. **Stop here.** Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
 
 ## Reply
 

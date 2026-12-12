@@ -18,6 +18,8 @@ Copy the numbered steps below into the todo list in order.
 
 5. **Verify inherited claims** — Read **principle-prove-it-works** and check inherited claims against the original goal on the real artifact. A prior self-report is not proof.
 
+Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
+
 ## Reply
 
 Where the prior agent stopped, what you inherited vs redid (ideally nothing redone), the resume point, routed playbook, and outcome.

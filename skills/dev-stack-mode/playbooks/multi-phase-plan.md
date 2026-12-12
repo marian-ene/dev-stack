@@ -18,6 +18,8 @@ Copy the numbered steps below into the todo list in order.
 
 5. **Hand back and stop** — Read **technical-writing** and apply it to the plan prose. Give the plan path and stop. Execution starts on the operator's explicit go.
 
+Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
+
 ## Reply
 
 The plan path, the unit ids with their dependencies, the review-gated set, and what stays unproven.

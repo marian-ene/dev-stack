@@ -14,7 +14,11 @@ When `<meta>/.dev-stack/runtime.yaml` exists, every write or edit of a brain pag
 Two uses. Do not mix them.
 
 - **Full-meta mode.** The operator starts it on purpose (a direct request to map the meta folder, the project, or the whole brain). It is not part of a feature or bug story.
-- **Story touch update.** dev-stack-mode calls this skill only at the end of a feature or bug, and only to update pages that change touched. The story itself does not build the brain.
+- **Story touch update.** dev-stack-mode calls this skill only at the end of a feature or bug, and only to update pages that change touched. The story itself does not build the brain. That call does not write a telemetry file. The mode run lists the pages.
+
+## Telemetry
+
+When the operator starts this skill, write one file before the reply. The contract is `../dev-stack-mode/telemetry.md`. Set `playbook` to `project-mapping`. Leave `size` and `signals` null. The invocation is unfinished while the `run` line is missing. Do not read the folder back.
 
 ## Where the brain lives
 

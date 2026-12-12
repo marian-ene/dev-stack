@@ -36,6 +36,8 @@ Portable **skills and runtime config** for rigorous agent work in a **meta-works
 
    Disable MCP servers this session does not need. Unused servers add noise and extra tool surface.
 
+   Runs write `.dev-stack/telemetry/`. Nobody reads that folder unless you ask.
+
 **Pack-in-place:** If you open this repository root as the workspace (developing dev-stack itself), do not create `.dev-stack/brain/` or `.dev-stack/stories/` here. Project pages belong at a meta root that contains this pack as `dev-stack/`.
 
 ## Runtime file

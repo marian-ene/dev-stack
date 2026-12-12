@@ -24,7 +24,7 @@ Copy the numbered steps below into the todo list in order.
 
 5. **Code review** — Read **code-review** (`../code-review/SKILL.md` from the `dev-stack-mode` folder) and apply it to the winning diff. Use a `panels.no_reviewers` entry for model and reasoning. Do not use `roles.bug_fix` for this pass. The leading session applies confirmed findings.
 
-6. **Verify on the same surface** — Read **principle-prove-it-works** and apply it on this surface. The original reproduction must pass. “Inconclusive” or verification on a different surface is not a pass—say so explicitly. Unit tests show branch behavior; they do not by themselves prove the user-visible bug is gone unless they encode that repro. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook. The orchestrator then updates only the brain pages this change touched, under `roles.brain`.
+6. **Verify on the same surface** — Read **principle-prove-it-works** and apply it on this surface. The original reproduction must pass. “Inconclusive” or verification on a different surface is not a pass—say so explicitly. Unit tests show branch behavior; they do not by themselves prove the user-visible bug is gone unless they encode that repro. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook. The orchestrator then updates only the brain pages this change touched, under `roles.brain`. Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
 
 ## Reply
 

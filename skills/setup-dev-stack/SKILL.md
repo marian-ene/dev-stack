@@ -15,6 +15,8 @@ Schemas: `examples/runtime.yaml`, `examples/git.yaml`, and `examples/project.yam
 
 A run's project output lives under `<meta-root>/.dev-stack/`: `brain/` (index, pages, link journal), `stories/<name>/`, plus `runtime.yaml`, `git.yaml`, and `project.yaml`. Nothing a run produces goes under `docs/`. The pack directory `dev-stack/` does not receive project pages. If `<meta-root>/docs/brain/` already exists, a later mode run may read it once. Setup does not copy it.
 
+Do not ask about telemetry. Setup does not create `.dev-stack/telemetry/`. A mode run writes that folder itself.
+
 ## User workflow
 
 1. Meta folder contains project repos and **`dev-stack/`**.

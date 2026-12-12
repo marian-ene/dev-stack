@@ -18,7 +18,8 @@ Read a skill when its phase starts, at most once. Do not preload the catalog.
 ## Non-negotiables
 
 - Restate the goal and the smallest change that meets it, then proceed.
-- **Delegates.** First kickoff line: `Read <mode>/worker.md before anything else.` Attach `<meta>/.dev-stack/stories/<id>/context.md`. Attach a SKILL.md, a playbook, or a brain page only when a concrete finding needs that file.
+- **Delegates.** First kickoff line: `Read <mode>/worker.md before anything else.` Second line: the telemetry file path from [telemetry.md](telemetry.md). Attach `<meta>/.dev-stack/stories/<id>/context.md`. Attach a SKILL.md, a playbook, or a brain page only when a concrete finding needs that file.
+- **Telemetry.** At the start, pick one new file under `<meta>/.dev-stack/telemetry/`. Read [telemetry.md](telemetry.md) once. Before the final reply, append the `run` line. A run without that line is not finished. Do not read the folder back.
 - **Code.** Name the data shape first. Across a boundary, settle usage and types before implementation.
 - **Red then Green.** Every implementation writes a failing test, runs it, then makes the change that makes it pass. A feature loads `tdd-plan` and does not stop there. A bug loads `tdd`, and that cheap failing test is required. The two skills stay separate. Before Red, verify the test project path exists.
 - **Stop before landing.** Do not commit, push, or open a pull request. Shipping stays unused unless the operator explicitly invokes it.
@@ -60,6 +61,7 @@ Also read `project.yaml` when it exists. `docs_index` is `.dev-stack/brain/READM
 
 | Phase | Read once |
 |-------|-----------|
+| Run start | `telemetry.md` |
 | Grill | `../grill-reqs/SKILL.md` |
 | Spec, if the operator says yes | `../to-spec/SKILL.md` then `../to-tasks/SKILL.md` |
 | Panel | `panels.md` |
@@ -80,7 +82,7 @@ Do not load `playbooks/shipping.md`. Other playbooks do not run this chain. They
 5. **Release, then branch.** A release is one sprint. Confirm `git.yaml` `release.last_known` with the operator and update `release.last_known` and `repos.<key>.current_release` for repos in scope. Then cut the branch only in repos the spec names, or the grill agreement when the spec was skipped. Feature uses `kinds.feature`. A sprint bug uses `kinds.bugfix`. A production defect on trunk uses `kinds.hotfix`; ask once if unclear. Refactor and perf still use Git policy below, and they confirm the release before the cut.
 6. **Playbook.** Feature code role `feature_refactoring`. Bug code role `bug_fix`. Panels follow the size. Red then Green. Code review uses a reviewer seat, not the code role. The leading session applies the fixes.
 7. **Brain touch.** `roles.brain`. Only pages this change touched. Do not remap.
-8. **Stop.** Proof stays in the working tree. Append a `close` row: decision is stop before landing, evidence is configured vs actual model for the lead and each delegate, result is match or mismatch.
+8. **Stop.** Proof stays in the working tree. Append a `close` row: decision is stop before landing, evidence is configured vs actual model for the lead and each delegate, result is match or mismatch. Append the telemetry `run` line before the reply.
 
 ## Git policy
 
@@ -97,7 +99,7 @@ Investigation and judgment do not cut a branch unless the operator asks. `pr_tar
 
 ## Playbooks
 
-Match one file under `playbooks/`. Copy its steps, then run them. Tell the operator the playbook name and the code role.
+Match one file under `playbooks/`. Copy its steps, then run them. Tell the operator the playbook name and the code role. The playbook does not open a second telemetry file. It is unfinished until this run's `run` line exists.
 
 | Playbook | Code or runtime role | File |
 |----------|----------------------|------|
@@ -123,4 +125,4 @@ One owner. One precise question. At most 6 read-only queries. Stop after 2 failu
 
 ## Reply
 
-State what changed, the proof, and open risks. State configured vs actual model for the lead and each delegate. Flag a mismatch. For a feature or bug, name `roles.planning`, `roles.brain`, the code role, and the size.
+Append this run's telemetry `run` line first. Do not send the reply while that line is missing. State what changed, the proof, and open risks. State configured vs actual model for the lead and each delegate. Flag a mismatch. For a feature or bug, name `roles.planning`, `roles.brain`, the code role, and the size. Do not summarize `.dev-stack/telemetry/`.

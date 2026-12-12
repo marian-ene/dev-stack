@@ -22,6 +22,8 @@ Copy the numbered steps below into the todo list in order.
 
 6. **Hand off** — Route to **bug.md** or **perf.md** once the cause is known. Throughput checkpoint: `throughput checkpoint: n/a, read-only forensics`.
 
+Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
+
 ## Reply
 
 The artifact and format, the reduced finding, the source location, artifact paths, whether a paired capture confirmed it, and the recommended next playbook.

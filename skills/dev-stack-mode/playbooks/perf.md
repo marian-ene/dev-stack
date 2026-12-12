@@ -25,7 +25,7 @@ Copy the numbered steps below into the todo list in order.
 
 4. **Parse and compare** — Parse and compare artifacts (logs, profiles, JSON exports, sqlite diffs, or your recorded metrics). Read **benchmark-checklist** and **principle-explain-the-number** again on the delta. “Inconclusive” or wrong-surface comparison is not a pass—say so explicitly.
 
-5. **Verify improvement** — Read **principle-prove-it-works** and apply it: the post-fix measurement must show the intended improvement on the same surface and workload as the baseline. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook.
+5. **Verify improvement** — Read **principle-prove-it-works** and apply it: the post-fix measurement must show the intended improvement on the same surface and workload as the baseline. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook. Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
 
 ## Reply
 

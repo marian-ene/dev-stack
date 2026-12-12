@@ -51,4 +51,4 @@ Read **show-me-your-work** and keep the canonical TSV decision log; add a scratc
 
 Check the whole against the Phase A predicate on the real product, not just the harness. Encode any recurring correction as a gate, a lint rule, a check, or a script (**principle-encode-lessons-in-structure**).
 
-**Reply:** the playbook you designed, the rigor level and why, where the decision trail lives, what's verified against the predicate, and what's still open.
+**Reply:** the playbook you designed, the rigor level and why, where the decision trail lives, what's verified against the predicate, and what's still open. Before that reply, the lead writes this run's one telemetry file per `../dev-stack-mode/telemetry.md`. The run is unfinished while that `run` line is missing.
