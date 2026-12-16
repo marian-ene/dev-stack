@@ -17,9 +17,18 @@ Portable **skills and runtime config** for rigorous agent work in a **meta-works
 
    The slash menu only lists skills the harness already indexes. The pack stays in `dev-stack/skills/`. From the folder you opened (the meta root, or a single project root that contains `dev-stack/`), link that folder once:
 
-   ```text
-   Windows: cmd /c mklink /J .agents\skills dev-stack\skills
-   macOS and Linux: ln -s dev-stack/skills .agents/skills
+   **Windows (PowerShell)**
+
+   ```powershell
+   New-Item -ItemType Directory -Force -Path .agents | Out-Null
+   New-Item -ItemType Junction -Path .agents\skills -Target (Resolve-Path .\dev-stack\skills).Path
+   ```
+
+   **macOS and Linux**
+
+   ```bash
+   mkdir -p .agents
+   ln -s dev-stack/skills .agents/skills
    ```
 
    `.agents/skills` is the shared place Copilot, Codex, Cursor, and Claude Code read. After a new chat, `/setup-dev-stack` (Copilot, Cursor, Claude Code) or `$setup-dev-stack` (Codex). The name is the skill name in the file, not the path. If `.agents/skills` already exists, do not replace it.
