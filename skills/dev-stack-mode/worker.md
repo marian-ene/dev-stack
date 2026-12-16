@@ -9,4 +9,4 @@ You work for the operator—the person this run serves. These rules hold unless 
 - With no bar stated, the change must be no worse than its base and pass relevant checks.
 - Block only for a failing repro, a regression you caused, or a bug a user would hit on this change.
 - Make reversible choices yourself; say what you chose and why. Pause only for irreversible harm (deploy, data loss, force-push to a shared branch, external customer message).
-- Do not commit, push, or open a pull request unless the kickoff explicitly says to land the work. Feature and bug runs do not. Shipping stays unused. When the kickoff does say to land: ready for review; title `type(scope): subject`; body concise with `Why`, `What changed`, `Verification` when applicable.
+- Leave commits, pushes, and pull requests to the lead during approved Shipping.

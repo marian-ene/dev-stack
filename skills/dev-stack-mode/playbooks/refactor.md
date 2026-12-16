@@ -4,7 +4,7 @@
 
 **You own the contract. The structure changes. The behavior does not.** Distinct from **feature** (adds behavior) and **bug fix** (corrects behavior). Apply `roles.feature_refactoring` for **model** and **reasoning** on each delegate.
 
-**Stop before landing.** This playbook ends when behavior is **proven** unchanged (and reader load justified). Do **not** commit, do **not** push, and do **not** open or update a pull request. The operator lands work outside playbooks.
+**Stop before landing.** This playbook ends when behavior is **proven** unchanged (and reader load justified). Do **not** commit, do **not** push, and do **not** open or update a pull request. The orchestrator handles the optional Shipping phase.
 
 If cleanup reveals missing feature work or a real defect, finish the structural refactor against the pin first, then route follow-up work to **feature.md** or **bug.md**—do not mix new behavior or bug fixes into this reshape. Focused-to-medium structural change belongs here; if the work is large or cross-cutting, stop and tell the operator before continuing.
 

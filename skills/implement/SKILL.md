@@ -13,7 +13,7 @@ This is the skill that edits application code, tests, and configuration required
 
 Run under the playbook code role. Feature work uses `roles.feature_refactoring`. Bug work that reaches this skill uses `roles.bug_fix`. Default reasoning is `medium`. Do not use `roles.planning` for the edits. The code-review pass after the edits does not use this role's model.
 
-A dev-stack-mode feature or bug run stops before commit, push, and pull request. Do not land the work. Shipping stays unused.
+This skill leaves verified changes in the working tree. In dev-stack-mode, the orchestrator handles the optional Shipping phase after implementation and review.
 
 ## Project brain and stories
 

@@ -6,7 +6,7 @@
 
 **Scope:** Endpoint or workload performance (latency, throughput, resource use on a defined path). This is not sustained metric hillclimbing—one targeted improvement with before/after proof.
 
-**Stop before landing.** This playbook ends when the improvement is **proven** with comparable measurements. Do **not** commit, do **not** push, and do **not** open or update a pull request. The operator lands work outside playbooks.
+**Stop before landing.** This playbook ends when the improvement is **proven** with comparable measurements. Do **not** commit, do **not** push, and do **not** open or update a pull request. The orchestrator handles the optional Shipping phase.
 
 Copy the numbered steps below into the todo list in order.
 

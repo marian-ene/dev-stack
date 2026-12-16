@@ -32,7 +32,9 @@ Portable **skills and runtime config** for rigorous agent work in a **meta-works
 
 5. Run **`dev-stack-mode`** for tasks (`dev-stack/skills/dev-stack-mode/SKILL.md`).
 
-   A feature or bug run reads the project brain, grills the change, asks once whether to write a spec and tasks, and sizes the task before any git command. It confirms the current sprint, cuts a branch only in the repos in scope, runs the matching playbook, and updates only the brain pages the change touched. It does not map the whole meta folder. Full-meta mapping is a separate request: the operator starts `project-mapping` on purpose. The run stops before commit, push, and pull request.
+   A feature or bug run reads the project brain, grills the change, asks once whether to write a spec and tasks, and sizes the task before any git command. It confirms the current sprint, cuts a branch only in the repos in scope, runs the matching playbook, and updates only the brain pages the change touched. Full-meta mapping is a separate `project-mapping` request.
+
+   [Shipping](skills/dev-stack-mode/playbooks/shipping.md) is opt-in. Once implementation passes verification, the agent asks once whether to commit, push, and open or update PRs. Shipping ends with the PR links. The operator handles merge separately. Say “with Shipping” or “skip Shipping” at kickoff to settle that choice up front. To open PRs for already verified work later, ask `dev-stack-mode` to run Shipping for the repo and branch.
 
    Disable MCP servers this session does not need. Unused servers add noise and extra tool surface.
 

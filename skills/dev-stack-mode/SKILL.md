@@ -1,6 +1,6 @@
 ---
 name: dev-stack-mode
-description: Rigorous meta-workspace orchestrator. Feature and bug runs read the brain, grill, ask once about spec and tasks, size the task, confirm the release, then cut a branch only in the repos in scope. Stops before commit, push, and pull request.
+description: Rigorous meta-workspace orchestrator. Feature and bug runs read the brain, grill, ask once about spec and tasks, size the task, confirm the release, then cut a branch only in the repos in scope. Shipping requires explicit opt-in.
 disable-model-invocation: true
 ---
 
@@ -22,7 +22,7 @@ Read a skill when its phase starts, at most once. Do not preload the catalog.
 - **Telemetry.** At the start, pick one new file under `<meta>/.dev-stack/telemetry/`. Read [telemetry.md](telemetry.md) once. Before the final reply, append the `run` line. A run without that line is not finished. Do not read the folder back.
 - **Code.** Name the data shape first. Across a boundary, settle usage and types before implementation.
 - **Red then Green.** Every implementation writes a failing test, runs it, then makes the change that makes it pass. A feature loads `tdd-plan` and does not stop there. A bug loads `tdd`, and that cheap failing test is required. The two skills stay separate. Before Red, verify the test project path exists.
-- **Stop before landing.** Do not commit, push, or open a pull request. Shipping stays unused unless the operator explicitly invokes it.
+- **Shipping is opt-in.** The lead runs [Shipping](#shipping) only with the operator's explicit approval for the work in scope. Implementation and review finish before commit, push, or PR.
 - **Prose.** Read `../unslop/SKILL.md` once before the reply the operator will read. Drafts the operator asked for use `../technical-writing/SKILL.md` once.
 - **Brain and stories** live under `<meta>/.dev-stack/`. Do not write them under `docs/` or inside the `dev-stack/` pack. If `docs/brain/README.md` exists, read it once.
 - **Judges and reviewers** never use a code-role model. Panel counts and the Opus rule are in [panels.md](panels.md).
@@ -69,11 +69,12 @@ Also read `project.yaml` when it exists. `docs_index` is `.dev-stack/brain/READM
 | Bug fix | `../tdd/SKILL.md` |
 | Code review | `../code-review/SKILL.md` |
 | Brain touch or full-meta | `../project-mapping/SKILL.md` under `roles.brain` |
+| Shipping, after approval and proof | `playbooks/shipping.md` |
 | Named principle, unslop, teach, recall, correct, show-me-your-work | that skill, when the step starts |
 
 ## Feature and bug chain
 
-Do not load `playbooks/shipping.md`. Other playbooks do not run this chain. They read the brain index when it exists and do not start full-meta mapping.
+Other playbooks do not run this chain. They read the brain index when it exists and do not start full-meta mapping.
 
 1. **Read the brain.** `<meta>/.dev-stack/brain/README.md`, or `docs/brain/README.md` once if that is all that exists. Do not create the brain. Full-meta mapping is a separate operator request and writes only under `.dev-stack/brain/` with `roles.brain`.
 2. **Grill.** `roles.planning`. One change. Code stays read-only. Page edits, if any, use `roles.brain`. Keep the agreement for implement when spec and tasks are skipped.
@@ -82,7 +83,21 @@ Do not load `playbooks/shipping.md`. Other playbooks do not run this chain. They
 5. **Release, then branch.** A release is one sprint. Confirm `git.yaml` `release.last_known` with the operator and update `release.last_known` and `repos.<key>.current_release` for repos in scope. Then cut the branch only in repos the spec names, or the grill agreement when the spec was skipped. Feature uses `kinds.feature`. A sprint bug uses `kinds.bugfix`. A production defect on trunk uses `kinds.hotfix`; ask once if unclear. Refactor and perf still use Git policy below, and they confirm the release before the cut.
 6. **Playbook.** Feature code role `feature_refactoring`. Bug code role `bug_fix`. Panels follow the size. Red then Green. Code review uses a reviewer seat, not the code role. The leading session applies the fixes.
 7. **Brain touch.** `roles.brain`. Only pages this change touched. Do not remap.
-8. **Stop.** Proof stays in the working tree. Append a `close` row: decision is stop before landing, evidence is configured vs actual model for the lead and each delegate, result is match or mismatch. Append the telemetry `run` line before the reply.
+8. **Shipping decision.** Follow [Shipping](#shipping). Append a `close` row with the Shipping outcome as the decision, configured vs actual model for the lead and each delegate as evidence, and match or mismatch as the result. Append the telemetry `run` line before the final reply.
+
+## Shipping
+
+Read the operator's Shipping choice at kickoff and honor any later change to it. The choice applies to the work in scope for this run.
+
+Shipping ends when the PRs are open or updated. Merge is the operator's responsibility.
+
+- If the operator asks for Shipping up front, finish the implementation and verification first, then run Shipping without asking again.
+- If the operator asks to skip Shipping, leave the work in the working tree and close the run without asking.
+- If the operator gave no preference, ask once after the work is proven and any required brain update is done: “Run Shipping now to commit and push the work and open or update the PRs?” Wait for an explicit yes before proceeding. A no leaves the work in the working tree.
+
+Use this decision after a feature, bug, refactor, or perf run passes its required verification. A failed or inconclusive result blocks Shipping. Read `playbooks/shipping.md` only when there is both approval and proof. When Shipping follows implementation in the same run, use the same telemetry file and close the run after Shipping reports its outcome.
+
+An explicit Shipping-only request routes directly to `playbooks/shipping.md` for the finished work. Resolve the intended repo and branch and check the existing proof before any Git or PR write. Ask only for scope that cannot be determined from the request and workspace. This route also works after an earlier run ended without Shipping.
 
 ## Git policy
 
@@ -95,11 +110,11 @@ For refactor and perf, run this before the first edit. For feature and bug, run 
 5. `cut_from: trunk` uses that repo’s trunk. `cut_from: current_release` uses the confirmed release branch. Create the work branch from `branch_pattern`.
 6. Say the repo, base, branch name, and kind.
 
-Investigation and judgment do not cut a branch unless the operator asks. `pr_targets` is where a later landing might go. This run does not push or open a PR.
+Investigation and judgment do not cut a branch unless the operator asks. Shipping reads `pr_targets` when resolving the base branch for each PR.
 
 ## Playbooks
 
-Match one file under `playbooks/`. Copy its steps, then run them. Tell the operator the playbook name and the code role. The playbook does not open a second telemetry file. It is unfinished until this run's `run` line exists.
+Match a primary file under `playbooks/`. Copy its steps, then run them. Tell the operator the playbook name and the code role. When implementation is the primary playbook, apply the Shipping decision after it returns. Use one telemetry file for the run, including any Shipping phase.
 
 | Playbook | Code or runtime role | File |
 |----------|----------------------|------|
@@ -115,9 +130,9 @@ Match one file under `playbooks/`. Copy its steps, then run them. Tell the opera
 | Trace forensics | `judgment_prose` | `trace-forensics.md` |
 | Session pickup | `feature_refactoring` or `judgment_prose` | `session-pickup.md` |
 | Multi-phase plan | `judgment_prose` | `multi-phase-plan.md` |
-| Shipping | reserved | `shipping.md` — do not load |
+| Shipping | code role that produced the change | `shipping.md` |
 
-Session pickup uses `judgment_prose` when the rest is read-only. Landing-only asks stop. A plan with no implementation opens `multi-phase-plan.md`. Resuming one prior session opens `session-pickup.md`. If nothing else fits, ask the operator to pick between the two closest playbooks.
+Session pickup uses `judgment_prose` when the rest is read-only. A plan with no implementation opens `multi-phase-plan.md`. Resuming one prior session opens `session-pickup.md`. If nothing else fits, ask the operator to pick between the two closest playbooks.
 
 ## Data investigation
 

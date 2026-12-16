@@ -4,7 +4,7 @@
 
 **You own the resume point.** Read the prior trail; don't redo completed work.
 
-**Stop before landing.** This playbook ends when you name the resume point and route the remainder; the routed playbook still stops before landing unless the operator explicitly invokes shipping.
+**Shipping.** Carry the operator's Shipping choice into the routed work. The orchestrator applies the Shipping decision once the work is proven.
 
 Copy the numbered steps below into the todo list in order.
 

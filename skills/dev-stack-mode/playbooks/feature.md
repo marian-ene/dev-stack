@@ -6,7 +6,7 @@
 
 **You own the design.** Plan, review, verify. Delegate implementation when useful; stay in the lead. Apply `roles.feature_refactoring` for **model** and **reasoning** on implementation delegates. Judges and reviewers do not use this role.
 
-**Stop before landing.** This playbook ends when the work is **proven** on the matching surface. Do **not** commit, do **not** push, and do **not** open or update a pull request. The operator lands work outside playbooks.
+**Stop before landing.** This playbook ends when the work is **proven** on the matching surface. Do **not** commit, do **not** push, and do **not** open or update a pull request. The orchestrator handles the optional Shipping phase.
 
 Copy the numbered steps below into the todo list in order.
 
