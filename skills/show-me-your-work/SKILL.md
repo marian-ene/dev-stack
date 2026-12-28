@@ -29,7 +29,7 @@ A run is one agent conversation. When a run adds to a log that already has rows,
 
 ## Where it lives
 
-By default the log is a working artifact, not committed. On a feature or bug story, keep it at `<meta>/.dev-stack/stories/<id>/decisions.tsv`. Otherwise keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once. Leave it out of git unless the operator asks to land the trail. A story log includes a `sizing` row (`phase` sizing, `decision` S, M, or L, `why` the signal that set the tier, `evidence` the five signals) and a `close` row (`phase` close, `decision` the Shipping outcome, `evidence` configured vs actual model for the lead and each delegate, `result` match or mismatch).
+By default the log is a working artifact, not committed. On a feature or bug story, keep it at `<meta>/.dev-stack/stories/<id>/decisions.tsv`. Otherwise keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once. Leave it out of git unless the operator asks to land the trail. A story log includes a `sizing` row (`phase` sizing, `decision` S, M, or L, `why` the signal that set the tier, `evidence` the five signals) and a `close` row (`phase` close, `decision` the Shipping outcome, `evidence` configured vs actual model for the lead and each delegate, `result` match or mismatch). Actual is the harness slug that ran, not the configured name.
 
 ## Rules
 
@@ -46,7 +46,7 @@ Before handing back, walk this run's rows against what actually happened in the 
 
 ## Optional second read
 
-When the run is high-stakes, a fresh delegate may read the log and transcript and list flags for the operator (weak evidence, skipped verification, risky scope). End with an **Attention** section: `reviewed by <delegate role>` and flags, or `No flags`.
+When the run is high-stakes, a fresh delegate may read the log and transcript and list flags for the operator (weak evidence, skipped verification, risky scope). Spawn that delegate with a non-fast model and fast disabled. End with an **Attention** section: `reviewed by <delegate role>` and flags, or `No flags`.
 
 ## Composing
 

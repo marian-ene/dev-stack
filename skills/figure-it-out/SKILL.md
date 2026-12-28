@@ -30,7 +30,7 @@ Decompose into atomic, independently verifiable units. Sequence riskiest-unknown
 
 - Build or wire the verification harness before the work, with the baseline captured from the pre-change state, so checks read as "old value vs new value". When no harness exists, read **create-verification-skill** or use **control** on the matching surface.
 - For one-way-door design decisions, read **architect** once the shape is still open. Skip it for mechanical work whose shape is already concrete. A second pass over a settled design is over-engineering (**principle-laziness-protocol**). When blast radius is high, read **blast-radius** before committing to the design.
-- Decide what fans out. Parallelize only across seams, with disjoint files or delegates and **principle-separate-before-serializing-shared-state**. Give each delegate **`roles.feature_refactoring`** or **`roles.judgment_prose`** from runtime.yaml as appropriate. Don't over-fan.
+- Decide what fans out. Parallelize only across seams, with disjoint files or delegates and **principle-separate-before-serializing-shared-state**. Give each delegate **`roles.feature_refactoring`** or **`roles.judgment_prose`** from runtime.yaml as appropriate. Spawn with that non-fast model and fast disabled. Don't over-fan.
 - Write the designed phase list down. That list is what the operator reviews.
 
 Then execute the design. Add its steps to the todolist as concrete items between the Phase C and Phase D entries. Run each under the Phase C loop discipline, and weave the Phase D log through them as each step lands.

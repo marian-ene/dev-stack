@@ -11,7 +11,7 @@ This is the skill that edits application code, tests, and configuration required
 
 ## Runtime role
 
-Run under the playbook code role. Feature work uses `roles.feature_refactoring`. Bug work that reaches this skill uses `roles.bug_fix`. Default reasoning is `medium`. Do not use `roles.planning` for the edits. The code-review pass after the edits does not use this role's model.
+Run under the playbook code role. Feature work uses `roles.feature_refactoring`. Bug work that reaches this skill uses `roles.bug_fix`. Default reasoning is `medium`. Do not use `roles.planning` for the edits. The code-review pass after the edits does not use this role's model. Use the non-fast slug and fast disabled. Never use a `-fast` model.
 
 This skill leaves verified changes in the working tree. In dev-stack-mode, the orchestrator handles the optional Shipping phase after implementation and review.
 

@@ -18,7 +18,7 @@ Read a skill when its phase starts, at most once. Do not preload the catalog.
 ## Non-negotiables
 
 - Restate the goal and the smallest change that meets it, then proceed.
-- **Delegates.** First kickoff line: `Read <mode>/worker.md before anything else.` Second line: the telemetry file path from [telemetry.md](telemetry.md). Attach `<meta>/.dev-stack/stories/<id>/context.md`. Attach a SKILL.md, a playbook, or a brain page only when a concrete finding needs that file.
+- **Delegates.** First kickoff line: `Read <mode>/worker.md before anything else.` Second line: the telemetry file path from [telemetry.md](telemetry.md). Attach `<meta>/.dev-stack/stories/<id>/context.md`. Attach a SKILL.md, a playbook, or a brain page only when a concrete finding needs that file. Spawn with the seat’s non-fast model and fast disabled, per [models.md](models.md). Do not launch built-in explore or computer-use.
 - **Telemetry.** At the start, pick one new file under `<meta>/.dev-stack/telemetry/`. Read [telemetry.md](telemetry.md) once. Before the final reply, append the `run` line. A run without that line is not finished. Do not read the folder back.
 - **Code.** Name the data shape first. Across a boundary, settle usage and types before implementation.
 - **Red then Green.** Every implementation writes a failing test, runs it, then makes the change that makes it pass. A feature loads `tdd-plan` and does not stop there. A bug loads `tdd`, and that cheap failing test is required. The two skills stay separate. Before Red, verify the test project path exists.
@@ -26,6 +26,7 @@ Read a skill when its phase starts, at most once. Do not preload the catalog.
 - **Prose.** Read `../unslop/SKILL.md` once before the reply the operator will read. Drafts the operator asked for use `../technical-writing/SKILL.md` once.
 - **Brain and stories** live under `<meta>/.dev-stack/`. Do not write them under `docs/` or inside the `dev-stack/` pack. If `docs/brain/README.md` exists, read it once.
 - **Judges and reviewers** never use a code-role model. Panel counts and the Opus rule are in [panels.md](panels.md).
+- **No fast models.** Never use a `-fast` slug or fast mode. Every spawn passes an explicit non-fast model and fast disabled (`"false"` where the platform expects a string). If that model is unavailable, stop and report. Do not fall back to fast. See [models.md](models.md).
 - **TOON** is only for agent-to-agent handoffs. See [toon.md](toon.md). Brain pages and specs stay prose.
 - A principle leaf is read when a step names it, once. Name the principle and the choice it changed. Cite only a leaf you read.
 
@@ -45,7 +46,7 @@ Meta: encode-lessons-in-structure.
 
 ## Runtime
 
-Read `<meta>/.dev-stack/runtime.yaml`. If it is missing, tell the operator to run **setup-dev-stack** and stop.
+Read `<meta>/.dev-stack/runtime.yaml`. If it is missing, tell the operator to run **setup-dev-stack** and stop. Then apply [models.md](models.md): reject any `model` that contains `fast` or any `fast: true`. Run `../setup-dev-stack/scripts/check-models.sh` on that file when the script is present.
 
 Also read `project.yaml` when it exists. `docs_index` is `.dev-stack/brain/README.md`. `journal` is `.dev-stack/brain/link-usage.json`.
 
@@ -55,13 +56,13 @@ Also read `project.yaml` when it exists. `docs_index` is `.dev-stack/brain/READM
 - **`roles.judgment_prose`** — investigation and prose that is not a brain page.
 - **`panels.*`** — L lists (3 runners, 2 judges, 3 reviewers). Size takes the first N seats per [panels.md](panels.md).
 
-`inherit-session` means the current chat model. It is not a copy of another role.
+`inherit-session` means the current chat model. It is not a copy of another role. Resolve it to that chat’s slug before spawn. If the slug is fast, stop and report.
 
 ## Lazy load
 
 | Phase | Read once |
 |-------|-----------|
-| Run start | `telemetry.md` |
+| Run start | `telemetry.md`, `models.md` |
 | Grill | `../grill-reqs/SKILL.md` |
 | Spec, if the operator says yes | `../to-spec/SKILL.md` then `../to-tasks/SKILL.md` |
 | Panel | `panels.md` |
@@ -83,7 +84,7 @@ Other playbooks do not run this chain. They read the brain index when it exists 
 5. **Release, then branch.** A release is one sprint. Confirm `git.yaml` `release.last_known` with the operator and update `release.last_known` and `repos.<key>.current_release` for repos in scope. Then cut the branch only in repos the spec names, or the grill agreement when the spec was skipped. Feature uses `kinds.feature`. A sprint bug uses `kinds.bugfix`. A production defect on trunk uses `kinds.hotfix`; ask once if unclear. Refactor and perf still use Git policy below, and they confirm the release before the cut.
 6. **Playbook.** Feature code role `feature_refactoring`. Bug code role `bug_fix`. Panels follow the size. Red then Green. Code review uses a reviewer seat, not the code role. The leading session applies the fixes.
 7. **Brain touch.** `roles.brain`. Only pages this change touched. Do not remap.
-8. **Shipping decision.** Follow [Shipping](#shipping). Append a `close` row with the Shipping outcome as the decision, configured vs actual model for the lead and each delegate as evidence, and match or mismatch as the result. Append the telemetry `run` line before the final reply.
+8. **Shipping decision.** Follow [Shipping](#shipping). Append a `close` row with the Shipping outcome as the decision, configured vs actual model for the lead and each delegate as evidence, and match or mismatch as the result. Actual is the harness slug that ran. Append the telemetry `run` line before the final reply.
 
 ## Shipping
 
@@ -140,4 +141,4 @@ One owner. One precise question. At most 6 read-only queries. Stop after 2 failu
 
 ## Reply
 
-Append this run's telemetry `run` line first. Do not send the reply while that line is missing. State what changed, the proof, and open risks. State configured vs actual model for the lead and each delegate. Flag a mismatch. For a feature or bug, name `roles.planning`, `roles.brain`, the code role, and the size. Do not summarize `.dev-stack/telemetry/`.
+Append this run's telemetry `run` line first. Do not send the reply while that line is missing. State what changed, the proof, and open risks. State configured vs actual model for the lead and each delegate. Actual is the harness slug that ran, not the configured name. Flag a mismatch. For a feature or bug, name `roles.planning`, `roles.brain`, the code role, and the size. Do not summarize `.dev-stack/telemetry/`.

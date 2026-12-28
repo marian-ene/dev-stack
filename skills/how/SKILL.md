@@ -14,7 +14,7 @@ If the scope is ambiguous, state your interpretation and explore. The operator c
 
 Produce an architectural explanation a senior engineer unfamiliar with the area could read and walk away with a solid mental model — architecture clear enough to start working confidently.
 
-For a large scope, delegate read-only exploration under **`roles.judgment_prose`** from runtime.yaml and read **principle-guard-the-context-window**: bulk exploration stays in the delegate; the main thread keeps a concise summary. For a small scope, explore inline.
+For a large scope, delegate read-only exploration under **`roles.judgment_prose`** from runtime.yaml and read **principle-guard-the-context-window**: bulk exploration stays in the delegate; the main thread keeps a concise summary. Spawn that delegate with the non-fast `judgment_prose` model and fast disabled. Do not launch built-in explore. For a small scope, explore inline.
 
 Brief for delegates:
 

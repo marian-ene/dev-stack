@@ -10,3 +10,4 @@ disable-model-invocation: true
 
 **Pattern:**
 - **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs.
+- **Spawn non-fast.** A subagent uses an explicit non-fast model and fast disabled. Do not launch built-in explore. See `../dev-stack-mode/models.md` when that file exists.

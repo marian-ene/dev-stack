@@ -1,6 +1,6 @@
 # Shipping playbook
 
-**Runtime role:** `feature_refactoring` unless the work used another code role; match the playbook that produced the change.
+**Runtime role:** `feature_refactoring` unless the work used another code role; match the playbook that produced the change. Use the non-fast slug. Never a `-fast` model.
 
 **Scope.** Run this playbook after the operator requests Shipping or accepts the [Shipping prompt](../SKILL.md#shipping). That approval covers committing, pushing, and opening or updating PRs for the verified work in scope. The operator owns merge. Never merge a PR, enable auto-merge, or ask for merge approval during Shipping.
 

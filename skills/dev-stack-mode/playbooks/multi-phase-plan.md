@@ -1,6 +1,6 @@
 # Multi-phase plan playbook
 
-**Runtime role:** `judgment_prose` from `<meta-root>/.dev-stack/runtime.yaml`
+**Runtime role:** `judgment_prose` from `<meta-root>/.dev-stack/runtime.yaml`. Use the non-fast slug. Never a `-fast` model.
 
 **You own the plan, not the code.** The plan is a checklist an owner runs box by box and the operator audits from the evidence. The plan file is the deliverable. Do **not** implement product changes in this playbook.
 

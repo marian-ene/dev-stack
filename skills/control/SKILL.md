@@ -12,5 +12,6 @@ Reproduce and verify on the surface users touch, not a proxy.
 - Otherwise follow documented launch and drive steps: HTTP for APIs, CLI commands, UI flows, or scheduled jobs the project already uses to prove behavior.
 - Capture evidence the operator can inspect: command output, logs, screenshots, traces, or recordings.
 - Run it yourself before asking the operator to reproduce. Ask the operator only when you state a specific reason the surface cannot be driven yet, and only after you exhaust what you can run locally.
+- Do not launch the built-in browser or computer-use subagent. That seat pins its own model, and the skill cannot set it from `runtime.yaml`. Drive the surface in this session. See `../dev-stack-mode/models.md`.
 
 This skill does not commit, push, or open pull requests; it defines how to drive and observe.

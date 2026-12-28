@@ -30,6 +30,8 @@ Before returning, append exactly one line:
 
 Add `"tokens_reported"` only when the harness reported a number. Omit the key otherwise.
 
+`model` is the actual slug the harness reports for that delegate. Do not copy the configured `runtime.yaml` name. If the harness reports a `-fast` slug, write that slug.
+
 `tokens_estimate` is always `(characters read + characters written) / 4`, rounded to the nearest integer, and at least 0. Count characters this delegate read and wrote. The estimate is required even when `tokens_reported` is present.
 
 `role` is the seat the kickoff names: `runner-1`, `judge-1`, `reviewer-1`, `final-review`, `implement`, `brain`, or that seat's name. The lead does not append a delegate line for itself.
@@ -50,7 +52,7 @@ Add `"tokens_reported"` only when the harness reported a number. Omit the key ot
 - `skills_loaded` names the skills this run read.
 - `brain_pages_touched` are paths relative to the meta root. Paths only.
 - `panel_counts` counts seats that ran. `final_review` is 1 when L ran `no_reviewers[2]` as the final review seat; otherwise 0.
-- `configured_model` and `actual_model` are the lead's models.
+- `configured_model` is the lead's configured model. `actual_model` is the slug the harness reports for the lead. Do not copy configured into actual.
 - `wall_time_s` is seconds from the start of the run to this line.
 - `files_touched.paths` are repo-relative file paths. `repos_touched.paths` are repo directory names. Both include `count`.
 - `proof_passed` is true, false, or null. False includes an inconclusive proof. Null when the playbook has no proof step.
