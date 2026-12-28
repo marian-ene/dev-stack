@@ -63,7 +63,7 @@ Name the current code-role reasoning if the yaml already sets one.
 - For **`judgment_prose`**, you may set reasoning one step below the baseline when baseline is `high`, if the operator agrees. Otherwise it follows the baseline. Fresh default is `medium`.
 - Each **panel** seat gets its own `reasoning`. Default all seats to the baseline unless customized. Fresh default is `medium`.
 
-**(c) Models.** Ask each question with who uses the model and why. Accept any non-empty string. Do not validate it against a vendor API. Do not copy the implement model onto judges, reviewers, or `roles.brain`.
+**(c) Models.** Ask each question with who uses the model and why. Accept any non-empty string that does not contain `fast`. Reject a slug that contains `fast` and ask again. Do not validate it against a vendor API. Do not copy the implement model onto judges, reviewers, or `roles.brain`. Store the non-fast slug. Spawn later adds `[fast=false]`.
 
 1. **Planning.** Who: `grill-reqs`, `to-spec`, `to-tasks`. Why: they settle behavior and the contract before any code. Reasoning stays `high`. Default `inherit-session` if the operator names none.
 2. **Brain.** Who: `project-mapping` and every brain page write or edit. Why: those pages are the project's business logic and must not be written by the implement model. Ask for a strong model, Sol or Opus. The operator types the slug. Reasoning `high`. If they name the same string as implement, ask again.
@@ -73,11 +73,11 @@ Name the current code-role reasoning if the yaml already sets one.
 
 Runner seats may use the implement model. They stay non-Opus on S and M.
 
-**(d) Show and confirm.** Show planning, brain, each code role, and the L lists (3 runners, 2 judges, 3 reviewers) with `reasoning` and `model`. Say that size S, M, and L take the first 1, 2, or 3 runner seats, first 1 or 2 judge seats, and first 1, 2, or 3 reviewer seats. Ask accept as-is or change specific entries. Say that judges and reviewers are not the implementer.
+**(d) Show and confirm.** Show planning, brain, each code role, and the L lists (3 runners, 2 judges, 3 reviewers) with `reasoning` and `model`. Say that size S, M, and L take the first 1, 2, or 3 runner seats, first 1 or 2 judge seats, and first 1, 2, or 3 reviewer seats. Ask accept as-is or change specific entries. Say that judges and reviewers are not the implementer. Say that every stored slug is non-fast and that a run spawns with `[fast=false]`.
 
 ## Step 3 — Validate
 
-Every `reasoning` must be `low`, `medium`, or `high`. Every `model` must be a non-empty string.
+Every `reasoning` must be `low`, `medium`, or `high`. Every `model` must be a non-empty string. Reject any `model` whose slug contains `fast` (any case). Reject `fast: true` if that key is present. Run `scripts/check-models.sh` on the working yaml when the script is present.
 
 ## Step 4 — Write file
 
@@ -245,6 +245,7 @@ Tell the operator the absolute path of **`project.yaml`**, whether `.dev-stack/b
 |-----------|---------|
 | Pack not found | Clone `dev-stack/` under meta root |
 | Invalid reasoning | Must be low, medium, or high |
+| Fast model | Model slug must not contain fast. fast: true is not allowed |
 | Wrong version | Archive runtime.yaml or git.yaml and re-run |
 | No git remote | Ask operator for trunk and release branch names manually |
 | Brain path inside the pack or under docs/ | Refuse. New brain and story writes stay under the meta root `.dev-stack/` |

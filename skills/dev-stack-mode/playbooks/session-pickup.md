@@ -8,7 +8,7 @@
 
 Copy the numbered steps below into the todo list in order.
 
-1. **Locate the prior trail** — A local transcript under the active workspace (path from the environment), a cloud-agent URL the operator gives, or a branch/working tree state. Read metadata and last messages first, then scan back for decision points. For long transcripts, delegate a reduced timeline under **`roles.judgment_prose`** and read **principle-guard-the-context-window**.
+1. **Locate the prior trail** — A local transcript under the active workspace (path from the environment), a cloud-agent URL the operator gives, or a branch/working tree state. Read metadata and last messages first, then scan back for decision points. For long transcripts, delegate a reduced timeline under **`roles.judgment_prose`** and read **principle-guard-the-context-window**. Spawn with that non-fast model and fast disabled.
 
 2. **Reconstruct operational state** — Branch and worktree, what already changed (`git log`, `git diff` against the base when applicable), open todos, decisions made. The prior trail is authoritative input.
 

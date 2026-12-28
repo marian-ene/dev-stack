@@ -4,7 +4,7 @@
 
 **Planning already ran** in dev-stack-mode under `roles.planning` (reasoning high): read the brain, grill, then one ask about spec and tasks. Size is already recorded, and the branch is already cut only in the repos in scope. This playbook does not map the meta folder and does not build the brain. The brain index is `<meta-root>/.dev-stack/brain/README.md` (`project.yaml` `docs_index`). If that file is missing and `<meta-root>/docs/brain/README.md` exists, it was read once and is not a write target. Specs and tasks, when written, are under `<meta-root>/.dev-stack/stories/`. On a small bug the operator may have skipped spec and tasks. The fix then follows what grill agreed. When spec and tasks exist, follow them.
 
-**You own this task.** Plan, review, verify. Delegate investigation and implementation to delegates when useful; stay in the lead. Apply `roles.bug_fix` for **model** and **reasoning** on implementation and investigation delegates that are not panel judges or reviewers. Judges and reviewers do not use this role.
+**You own this task.** Plan, review, verify. Delegate investigation and implementation to delegates when useful; stay in the lead. Apply `roles.bug_fix` for **model** and **reasoning** on implementation and investigation delegates that are not panel judges or reviewers. Spawn with that non-fast model and fast disabled. Judges and reviewers do not use this role.
 
 **Red then Green.** Every implementation, feature or bug, writes a failing test, runs it, then makes the change that makes it pass. A feature loads `tdd-plan` and does not stop there. A bug loads `tdd`, and that cheap failing test is required. `tdd-plan` and `tdd` stay separate. This playbook loads **tdd**. It does not load **tdd-plan** or **implement**.
 

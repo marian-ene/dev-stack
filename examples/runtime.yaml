@@ -8,6 +8,7 @@
 # S and M seats are non-Opus. Opus at most once, and only on no_reviewers[2] when size is L.
 # Judges and reviewers do not use a code-role model.
 # inherit-session means the current chat model. Setup stores the slug the operator types.
+# Never store a slug that contains fast. Spawn passes [fast=false]. See skills/dev-stack-mode/models.md.
 
 version: 1
 roles:

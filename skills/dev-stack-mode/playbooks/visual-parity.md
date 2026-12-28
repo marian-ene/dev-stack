@@ -1,6 +1,6 @@
 # Visual parity playbook
 
-**Runtime role:** `feature_refactoring` from `<meta-root>/.dev-stack/runtime.yaml`
+**Runtime role:** `feature_refactoring` from `<meta-root>/.dev-stack/runtime.yaml`. Use the non-fast slug. Drive the surface with **control**. Do not launch computer-use.
 
 **You own pixel-exact equivalence.** The baseline is the spec. You do not tamper with it. Equivalence is verified by image diff, not by eye.
 

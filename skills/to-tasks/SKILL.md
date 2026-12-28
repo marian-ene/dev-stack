@@ -9,7 +9,7 @@ Turn one agreed change into a task plan that a fresh implementation session can 
 
 ## Runtime role
 
-When `<meta>/.dev-stack/runtime.yaml` exists, run under `roles.planning`: reasoning `high`, and that role's model. That model is the stronger planning model. Do not use `feature_refactoring`, `bug_fix`, or `perf_issue` for this skill.
+When `<meta>/.dev-stack/runtime.yaml` exists, run under `roles.planning`: reasoning `high`, and that role's non-fast model. That model is the stronger planning model. Never use a `-fast` slug. Do not use `feature_refactoring`, `bug_fix`, or `perf_issue` for this skill.
 
 dev-stack-mode asks once whether to write the spec and these tasks. Skip this skill when the operator says no. On a feature, written tasks stay the contract for the medium implement model. When they are skipped, implement follows the grill agreement and this skill does not run.
 

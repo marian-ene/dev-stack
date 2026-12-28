@@ -10,7 +10,7 @@ Distinct from live runtime instrumentation: here the capture already exists. The
 
 Copy the numbered steps below into the todo list in order.
 
-1. **Identify the format and load it** — Use the right tool for the artifact. For large artifacts, delegate parsing under **`roles.judgment_prose`** and read **principle-guard-the-context-window**; keep reduced findings in the main thread.
+1. **Identify the format and load it** — Use the right tool for the artifact. For large artifacts, delegate parsing under **`roles.judgment_prose`** and read **principle-guard-the-context-window**; keep reduced findings in the main thread. Spawn with that non-fast model and fast disabled.
 
 2. **Make it queryable** — Dump trace or heap data into a queryable shape (for example sqlite with one row per sample, frame, or node) before you reason.
 

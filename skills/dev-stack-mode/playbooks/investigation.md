@@ -2,7 +2,7 @@
 
 **Runtime role:** `judgment_prose` from `<meta-root>/.dev-stack/runtime.yaml`
 
-**You own the answer.** Plan, route, write. Investigation is **read-only**: a cited explanation or a recommendation, not a code change. Apply `roles.judgment_prose` when delegating research.
+**You own the answer.** Plan, route, write. Investigation is **read-only**: a cited explanation or a recommendation, not a code change. Apply `roles.judgment_prose` when delegating research. Spawn with that non-fast model and fast disabled. Do not launch built-in explore.
 
 **No patch.** Do not edit product code, commit, push, or open a pull request. If the operator wants a fix or feature next, stop and hand back so they can choose **bug.md**, **feature.md**, or another route.
 
