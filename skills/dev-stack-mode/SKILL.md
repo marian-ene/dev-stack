@@ -53,7 +53,7 @@ Also read `project.yaml` when it exists. `docs_index` is `.dev-stack/brain/READM
 - **`roles.brain`** — project-mapping and every brain page write or edit. Strong model chosen at setup (Sol or Opus). Not the implement model.
 - **Code roles** `feature_refactoring`, `bug_fix`, `perf_issue` — implement. Default reasoning medium.
 - **`roles.judgment_prose`** — investigation and prose that is not a brain page.
-- **`panels.*`** — M lists (3 runners, 2 judges, 3 reviewers). Size selects the counts. See [panels.md](panels.md).
+- **`panels.*`** — L lists (3 runners, 2 judges, 3 reviewers). Size takes the first N seats per [panels.md](panels.md).
 
 `inherit-session` means the current chat model. It is not a copy of another role.
 

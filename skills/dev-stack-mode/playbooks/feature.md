@@ -12,7 +12,7 @@ Copy the numbered steps below into the todo list in order.
 
 1. **Trace the subsystem** — Map the affected subsystem: entry points, data flow, and files you may touch.
 
-2. **Name the shape (panel)** — Read the **architect** skill when this step starts, once. Run the panel for the recorded size. The procedure is `../panels.md` (from this playbook’s parent folder). S: no runners or judges, the lead names the shape, one reviewer. M: 3 runners, 2 judges, 3 reviewers. L: 5, 3, 4, then one final review. Judges and reviewers use only their panel seats, never `roles.feature_refactoring`. S and M seats are non-Opus. The **leading session applies the fixes**. **Record the chosen shape** before continuing.
+2. **Name the shape (panel)** — Read the **architect** skill when this step starts, once. Run the panel for the recorded size. The procedure is `../panels.md` (from this playbook’s parent folder). S: 1 runner, 1 judge, 1 reviewer. M: 2 runners, 2 judges, 2 reviewers. L: 3 runners, 2 judges, 3 reviewers; `no_reviewers[2]` is the final review seat and the only Opus seat. Judges and reviewers use only their panel seats, never `roles.feature_refactoring`. S and M seats are non-Opus. The **leading session applies the fixes**. **Record the chosen shape** before continuing.
 
 3. **Throughput checkpoint** — Write four todo items. A dimension that genuinely does not apply (single file, no parallel work) keeps its item with `n/a: <reason>` rather than being dropped:
    - **Blocking first steps.** Gates run before parallel implementation.

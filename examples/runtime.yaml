@@ -4,8 +4,8 @@
 # planning: grill, to-spec, to-tasks. Reasoning high.
 # brain: project-mapping and every brain page edit. Strong model (Sol or Opus). Not implement.
 # feature_refactoring, bug_fix, perf_issue: implement. Default reasoning stays medium.
-# Panel lists below are the M lists (3, 2, 3). Size selects how many run.
-# S and M seats are non-Opus. Opus at most once, and only on an L final review.
+# Panel lists below are the L lists (3, 2, 3). Size takes the first N seats in each list.
+# S and M seats are non-Opus. Opus at most once, and only on no_reviewers[2] when size is L.
 # Judges and reviewers do not use a code-role model.
 # inherit-session means the current chat model. Setup stores the slug the operator types.
 
