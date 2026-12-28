@@ -37,7 +37,7 @@ Add `"tokens_reported"` only when the harness reported a number. Omit the key ot
 ### Run line
 
 ```json
-{"kind":"run","time":"2026-12-12T19:00:00Z","operator":null,"harness":null,"project":"<meta folder name>","playbook":"feature","size":"M","signals":{"repos":1,"public_contract_change":false,"estimated_lines":120,"unknowns":"bounded","design_shapes":2},"spec_written":true,"tasks_written":true,"principles":["model-the-domain"],"skills_loaded":["grill-reqs"],"brain_pages_touched":[".dev-stack/brain/flows/example.md"],"panel_counts":{"runners":3,"judges":2,"reviewers":3,"final_review":0},"configured_model":"inherit-session","actual_model":"inherit-session","wall_time_s":0,"files_touched":{"count":1,"paths":["src/a.cs"]},"repos_touched":{"count":1,"paths":["api"]},"proof_passed":true,"rework_rounds":0,"tokens_estimate":0}
+{"kind":"run","time":"2026-12-12T19:00:00Z","operator":null,"harness":null,"project":"<meta folder name>","playbook":"feature","size":"M","signals":{"repos":1,"public_contract_change":false,"estimated_lines":120,"unknowns":"bounded","design_shapes":2},"spec_written":true,"tasks_written":true,"principles":["model-the-domain"],"skills_loaded":["grill-reqs"],"brain_pages_touched":[".dev-stack/brain/flows/example.md"],"panel_counts":{"runners":2,"judges":2,"reviewers":2,"final_review":0},"configured_model":"inherit-session","actual_model":"inherit-session","wall_time_s":0,"files_touched":{"count":1,"paths":["src/a.cs"]},"repos_touched":{"count":1,"paths":["api"]},"proof_passed":true,"rework_rounds":0,"tokens_estimate":0}
 ```
 
 - `time` is when the run line is written, UTC.
@@ -49,7 +49,7 @@ Add `"tokens_reported"` only when the harness reported a number. Omit the key ot
 - `principles` names only the principle leaves that changed a decision.
 - `skills_loaded` names the skills this run read.
 - `brain_pages_touched` are paths relative to the meta root. Paths only.
-- `panel_counts` counts seats that ran. `final_review` is 0 or 1.
+- `panel_counts` counts seats that ran. `final_review` is 1 when L ran `no_reviewers[2]` as the final review seat; otherwise 0.
 - `configured_model` and `actual_model` are the lead's models.
 - `wall_time_s` is seconds from the start of the run to this line.
 - `files_touched.paths` are repo-relative file paths. `repos_touched.paths` are repo directory names. Both include `count`.

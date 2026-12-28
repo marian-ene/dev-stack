@@ -35,7 +35,7 @@ Portable **skills and runtime config** for rigorous agent work in a **meta-works
 
    Setup writes three files at the meta root. No IDE-specific paths.
 
-   - **`.dev-stack/runtime.yaml`** — planning (grill, spec, tasks), brain (Sol or Opus, for page writes), code roles (implement stays medium), and the M panel lists. Judges and reviewers are not the implement model.
+   - **`.dev-stack/runtime.yaml`** — planning (grill, spec, tasks), brain (Sol or Opus, for page writes), code roles (implement stays medium), and the L panel lists (3 runners, 2 judges, 3 reviewers; size picks how many run). Judges and reviewers are not the implement model.
    - **`.dev-stack/git.yaml`** — per-repo trunk, the release pattern, and the last known sprint. A story confirms that release before the branch is cut.
    - **`.dev-stack/project.yaml`** — points at `.dev-stack/brain/README.md` and the link journal. Setup does not create the brain. Stories, when a run writes them, go in `.dev-stack/stories/`. An existing `docs/brain/` may be read once. New pages are not written under `docs/`.
 

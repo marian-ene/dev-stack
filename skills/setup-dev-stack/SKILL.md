@@ -7,7 +7,7 @@ description: Configure dev-stack for a meta-workspace. Writes .dev-stack/runtime
 
 Writes at the meta root:
 
-- **`.dev-stack/runtime.yaml`** — planning, brain, code roles (implement stays medium), and the M panel lists
+- **`.dev-stack/runtime.yaml`** — planning, brain, code roles (implement stays medium), and the L panel lists (maximum seats)
 - **`.dev-stack/git.yaml`** — per-repo trunk and release, shared branch/PR kinds
 - **`.dev-stack/project.yaml`** — points at `.dev-stack/brain/README.md` and `.dev-stack/brain/link-usage.json`. Does not create the brain.
 
@@ -39,7 +39,7 @@ If missing, stop: clone dev-stack into `./dev-stack/` or open the dev-stack repo
 Path: `<meta-root>/.dev-stack/runtime.yaml`
 
 - **`version: 1`:** treat `roles` and `panels` as current values on re-run.
-- **Missing file:** use the Step 4 defaults. `planning` and `brain` are reasoning `high`. Code roles (`feature_refactoring`, `bug_fix`, `perf_issue`) and `judgment_prose` are reasoning `medium`. Panel lists stay 3, 2, and 3.
+- **Missing file:** use the Step 4 defaults. `planning` and `brain` are reasoning `high`. Code roles (`feature_refactoring`, `bug_fix`, `perf_issue`) and `judgment_prose` are reasoning `medium`. Panel lists stay 3, 2, and 3 (L maximum).
 - **Wrong version:** stop; archive the file before re-running.
 
 Drop any role or panel key not in Step 4. Add `planning` and `brain` when missing. There is no `hillclimb` and no `swarm_workers`. Re-running overwrites `runtime.yaml` and `git.yaml`. It does not delete `.dev-stack/brain/` or `.dev-stack/stories/`.
@@ -69,11 +69,11 @@ Name the current code-role reasoning if the yaml already sets one.
 2. **Brain.** Who: `project-mapping` and every brain page write or edit. Why: those pages are the project's business logic and must not be written by the implement model. Ask for a strong model, Sol or Opus. The operator types the slug. Reasoning `high`. If they name the same string as implement, ask again.
 3. **Implement.** Who: `feature_refactoring`, `bug_fix`, `perf_issue`. Why: the spec or the grill agreement already holds the decisions, so this model writes code. Default reasoning `medium`. Default model `inherit-session`.
 4. **Judges.** Who: `no_judges`. Why: they pick among variants and must not use the implement model. S and M seats are non-Opus. Default `inherit-session` only when that is not the implement slug and not Opus.
-5. **Reviewers.** Who: `no_reviewers`. Why: they attack the winner and must not use the implement model. S and M seats are non-Opus. Opus is allowed on at most one seat, and only as the L final review.
+5. **Reviewers.** Who: `no_reviewers`. Why: they attack the winner and must not use the implement model. S and M seats are non-Opus. Opus is allowed on at most one seat, and only on `no_reviewers[2]` when size is L.
 
 Runner seats may use the implement model. They stay non-Opus on S and M.
 
-**(d) Show and confirm.** Show planning, brain, each code role, and the M lists (3 runners, 2 judges, 3 reviewers) with `reasoning` and `model`. Ask accept as-is or change specific entries. Say that judges and reviewers are not the implementer.
+**(d) Show and confirm.** Show planning, brain, each code role, and the L lists (3 runners, 2 judges, 3 reviewers) with `reasoning` and `model`. Say that size S, M, and L take the first 1, 2, or 3 runner seats, first 1 or 2 judge seats, and first 1, 2, or 3 reviewer seats. Ask accept as-is or change specific entries. Say that judges and reviewers are not the implementer.
 
 ## Step 3 — Validate
 
