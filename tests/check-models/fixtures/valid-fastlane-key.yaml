@@ -1,0 +1,5 @@
+version: 1
+fastlane: on
+roles:
+  planning:
+    model: composer-2.5

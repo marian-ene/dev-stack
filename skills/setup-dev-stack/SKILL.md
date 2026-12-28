@@ -77,7 +77,7 @@ Runner seats may use the implement model. They stay non-Opus on S and M.
 
 ## Step 3 — Validate
 
-Every `reasoning` must be `low`, `medium`, or `high`. Every `model` must be a non-empty string. Reject any `model` whose slug contains `fast` (any case). Reject `fast: true` if that key is present. Run `scripts/check-models.sh` on the working yaml when the script is present.
+Every `reasoning` must be `low`, `medium`, or `high`. Every `model` must be a non-empty string. Reject fast-variant model slugs (for example `composer-2.5-fast`, including inline flow maps). Reject a whole key `fast` set to any YAML truthy value (`true`, `yes`, `on`, and quoted forms). Keys such as `breakfast` are fine. Run `scripts/check-models.sh` on the working yaml when the script is present. Fixture tests live in `tests/check-models/`.
 
 ## Step 4 — Write file
 

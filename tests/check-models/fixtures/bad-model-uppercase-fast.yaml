@@ -1,0 +1,4 @@
+version: 1
+roles:
+  bug_fix:
+    model: composer-2.5-FAST

@@ -1,0 +1,28 @@
+# id	expected_exit	fixture	notes
+valid-example-runtime	0	../../examples/runtime.yaml	setup example
+valid-relproof-shaped	0	fixtures/valid-relproof-shaped.yaml	panel block + flow
+valid-breakfast-key	0	fixtures/valid-breakfast-key.yaml	not the fast key
+valid-fastlane-key	0	fixtures/valid-fastlane-key.yaml	similar key name
+valid-fast-false	0	fixtures/valid-fast-false.yaml	explicit off
+valid-fast-false-quoted	0	fixtures/valid-fast-false-quoted.yaml	quoted false
+valid-model-in-word	0	fixtures/valid-model-in-word.yaml	fast substring in slug
+bad-fast-bool	1	fixtures/bad-fast-bool.yaml	block fast: true
+bad-fast-json-key	1	fixtures/bad-fast-json-key.yaml	"fast": true
+bad-fast-single-quoted-key	1	fixtures/bad-fast-single-quoted-key.yaml	'fast': true
+bad-fast-spaced-colon	1	fixtures/bad-fast-spaced-colon.yaml	fast : true
+bad-fast-yes	1	fixtures/bad-fast-yes.yaml	fast: yes
+bad-fast-on	1	fixtures/bad-fast-on.yaml	fast: on
+bad-fast-capital-true	1	fixtures/bad-fast-capital-true.yaml	fast: True
+bad-fast-allcaps-true	1	fixtures/bad-fast-allcaps-true.yaml	fast: TRUE
+bad-fast-y	1	fixtures/bad-fast-y.yaml	fast: y
+bad-model-block	1	fixtures/bad-model-block.yaml	composer-2.5-fast
+bad-model-flow-inline	1	fixtures/bad-model-flow-inline.yaml	{model: composer-2.5-fast}
+bad-model-medium-fast	1	fixtures/bad-model-medium-fast.yaml	grok-4.7-medium-fast
+bad-model-quoted-fast	1	fixtures/bad-model-quoted-fast.yaml	quoted fast slug
+bad-fast-string-true	1	fixtures/bad-fast-string-true.yaml	fast: "true"
+bad-fast-nested-role	1	fixtures/bad-fast-nested-role.yaml	fast under role
+bad-model-uppercase-fast	1	fixtures/bad-model-uppercase-fast.yaml	case variant
+valid-fast-no	0	fixtures/valid-fast-no.yaml	fast: no
+valid-fast-off	0	fixtures/valid-fast-off.yaml	fast: off
+bad-fast-in-flow-root	1	fixtures/bad-fast-in-flow-root.yaml	flow map fast
+valid-panel-three-seats	0	fixtures/valid-panel-three-seats.yaml	full panel lists

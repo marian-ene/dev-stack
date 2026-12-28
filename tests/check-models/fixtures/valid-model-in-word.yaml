@@ -1,0 +1,6 @@
+version: 1
+roles:
+  planning:
+    model: inherit-session
+  brain:
+    model: breakfast-themed-placeholder
