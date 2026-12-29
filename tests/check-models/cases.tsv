@@ -26,3 +26,9 @@ valid-fast-no	0	fixtures/valid-fast-no.yaml	fast: no
 valid-fast-off	0	fixtures/valid-fast-off.yaml	fast: off
 bad-fast-in-flow-root	1	fixtures/bad-fast-in-flow-root.yaml	flow map fast
 valid-panel-three-seats	0	fixtures/valid-panel-three-seats.yaml	full panel lists
+bad-model-bracket-fast-true	1	fixtures/bad-model-bracket-fast-true.yaml	[fast=true]
+bad-model-bracket-fast-spaced	1	fixtures/bad-model-bracket-fast-spaced.yaml	spaced bracket
+bad-model-fast-prefix	1	fixtures/bad-model-fast-prefix.yaml	fast-grok token
+bad-duplicate-fast-keys	1	fixtures/bad-duplicate-fast-keys.yaml	duplicate fast keys
+valid-model-bracket-fast-false	0	fixtures/valid-model-bracket-fast-false.yaml	[fast=false]
+valid-model-breakfast-token	0	fixtures/valid-model-breakfast-token.yaml	breakfast-1 slug

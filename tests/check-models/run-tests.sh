@@ -30,5 +30,14 @@ while IFS=$'\t' read -r id expect path notes || [[ -n "${id:-}" ]]; do
   fi
 done <"$manifest"
 echo "---"
-echo "ran $ran cases, failures $fail"
+echo "fixtures: ran $ran cases, failures $fail"
+env_fail=0
+env_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+set +e
+bash "$env_dir/test-environment.sh"
+env_fail=$?
+set -e
+fail=$((fail + env_fail))
+echo "---"
+echo "total failures $fail"
 exit "$fail"
