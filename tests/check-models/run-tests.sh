@@ -38,6 +38,16 @@ bash "$env_dir/test-environment.sh"
 env_fail=$?
 set -e
 fail=$((fail + env_fail))
+lint_fail=0
+py_script="$root/skills/setup-dev-stack/scripts/check_models.py"
+if command -v shellcheck >/dev/null 2>&1; then
+  shellcheck -S warning "$checker" "$env_dir/test-environment.sh" "$0" || lint_fail=1
+else
+  echo "skip shellcheck (not installed)"
+fi
+PYTHONPYCACHEPREFIX="${PYTHONPYCACHEPREFIX:-/tmp/check-models-pycache}" \
+  python3 -m py_compile "$py_script" || lint_fail=1
+fail=$((fail + lint_fail))
 echo "---"
 echo "total failures $fail"
 exit "$fail"
