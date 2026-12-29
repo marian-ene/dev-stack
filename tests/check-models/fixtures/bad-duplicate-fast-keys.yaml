@@ -1,0 +1,6 @@
+version: 1
+fast: true
+fast: false
+roles:
+  planning:
+    model: grok-4.7
