@@ -19,10 +19,7 @@ YAML_TRUTHY = frozenset({"true", "yes", "on", "y"})
 YAML_FALSY = frozenset({"false", "no", "off", "n"})
 
 _SLUG_TOKEN_SEP = re.compile(r"[-_.\[\]=,\s]+")
-_BRACKET_FAST_RE = re.compile(
-    r"\[\s*fast\s*=\s*([^]]*?)\s*\]",
-    re.IGNORECASE,
-)
+_BRACKET_INNER_RE = re.compile(r"\[([^\]]*)\]")
 
 
 class PyYAMLRequired(Exception):
@@ -30,6 +27,12 @@ class PyYAMLRequired(Exception):
 
 
 class CheckError(Exception):
+    def __init__(self, message: str) -> None:
+        super().__init__(message)
+        self.message = message
+
+
+class YamlStructureError(Exception):
     def __init__(self, message: str) -> None:
         super().__init__(message)
         self.message = message
@@ -58,35 +61,60 @@ def is_yaml_true(value: Any) -> bool:
     return False
 
 
-def _bracket_fast_disallowed(slug: str) -> bool:
-    for m in _BRACKET_FAST_RE.finditer(slug):
-        raw = _strip_quotes(m.group(1).strip())
-        if raw.lower() in YAML_FALSY:
-            continue
-        if is_yaml_true(raw):
-            return True
-        if raw:
-            return True
-    return False
+def _validate_bracket_syntax(slug: str) -> None:
+    depth = 0
+    for ch in slug:
+        if ch == "[":
+            if depth:
+                raise CheckError("malformed model bracket params")
+            depth = 1
+        elif ch == "]":
+            if not depth:
+                raise CheckError("malformed model bracket params")
+            depth = 0
+    if depth:
+        raise CheckError("malformed model bracket params")
+
+
+def _validate_bracket_segment(inner: str) -> None:
+    if not inner.strip():
+        raise CheckError("malformed model bracket params")
+    fast_count = 0
+    for chunk in inner.split(","):
+        piece = chunk.strip()
+        if not piece:
+            raise CheckError("malformed model bracket params")
+        if "=" not in piece:
+            raise CheckError("malformed model bracket params")
+        key_part, _, val_part = piece.partition("=")
+        key = _strip_quotes(key_part.strip()).strip().lower()
+        if key == "fast":
+            fast_count += 1
+            if fast_count > 1:
+                raise CheckError("duplicate model bracket fast param")
+            val = _strip_quotes(val_part.strip())
+            if val.lower() != "false":
+                raise CheckError("model bracket fast param must be false")
+
+
+def _validate_model_brackets(slug: str) -> None:
+    _validate_bracket_syntax(slug)
+    for match in _BRACKET_INNER_RE.finditer(slug):
+        _validate_bracket_segment(match.group(1))
 
 
 def _fast_token_in_slug(slug: str) -> bool:
-    base = re.sub(r"\[[^\]]*\]", "", slug)
+    base = _BRACKET_INNER_RE.sub("", slug)
     for part in _SLUG_TOKEN_SEP.split(base):
         if part and part.lower() == "fast":
             return True
     return False
 
 
-def model_slug_is_fast(slug: Any) -> bool:
-    if not isinstance(slug, str):
-        return False
-    text = _strip_quotes(slug).strip()
-    if not text:
-        return False
-    if _bracket_fast_disallowed(text):
-        return True
-    return _fast_token_in_slug(text)
+def validate_model_slug(slug: str) -> None:
+    _validate_model_brackets(slug)
+    if _fast_token_in_slug(slug):
+        raise CheckError("model slug contains fast")
 
 
 def walk(node: Any) -> None:
@@ -95,8 +123,8 @@ def walk(node: Any) -> None:
             key_s = str(key)
             if key_s == "fast" and is_yaml_true(val):
                 raise CheckError("fast: true is not allowed")
-            if key_s == "model" and model_slug_is_fast(val):
-                raise CheckError("model slug contains fast")
+            if key_s == "model" and isinstance(val, str):
+                validate_model_slug(_strip_quotes(val).strip())
             walk(val)
     elif isinstance(node, list):
         for item in node:
@@ -113,14 +141,20 @@ if yaml is not None:
         loader.flatten_mapping(node)
         mapping: dict[Any, Any] = {}
         for key_node, value_node in node.value:
-            key = loader.construct_object(key_node, deep=False)
-            if key in mapping:
-                raise yaml.constructor.ConstructorError(
-                    "while constructing a mapping",
-                    node.start_mark,
-                    f"duplicate key: {key!r}",
-                    key_node.start_mark,
-                )
+            try:
+                key = loader.construct_object(key_node, deep=False)
+            except TypeError as e:
+                raise YamlStructureError("yaml uses unsupported complex mapping keys") from e
+            try:
+                if key in mapping:
+                    raise yaml.constructor.ConstructorError(
+                        "while constructing a mapping",
+                        node.start_mark,
+                        f"duplicate key: {key!r}",
+                        key_node.start_mark,
+                    )
+            except TypeError as e:
+                raise YamlStructureError("yaml uses unsupported complex mapping keys") from e
             mapping[key] = loader.construct_object(value_node, deep=deep)
         return mapping
 
@@ -138,10 +172,14 @@ def check_text(raw: str) -> None:
         raise PyYAMLRequired(PYYAML_REQUIRED_MSG)
     try:
         data = yaml.load(raw, Loader=UniqueKeyLoader)
+    except YamlStructureError:
+        raise
     except yaml.constructor.ConstructorError as e:
         raise CheckError(f"invalid yaml: {e}") from e
     except yaml.YAMLError as e:
         raise CheckError(f"invalid yaml: {e}") from e
+    except TypeError as e:
+        raise YamlStructureError("yaml uses unsupported complex mapping keys") from e
     if data is not None:
         walk(data)
 
@@ -159,6 +197,9 @@ def main(argv: list[str] | None = None) -> int:
         check_text(path.read_text(encoding="utf-8"))
     except PyYAMLRequired as e:
         print(str(e), file=sys.stderr)
+        return 2
+    except YamlStructureError as e:
+        print(e.message, file=sys.stderr)
         return 2
     except CheckError as e:
         print(e.message, file=sys.stderr)

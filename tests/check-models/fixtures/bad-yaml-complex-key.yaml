@@ -1,0 +1,6 @@
+version: 1
+? [a, b]
+: fast: true
+roles:
+  planning:
+    model: grok-4.7

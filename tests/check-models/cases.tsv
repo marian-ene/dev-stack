@@ -32,3 +32,9 @@ bad-model-fast-prefix	1	fixtures/bad-model-fast-prefix.yaml	fast-grok token
 bad-duplicate-fast-keys	1	fixtures/bad-duplicate-fast-keys.yaml	duplicate fast keys
 valid-model-bracket-fast-false	0	fixtures/valid-model-bracket-fast-false.yaml	[fast=false]
 valid-model-breakfast-token	0	fixtures/valid-model-breakfast-token.yaml	breakfast-1 slug
+bad-model-bracket-multi-fast-true	1	fixtures/bad-model-bracket-multi-fast-true.yaml	reasoning+fast=true
+bad-model-bracket-fast-empty	1	fixtures/bad-model-bracket-fast-empty.yaml	fast= empty
+bad-model-bracket-fast-spaced-true	1	fixtures/bad-model-bracket-fast-spaced-true.yaml	spaced fast=TRUE
+bad-model-bracket-duplicate-fast	1	fixtures/bad-model-bracket-duplicate-fast.yaml	dup fast params
+valid-model-bracket-multi-fast-false	0	fixtures/valid-model-bracket-multi-fast-false.yaml	reasoning+fast=false
+bad-yaml-complex-key	2	fixtures/bad-yaml-complex-key.yaml	complex mapping key
