@@ -1,0 +1,10 @@
+version: 1
+panels:
+  no_runners:
+    - { reasoning: medium, model: grok-4.7 }
+    - { reasoning: high, model: composer-2.5 }
+    - { reasoning: medium, model: inherit-session }
+  no_judges:
+    - { reasoning: medium, model: grok-4.7 }
+  no_reviewers:
+    - { reasoning: high, model: composer-2.5 }

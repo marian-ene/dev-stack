@@ -1,0 +1,9 @@
+version: 1
+roles:
+  planning:
+    reasoning: high
+    model: grok-4.7
+panels:
+  no_runners:
+    - { reasoning: medium, model: composer-2.5 }
+    - { reasoning: medium, model: grok-4.7 }

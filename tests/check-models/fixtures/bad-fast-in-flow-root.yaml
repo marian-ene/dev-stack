@@ -1,0 +1,5 @@
+version: 1
+meta: { fast: true, note: config }
+roles:
+  planning:
+    model: grok-4.7
