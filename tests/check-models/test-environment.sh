@@ -45,8 +45,16 @@ _assert_exit_msg() {
 }
 
 if command -v python3 >/dev/null 2>&1; then
+  # Mock missing python3 without stripping coreutils from PATH (CI runners need /usr/bin).
   _assert_exit_msg env-no-python3 2 "python3 required" \
-    env -i HOME="${HOME:-/tmp}" PATH=/usr/sbin:/sbin /bin/bash "$checker" "$sample"
+    bash -c '
+      command() {
+        if [[ "$1" == "-v" && "$2" == python3 ]]; then return 1; fi
+        builtin command "$@"
+      }
+      export -f command
+      exec bash "$1" "$2"
+    ' _ "$checker" "$sample"
   _assert_exit_msg env-no-pyyaml 2 "PyYAML required" \
     python3 -I -S "$py_script" "$sample"
   _assert_exit_msg env-no-pyyaml-nested 2 "PyYAML required" \
