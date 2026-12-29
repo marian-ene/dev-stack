@@ -13,7 +13,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install PyYAML
-        run: pip install pyyaml
+      - name: Install dependencies
+        run: |
+          pip install pyyaml
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
       - name: Run check-models fixture suite
         run: ./tests/check-models/run-tests.sh
