@@ -12,6 +12,8 @@ This skill writes the cheap failing regression test for a bug. It is not `tdd-pl
 
 The failing test is required. Make the broken behavior executable before changing production code. Use the cheapest focused test that fails for this bug. Do not skip Red because the path is unclear, and do not reach for a broad harness, brittle mocks, slow end-to-end infrastructure, or large unrelated fixture churn.
 
+When `<meta>/.dev-stack/runtime.yaml` exists, use the configured model and reasoning for `roles.bug_fix`, or the assigned runner seat when executing a panel variant. Follow [model routing](../dev-stack-mode/models.md#role-routing).
+
 ## Workflow
 
 1. **Understand the bug.** Identify the intended behavior, current behavior, affected path, and smallest observable reproduction.

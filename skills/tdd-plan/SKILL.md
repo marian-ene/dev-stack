@@ -9,7 +9,9 @@ Keep application code, test files, and configuration read-only. This skill only 
 
 ## Runtime role
 
-Planning this cycle uses `roles.planning` when a delegate is spawned only to write the plan: reasoning `high`, and that role's non-fast model, with fast disabled. The later Red and Green edits belong to implement, which uses the code role (`feature_refactoring` or `bug_fix`), default reasoning `medium`. Do not use the code role's model for a judge or reviewer.
+When runtime.yaml exists, follow [model routing](../dev-stack-mode/models.md#role-routing) before starting this role; use the configured model and reasoning.
+
+Planning this cycle uses `roles.planning` when a delegate is spawned only to write the plan: the configured reasoning (default `high`) and non-fast model, with fast disabled. The later Red and Green edits belong to implement, which uses the code role (`feature_refactoring` or `bug_fix`), default reasoning `medium`. Do not use the code role's model for a judge or reviewer.
 
 ## Project brain and stories
 

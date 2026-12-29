@@ -1,14 +1,17 @@
 # Example output shape for <meta>/.dev-stack/runtime.yaml
 # Written by setup-dev-stack. Locked schema — do not add keys without updating setup-dev-stack.
 #
-# planning: grill, to-spec, to-tasks. Reasoning high.
+# Every role and every panel seat has independent model and reasoning settings.
+# planning: grill, to-spec, to-tasks. Default reasoning high.
 # brain: project-mapping and every brain page edit. Strong model (Sol or Opus). Not implement.
 # feature_refactoring, bug_fix, perf_issue: implement. Default reasoning stays medium.
 # Panel lists below are the L lists (3, 2, 3). Size takes the first N seats in each list.
 # S and M seats are non-Opus. Opus at most once, and only on no_reviewers[2] when size is L.
 # Judges and reviewers do not use a code-role model.
-# inherit-session means the current chat model. Setup stores the slug the operator types.
+# inherit-session means the original operator chat model. Setup stores the slug the operator types.
 # Never store a slug that contains fast. Spawn passes [fast=false]. See skills/dev-stack-mode/models.md.
+# For example, set roles.planning.model to your harness's GPT Astra slug and
+# roles.brain.model to its Sol slug.
 
 version: 1
 roles:

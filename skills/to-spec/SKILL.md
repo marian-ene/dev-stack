@@ -9,9 +9,11 @@ Synthesize the decisions already made into a spec another developer or agent can
 
 ## Runtime role
 
-When `<meta>/.dev-stack/runtime.yaml` exists, run under `roles.planning`: reasoning `high`, and that role's non-fast model. That model is the stronger planning model. Never use a `-fast` slug. Do not use `feature_refactoring`, `bug_fix`, or `perf_issue` for this skill.
+When runtime.yaml exists, follow [model routing](../dev-stack-mode/models.md#role-routing) before starting this role; use the configured model and reasoning.
 
-dev-stack-mode asks once whether to write this spec and the tasks. Skip this skill when the operator says no. On a feature, a written spec stays the contract for the medium implement model. When it is skipped, implement follows the grill agreement and this skill does not run.
+When `<meta>/.dev-stack/runtime.yaml` exists, run under `roles.planning`: the configured reasoning (default `high`) and non-fast model. Never use a `-fast` slug. Do not use `feature_refactoring`, `bug_fix`, or `perf_issue` for this skill.
+
+dev-stack-mode asks once whether to write this spec and the tasks. Skip this skill when the operator says no. On a feature, a written spec stays the contract for the configured implement model. When it is skipped, implement follows the grill agreement and this skill does not run.
 
 ## Project brain and stories
 

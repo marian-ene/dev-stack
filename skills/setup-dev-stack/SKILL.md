@@ -7,7 +7,7 @@ description: Configure dev-stack for a meta-workspace. Writes .dev-stack/runtime
 
 Writes at the meta root:
 
-- **`.dev-stack/runtime.yaml`** — planning, brain, code roles (implement stays medium), and the L panel lists (maximum seats)
+- **`.dev-stack/runtime.yaml`** — independent model and reasoning for each role and each individual L panel seat (maximum seats)
 - **`.dev-stack/git.yaml`** — per-repo trunk and release, shared branch/PR kinds
 - **`.dev-stack/project.yaml`** — points at `.dev-stack/brain/README.md` and `.dev-stack/brain/link-usage.json`. Does not create the brain.
 
@@ -50,30 +50,30 @@ Adapt the setup **budget** flow to **reasoning** only (`low` | `medium` | `high`
 
 **(a) Ask for a baseline for code roles and panels.** Prefer `AskQuestion`. Labels:
 
-- `medium` (fresh install default for implement; planning stays `high`)
-- `high` (raises code roles and panel seats; planning stays `high`)
-- `low` (lowers code roles and panel seats; planning stays `high`)
+- `medium` (fresh install default for implement; planning defaults to `high`)
+- `high` (raises code roles and panel seats; planning defaults to `high`)
+- `low` (lowers code roles and panel seats; planning defaults to `high`)
 
 Name the current code-role reasoning if the yaml already sets one.
 
 **(b) Apply it.** Build a working table from the Step 4 defaults. On re-run, keep any role or panel seat the operator previously set unless they choose to reset.
 
-- **`planning` and `brain` stay `high`** unless the operator changes that role in the confirm step. Do not pull them down to the baseline. `brain` stays a different model from implement.
+- **`planning` and `brain` default to `high`** on fresh setup; both may be customized independently. Do not pull them down to the baseline. `brain` stays a different model from implement.
 - Set each **code role** (`feature_refactoring`, `bug_fix`, `perf_issue`) to the baseline, or keep its prior value. The fresh default for implement is `medium`.
 - For **`judgment_prose`**, you may set reasoning one step below the baseline when baseline is `high`, if the operator agrees. Otherwise it follows the baseline. Fresh default is `medium`.
 - Each **panel** seat gets its own `reasoning`. Default all seats to the baseline unless customized. Fresh default is `medium`.
 
-**(c) Models.** Ask each question with who uses the model and why. Accept any non-empty string that does not contain `fast`. Reject a slug that contains `fast` and ask again. Do not validate it against a vendor API. Do not copy the implement model onto judges, reviewers, or `roles.brain`. Store the non-fast slug. Spawn later adds `[fast=false]`.
+**(c) Model and reasoning per role.** Show all 14 entries in a table with editable `model` and `reasoning` columns. Ask which entries to change. Allow an independent model and reasoning (`low`, `medium`, `high`) for each role and each indexed panel seat, even when other entries keep the baseline. Use the existing values on re-run. Accept any non-empty model string that does not contain `fast`, except Auto or default. Store the exact harness slug. Spawn later adds `[fast=false]`. Explain who uses each entry and why:
 
-1. **Planning.** Who: `grill-reqs`, `to-spec`, `to-tasks`. Why: they settle behavior and the contract before any code. Reasoning stays `high`. Default `inherit-session` if the operator names none.
-2. **Brain.** Who: `project-mapping` and every brain page write or edit. Why: those pages are the project's business logic and must not be written by the implement model. Ask for a strong model, Sol or Opus. The operator types the slug. Reasoning `high`. If they name the same string as implement, ask again.
-3. **Implement.** Who: `feature_refactoring`, `bug_fix`, `perf_issue`. Why: the spec or the grill agreement already holds the decisions, so this model writes code. Default reasoning `medium`. Default model `inherit-session`.
-4. **Judges.** Who: `no_judges`. Why: they pick among variants and must not use the implement model. S and M seats are non-Opus. Default `inherit-session` only when that is not the implement slug and not Opus.
-5. **Reviewers.** Who: `no_reviewers`. Why: they attack the winner and must not use the implement model. S and M seats are non-Opus. Opus is allowed on at most one seat, and only on `no_reviewers[2]` when size is L.
+1. **Planning.** Who: `grill-reqs`, `to-spec`, `to-tasks`. Why: they settle behavior and the contract before any code. Default reasoning `high` and model `inherit-session`.
+2. **Brain.** Who: `project-mapping` and every brain page write or edit. Why: those pages are the project's business logic. Default reasoning `high`; recommend a strong model (Sol or Opus) independent of implement.
+3. **Implement.** Who: `feature_refactoring`, `bug_fix`, `perf_issue`. Why: the spec or the grill agreement already holds the decisions, so these models write code. Ask for each role's model, offering the same slug for all as a shortcut. Default reasoning `medium`. Default model `inherit-session`.
+4. **Judgment and prose.** Who: `judgment_prose`. Why: investigation, standalone review, and non-brain prose. Default reasoning `medium` and model `inherit-session`.
+5. **Runners.** Who: `no_runners[0]`, `[1]`, `[2]`. Why: develop independent variants. Each may use the implement model; S and M seats remain non-Opus.
+6. **Judges.** Who: `no_judges[0]`, `[1]`. Why: they pick among variants and must not use the implement model. S and M seats are non-Opus.
+7. **Reviewers.** Who: `no_reviewers[0]`, `[1]`, `[2]`. Why: they attack the winner and must not use the implement model. Opus is allowed on at most one seat, and only on `no_reviewers[2]` when size is L.
 
-Runner seats may use the implement model. They stay non-Opus on S and M.
-
-**(d) Show and confirm.** Show planning, brain, each code role, and the L lists (3 runners, 2 judges, 3 reviewers) with `reasoning` and `model`. Say that size S, M, and L take the first 1, 2, or 3 runner seats, first 1 or 2 judge seats, and first 1, 2, or 3 reviewer seats. Ask accept as-is or change specific entries. Say that judges and reviewers are not the implementer. Say that every stored slug is non-fast and that a run spawns with `[fast=false]`.
+**(d) Show and confirm.** Show every role and each of the L panel seats with `reasoning` and `model`. Say that size S, M, and L take the first 1, 2, or 3 runner seats, first 1 or 2 judge seats, and first 1, 2, or 3 reviewer seats. Ask accept as-is or change specific entries. Validate model independence after resolving `inherit-session`. Say that every stored slug is non-fast and that a run spawns with `[fast=false]`.
 
 ## Step 3 — Validate
 

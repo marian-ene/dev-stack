@@ -11,6 +11,8 @@ This is the skill that edits application code, tests, and configuration required
 
 ## Runtime role
 
+When runtime.yaml exists, follow [model routing](../dev-stack-mode/models.md#role-routing) before starting this role; use the configured model and reasoning.
+
 Run under the playbook code role. Feature work uses `roles.feature_refactoring`. Bug work that reaches this skill uses `roles.bug_fix`. Default reasoning is `medium`. Do not use `roles.planning` for the edits. The code-review pass after the edits does not use this role's model. Use the non-fast slug and fast disabled. Never use a `-fast` model.
 
 This skill leaves verified changes in the working tree. In dev-stack-mode, the orchestrator handles the optional Shipping phase after implementation and review.
@@ -21,7 +23,7 @@ Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this 
 
 ## Establish scope
 
-1. Resolve the supplied task, spec, task index, issue reference, or grill agreement. Look in `<meta>/.dev-stack/stories/` for a named story. For an issue, use the repository's tracker workflow to read it and identify it by title. For a spec, read `tasks/README.md` in the same story folder if available. For a task, follow its links to the spec, acceptance criteria, and prerequisites. A single task scopes the work to that task. A spec or task index scopes it to the applicable task set. When dev-stack-mode skipped spec and tasks, the grill agreement is the contract. Follow that agreement. Do not write a spec or task file to replace it. On a feature, a written spec and tasks stay the contract for this medium model.
+1. Resolve the supplied task, spec, task index, issue reference, or grill agreement. Look in `<meta>/.dev-stack/stories/` for a named story. For an issue, use the repository's tracker workflow to read it and identify it by title. For a spec, read `tasks/README.md` in the same story folder if available. For a task, follow its links to the spec, acceptance criteria, and prerequisites. A single task scopes the work to that task. A spec or task index scopes it to the applicable task set. When dev-stack-mode skipped spec and tasks, the grill agreement is the contract. Follow that agreement. Do not write a spec or task file to replace it. On a feature, a written spec and tasks stay the contract for the configured implement model.
 2. Read the applicable repository instructions, linked architecture decisions and coding standards in the project brain, existing code, and tests. Capture the requested behavior, constraints, preserved behavior, and planned verification. Reuse the existing verification boundaries named by the spec or task. When choosing a routine boundary, use a supported entry point and the project's established tests.
 3. Record the starting revision and inspect the staged and unstaged diffs and relevant untracked files before editing. For any affected files with pre-existing edits, retain enough of their initial contents to identify your own changes in review. Preserve unrelated work. Work through ready tasks in dependency order. Treat a recorded prerequisite as satisfied when its required behavior is present and verified. Carry forward open decisions that block work, and continue independent tasks when possible.
 

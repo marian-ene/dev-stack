@@ -9,6 +9,8 @@ Review the proposed change in context with application code, tests, and configur
 
 ## Runtime role
 
+When runtime.yaml exists, follow [model routing](../dev-stack-mode/models.md#role-routing) before starting this role; use the configured model and reasoning.
+
 Do not use the implementer code role for this review (`feature_refactoring`, `bug_fix`, or `perf_issue`). Use a `panels.no_reviewers` entry when dev-stack-mode supplies one. Otherwise use `roles.judgment_prose`. `inherit-session` on a reviewer entry means the session model, not a copy of the code-role model. Spawn with that non-fast model and fast disabled. Never use a `-fast` slug.
 
 ## Project brain and stories

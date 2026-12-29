@@ -25,12 +25,14 @@ Delegates append during the run. The lead appends one `run` line, once, after th
 Before returning, append exactly one line:
 
 ```json
-{"kind":"delegate","role":"runner-1","model":"<actual model>","tokens_estimate":0}
+{"kind":"delegate","role":"runner-1","configured_model":"<resolved model>","model":"<actual model>","configured_reasoning":"medium","actual_reasoning":null,"tokens_estimate":0}
 ```
 
 Add `"tokens_reported"` only when the harness reported a number. Omit the key otherwise.
 
 `model` is the actual slug the harness reports for that delegate. Do not copy the configured `runtime.yaml` name. If the harness reports a `-fast` slug, write that slug.
+
+`configured_model` and `configured_reasoning` are the resolved settings passed at launch. `actual_reasoning` is the setting reported by the harness, or null when it is unavailable.
 
 `tokens_estimate` is always `(characters read + characters written) / 4`, rounded to the nearest integer, and at least 0. Count characters this delegate read and wrote. The estimate is required even when `tokens_reported` is present.
 

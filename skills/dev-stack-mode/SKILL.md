@@ -50,13 +50,14 @@ Read `<meta>/.dev-stack/runtime.yaml`. If it is missing, tell the operator to ru
 
 Also read `project.yaml` when it exists. `docs_index` is `.dev-stack/brain/README.md`. `journal` is `.dev-stack/brain/link-usage.json`.
 
-- **`roles.planning`** — grill, to-spec, to-tasks. Reasoning high.
-- **`roles.brain`** — project-mapping and every brain page write or edit. Strong model chosen at setup (Sol or Opus). Not the implement model.
+- **`roles.planning`** — grill, to-spec, to-tasks. Default reasoning high.
+- **`roles.brain`** — project-mapping and every brain page write or edit. Independent model and reasoning chosen at setup (Sol or Opus recommended).
 - **Code roles** `feature_refactoring`, `bug_fix`, `perf_issue` — implement. Default reasoning medium.
 - **`roles.judgment_prose`** — investigation and prose that is not a brain page.
 - **`panels.*`** — L lists (3 runners, 2 judges, 3 reviewers). Size takes the first N seats per [panels.md](panels.md).
+- Every role and panel seat has independent `model` and `reasoning` settings. Resolve and enforce them before performing that role's work, using [models.md](models.md). Lead-only instructions concern orchestration; substantive work uses its assigned role.
 
-`inherit-session` means the current chat model. It is not a copy of another role. Resolve it to that chat’s slug before spawn. If the slug is fast, stop and report.
+`inherit-session` means the original operator chat model. It is not a copy of another role or the model of the current delegate. Resolve it to that chat’s slug before spawn. If the slug is fast, stop and report.
 
 ## Lazy load
 

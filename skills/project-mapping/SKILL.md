@@ -9,7 +9,9 @@ Learn enough about the repository to give a developer or another agent a verifie
 
 ## Runtime role
 
-When `<meta>/.dev-stack/runtime.yaml` exists, every write or edit of a brain page runs under `roles.brain`: reasoning `high`, and that role's non-fast model (Sol or Opus, chosen at setup). Do not use `roles.planning` or a code role (`feature_refactoring`, `bug_fix`, `perf_issue`) for those writes. Never use a `-fast` slug.
+When runtime.yaml exists, follow [model routing](../dev-stack-mode/models.md#role-routing) before starting this role; use the configured model and reasoning.
+
+When `<meta>/.dev-stack/runtime.yaml` exists, every write or edit of a brain page runs under `roles.brain`: the configured reasoning (default `high`) and non-fast model (Sol or Opus, chosen at setup). Do not use `roles.planning` or a code role (`feature_refactoring`, `bug_fix`, `perf_issue`) for those writes. Never use a `-fast` slug.
 
 Two uses. Do not mix them.
 

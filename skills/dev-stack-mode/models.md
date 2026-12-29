@@ -2,6 +2,30 @@
 
 Read this file at run start, once. Every spawn, role, and panel seat follows it.
 
+## Role routing
+
+Every entry in `roles` and every individual seat in `panels` supplies its own `model` and `reasoning`. Existing version 1 files remain valid. The values in the runtime file override any default reasoning mentioned in a skill or playbook.
+
+| Work | Runtime role |
+|---|---|
+| Grill, spec, tasks, delegated TDD planning | `planning` |
+| Full-meta mapping and every brain page write or edit | `brain` |
+| `feature`, `refactor`, `visual_parity`, `figure_it_out` | `feature_refactoring` |
+| `bug` | `bug_fix` |
+| `perf` | `perf_issue` |
+| `investigation`, `judgment`, `prototype`, `trace_forensics`, `multi_phase_plan`, `code_review` (standalone) | `judgment_prose` |
+| `session_pickup` | `feature_refactoring` for product edits, otherwise `judgment_prose` |
+| `verification`, `shipping` | the current playbook's role |
+| Panel runners, judges and reviewers | their individual indexed seat in `panels` |
+
+Before each role's work, resolve its model and reasoning, including `inherit-session` against the original operator chat (never against a delegate). Announce the role and resolved settings. Apply this route to direct skill invocations with a runtime file too. Nested work follows its own role; for example, brain page edits during planning use `roles.brain`. Apply implementation fixes with the code role's settings; reviewers supply findings.
+
+Execute substantive phase work locally only if the current session's actual model and reasoning match the resolved settings. Otherwise run the phase in a dedicated delegate using those settings, or switch the session using a harness-supported mechanism and verify the resulting settings. Loading a skill or instructing the current model to behave like another model does not switch models. For a different model, delegation is required when the session cannot switch models, even for small tasks. Preserve the lead's orchestration, approval, and handoff responsibilities.
+
+For interactive grill or mapping, have the configured delegate formulate questions and evaluate answers; the lead relays those questions to the operator and returns the answers to the same phase. Do not have the lead independently settle decisions or rewrite phase artifacts with a different model. Pass the agreed context and artifact paths to the next phase. Before accepting work, check the actual model reported by the harness and the actual reasoning when exposed. If the harness cannot select the required model or reasoning, or reports a mismatch, report the limitation and stop that role's work; ask for an explicit configuration change before continuing. If actual reasoning is unreported, record it as unverified, never as the configured value.
+
+Use the resolved implementation model for the existing brain/judge/reviewer independence checks, including after resolving `inherit-session`. Review seats keep their panel restrictions. Standalone review uses `roles.judgment_prose`.
+
 ## Hard rule
 
 Never use a `-fast` model or fast mode. Never pass Auto, default, or an omitted model. Never inherit a parent model that can resolve to a fast variant.
@@ -12,9 +36,9 @@ A slug is fast when it contains `fast` (any case), or when a `fast` parameter is
 
 ## Spawn
 
-Resolve `inherit-session` to the current chat model slug first. If that slug is fast, stop and report.
+Resolve `inherit-session` to the original operator chat model slug first. If that slug is fast, stop and report.
 
-Pass the resolved non-fast slug on every Task, CreateAgent, or other subagent launch. Also pass fast disabled. Where the platform expects a string, use `"false"`. Where it expects bracket params, use `<slug>[fast=false]`. Where it expects `model_options`, set fast or speed off and do not set `"speed": "fast"`.
+Pass the resolved non-fast slug and reasoning on every Task, CreateAgent, or other subagent launch. Also pass fast disabled. Where the platform expects a string, use `"false"`. Where it expects bracket params, use `<slug>[fast=false]`. Where it expects `model_options`, set fast or speed off and do not set `"speed": "fast"`.
 
 Do not omit `model`. Do not pass a bare family name that the harness can rewrite to `-fast`.
 
@@ -30,4 +54,4 @@ At run start, after reading `runtime.yaml`, reject the file when any `model` val
 
 ## Report
 
-The actual model is the slug the harness reports for that seat, not the configured name. Telemetry, TOON, the close row, and the reply use that actual slug. Flag a mismatch when actual differs from configured, including a fast rewrite of a non-fast slug.
+The actual model is the slug the harness reports for that seat, not the configured name. Telemetry, TOON, the close row, and the reply use that actual slug. Report the configured reasoning and actual reasoning when the harness exposes it. Flag a mismatch when actual differs from configured, including a fast rewrite of a non-fast slug.

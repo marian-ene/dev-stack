@@ -35,7 +35,7 @@ Portable **skills and runtime config** for rigorous agent work in a **meta-works
 
    Setup writes three files at the meta root. No IDE-specific paths.
 
-   - **`.dev-stack/runtime.yaml`** — planning (grill, spec, tasks), brain (Sol or Opus, for page writes), code roles (implement stays medium), and the L panel lists (3 runners, 2 judges, 3 reviewers; size picks how many run). Judges and reviewers are not the implement model. Model slugs must not contain `fast`.
+   - **`.dev-stack/runtime.yaml`** — independent model and reasoning settings for planning, brain, code roles, and each L panel seat (3 runners, 2 judges, 3 reviewers; size picks how many run). Judges and reviewers are not the implement model. Model slugs must not contain `fast`.
    - **`.dev-stack/git.yaml`** — per-repo trunk, the release pattern, and the last known sprint. A story confirms that release before the branch is cut.
    - **`.dev-stack/project.yaml`** — points at `.dev-stack/brain/README.md` and the link journal. Setup does not create the brain. Stories, when a run writes them, go in `.dev-stack/stories/`. An existing `docs/brain/` may be read once. New pages are not written under `docs/`.
 
@@ -54,6 +54,22 @@ Portable **skills and runtime config** for rigorous agent work in a **meta-works
 ## Runtime file
 
 See `examples/runtime.yaml` and `examples/project.yaml` in this repo.
+
+### Choose the model and reasoning for each role
+
+Edit the relevant entries in `.dev-stack/runtime.yaml` or run `setup-dev-stack` again. For example, to plan with GPT Astra and update the brain with Sol, use the exact model slugs supplied by your harness:
+
+```yaml
+roles:
+  planning:
+    model: gpt-astra # replace with the harness's exact GPT Astra slug
+    reasoning: high
+  brain:
+    model: sol # replace with the harness's exact Sol slug
+    reasoning: high
+```
+
+Keep the other existing roles and panel entries. Each `feature_refactoring`, `bug_fix`, `perf_issue`, and `judgment_prose` role, and each individual runner, judge and reviewer, has its own `model` and `reasoning` (`low`, `medium`, `high`). Dev Stack delegates or switches to the selected settings when necessary; the harness must support selecting them. See the [model routing rules](skills/dev-stack-mode/models.md#role-routing).
 
 ## License
 
