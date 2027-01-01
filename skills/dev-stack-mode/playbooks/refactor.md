@@ -22,7 +22,9 @@ Copy the numbered steps below into the todo list in order.
 
 6. **Prove behavior unchanged** — Read **principle-prove-it-works** and apply it on the real artifact, not “it compiles.” For larger reshapes, run an equivalence check: a script that diffs old-vs-new outputs, a recorded baseline replayed against the new code, or a smoke run via the **control** skill on the matching surface users touch.
 
-7. **Review and confirm reader load** — Apply ../panels.md to review the integrated diff and proof, independently for significant risk. Read **principle-minimize-reader-load** and apply it. If the diff does not lower reader load somewhere, revert it. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook. Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
+7. **Review and confirm reader load** — Apply ../panels.md to review the integrated diff and proof, independently for significant risk. Read **principle-minimize-reader-load** and apply it. If the diff does not lower reader load somewhere, revert it.
+
+8. **Brain touch, if needed** — When `.dev-stack/brain/README.md` exists, map touched files and areas against that index and open the owning brain pages to verify whether any observed behavior, file layout, exports, or workflow steps became stale—do not skip by assumption. Invoke `../../project-mapping/SKILL.md` (story touch update) under `roles.brain` only if checked pages are stale; do not remap. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook. Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`, listing any touched brain pages in `brain_pages_touched`. This playbook is unfinished while that `run` line is missing.
 
 ## Reply
 

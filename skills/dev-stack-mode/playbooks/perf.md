@@ -25,7 +25,9 @@ Copy the numbered steps below into the todo list in order.
 
 4. **Parse and compare** — Parse and compare artifacts (logs, profiles, JSON exports, sqlite diffs, or your recorded metrics). Reuse the baseline criteria for the delta. “Inconclusive” or wrong-surface comparison is not a pass—say so explicitly.
 
-5. **Verify improvement** — Read **principle-prove-it-works** and apply it: the post-fix measurement must show the intended improvement on the same surface and workload as the baseline. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook. Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
+5. **Verify improvement** — Read **principle-prove-it-works** and apply it: the post-fix measurement must show the intended improvement on the same surface and workload as the baseline.
+
+6. **Brain touch, if needed** — When `.dev-stack/brain/README.md` exists, map touched files and areas against that index and open the owning brain pages to verify whether any observed behavior, file layout, exports, or workflow steps became stale—do not skip by assumption. Invoke `../../project-mapping/SKILL.md` (story touch update) under `roles.brain` only if checked pages are stale; do not remap. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook. Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`, listing any touched brain pages in `brain_pages_touched`. This playbook is unfinished while that `run` line is missing.
 
 ## Reply
 

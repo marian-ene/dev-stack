@@ -77,7 +77,7 @@ Also read `project.yaml` when it exists. `docs_index` is `.dev-stack/brain/READM
 
 ## Feature and bug chain
 
-Other playbooks do not run this chain. Consult the brain index only when relevant and reuse verified findings. They do not start full-meta mapping.
+Other playbooks do not run steps 1–6 of this chain; code-editing playbooks still run the brain-touch check in step 7 before closing telemetry and Shipping. Consult the brain index only when relevant and reuse verified findings. They do not start full-meta mapping.
 
 1. **Consult relevant brain pages.** Read the index once if present, choose only pages relevant to the work, and reuse verified findings. If no brain exists, work from source and tests.
 2. **Resolve requirements.** A complete issue, spec or agreed design is a valid implementation contract. Grill under roles.planning only for consequential gaps; do not reopen confirmed decisions.
@@ -85,7 +85,7 @@ Other playbooks do not run this chain. Consult the brain index only when relevan
 4. **Size before git actions.** Follow [panels.md](panels.md) and record size, risk, design certainty, selected phases and evidence in decisions.tsv. Keep the existing issue/spec as context; write context.md only when a compact handoff adds value. Record important decisions even when no spec is written.
 5. **Release, then branch.** A release is one sprint. Confirm `git.yaml` `release.last_known` with the operator and update `release.last_known` and `repos.<key>.current_release` for repos in scope. Then cut the branch only in repos the spec names, or the existing issue/agreement when the spec was skipped. Feature uses `kinds.feature`. A sprint bug uses `kinds.bugfix`. A production defect on trunk uses `kinds.hotfix`; ask once if unclear. Refactor and perf still use Git policy below, and they confirm the release before the cut.
 6. **Playbook.** Feature code role `feature_refactoring`. Bug code role `bug_fix`. Run only selected panel phases. Red then Green. Independent review follows the panel policy; do not repeat it. The leading session applies the fixes.
-7. **Brain touch, if needed.** Check whether verified behavior, contracts or decisions make existing pages stale. Invoke roles.brain only for affected content. Skip when no information changed; do not remap.
+7. **Brain touch, if needed.** When `.dev-stack/brain/README.md` exists, map touched files and areas against that index and open the owning brain pages to verify whether any observed behavior, file layout, exports, contracts, decisions, or workflow steps became stale. Do not skip by assumption. Invoke `../project-mapping/SKILL.md` (story touch update) under `roles.brain` only if checked pages are stale, and list touched pages in `brain_pages_touched` on the telemetry `run` line. Skip the write when checked pages still match; do not remap.
 8. **Shipping decision.** Follow [Shipping](#shipping). Append a `close` row with the Shipping outcome as the decision, configured vs actual model for the lead and each delegate as evidence, and match or mismatch as the result. Actual is the harness slug that ran. Append the telemetry `run` line before the final reply.
 
 ## Shipping
@@ -117,7 +117,7 @@ Investigation and judgment do not cut a branch unless the operator asks. Shippin
 
 ## Playbooks
 
-Match a primary file under `playbooks/`. Run its applicable steps; reuse completed evidence. Tell the operator the playbook name and the code role. When implementation is the primary playbook, apply the Shipping decision after it returns. Use one telemetry file for the run, including any Shipping phase.
+Match a primary file under `playbooks/`. Run its applicable steps; reuse completed evidence. Tell the operator the playbook name and the code role. Any code-editing playbook (`feature`, `bug`, `refactor`, `perf`, `visual-parity`, `figure-it-out`) runs the brain-touch check before closing telemetry and Shipping: when `.dev-stack/brain/README.md` exists, map touched files and areas against it, open the owning pages to verify whether observed behavior, file layout, exports, or workflow steps became stale (do not skip by assumption), and invoke `../project-mapping/SKILL.md` (story touch update) under `roles.brain` only for stale pages, listing them in `brain_pages_touched` on the telemetry `run` line; do not remap. When implementation is the primary playbook, apply the Shipping decision after it returns. Use one telemetry file for the run, including any Shipping phase.
 
 | Playbook | Code or runtime role | File |
 |----------|----------------------|------|
