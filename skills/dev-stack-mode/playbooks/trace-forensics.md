@@ -20,7 +20,7 @@ Copy the numbered steps below into the todo list in order.
 
 5. **Confirm when possible** — If you have a paired capture, diff before and after. Otherwise, mark the finding as the strongest hypothesis the artifact supports.
 
-6. **Hand off** — Route to **bug.md** or **perf.md** once the cause is known. Throughput checkpoint: `throughput checkpoint: n/a, read-only forensics`.
+6. **Hand off** — Route to **bug.md** or **perf.md** once the cause is known.
 
 Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
 

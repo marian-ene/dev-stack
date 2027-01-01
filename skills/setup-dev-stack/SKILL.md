@@ -39,7 +39,7 @@ If missing, stop: clone dev-stack into `./dev-stack/` or open the dev-stack repo
 Path: `<meta-root>/.dev-stack/runtime.yaml`
 
 - **`version: 1`:** treat `roles` and `panels` as current values on re-run.
-- **Missing file:** use the Step 4 defaults. `planning` and `brain` are reasoning `high`. Code roles (`feature_refactoring`, `bug_fix`, `perf_issue`) and `judgment_prose` are reasoning `medium`. Panel lists stay 3, 2, and 3 (L maximum).
+- **Missing file:** use the Step 4 defaults. `planning` and `brain` are reasoning `medium`. Code roles (`feature_refactoring`, `bug_fix`, `perf_issue`) and `judgment_prose` are reasoning `medium`. Panel lists stay 3, 2, and 3 (L maximum).
 - **Wrong version:** stop; archive the file before re-running.
 
 Drop any role or panel key not in Step 4. Add `planning` and `brain` when missing. There is no `hillclimb` and no `swarm_workers`. Re-running overwrites `runtime.yaml` and `git.yaml`. It does not delete `.dev-stack/brain/` or `.dev-stack/stories/`.
@@ -50,30 +50,30 @@ Adapt the setup **budget** flow to **reasoning** only (`low` | `medium` | `high`
 
 **(a) Ask for a baseline for code roles and panels.** Prefer `AskQuestion`. Labels:
 
-- `medium` (fresh install default for implement; planning defaults to `high`)
-- `high` (raises code roles and panel seats; planning defaults to `high`)
-- `low` (lowers code roles and panel seats; planning defaults to `high`)
+- `medium` (fresh install default for implement; planning defaults to `medium`)
+- `high` (raises code roles and panel seats; planning defaults to `medium`)
+- `low` (lowers code roles and panel seats; planning defaults to `medium`)
 
 Name the current code-role reasoning if the yaml already sets one.
 
 **(b) Apply it.** Build a working table from the Step 4 defaults. On re-run, keep any role or panel seat the operator previously set unless they choose to reset.
 
-- **`planning` and `brain` default to `high`** on fresh setup; both may be customized independently. Do not pull them down to the baseline. `brain` stays a different model from implement.
+- **`planning` and `brain` default to `medium`** on fresh setup; both may be customized independently. Keep their own configured values. `brain` stays a different model from implement.
 - Set each **code role** (`feature_refactoring`, `bug_fix`, `perf_issue`) to the baseline, or keep its prior value. The fresh default for implement is `medium`.
 - For **`judgment_prose`**, you may set reasoning one step below the baseline when baseline is `high`, if the operator agrees. Otherwise it follows the baseline. Fresh default is `medium`.
 - Each **panel** seat gets its own `reasoning`. Default all seats to the baseline unless customized. Fresh default is `medium`.
 
 **(c) Model and reasoning per role.** Show all 14 entries in a table with editable `model` and `reasoning` columns. Ask which entries to change. Allow an independent model and reasoning (`low`, `medium`, `high`) for each role and each indexed panel seat, even when other entries keep the baseline. Use the existing values on re-run. Accept any non-empty model string that does not contain `fast`, except Auto or default. Store the exact harness slug. Spawn later adds `[fast=false]`. Explain who uses each entry and why:
 
-1. **Planning.** Who: `grill-reqs`, `to-spec`, `to-tasks`. Why: they settle behavior and the contract before any code. Default reasoning `high` and model `inherit-session`.
-2. **Brain.** Who: `project-mapping` and every brain page write or edit. Why: those pages are the project's business logic. Default reasoning `high`; recommend a strong model (Sol or Opus) independent of implement.
-3. **Implement.** Who: `feature_refactoring`, `bug_fix`, `perf_issue`. Why: the spec or the grill agreement already holds the decisions, so these models write code. Ask for each role's model, offering the same slug for all as a shortcut. Default reasoning `medium`. Default model `inherit-session`.
+1. **Planning.** Who: `grill-reqs`, `to-spec`, `to-tasks`. Why: they settle behavior and the contract before any code. Default reasoning `medium` and model `inherit-session`.
+2. **Brain.** Who: `project-mapping` and every brain page write or edit. Why: those pages are the project's business logic. Default reasoning `medium`; recommend a strong model (Sol or Opus) independent of implement.
+3. **Implement.** Who: `feature_refactoring`, `bug_fix`, `perf_issue`. Why: the accepted issue, spec or agreement already holds the decisions, so these models write code. Ask for each role's model, offering the same slug for all as a shortcut. Default reasoning `medium`. Default model `inherit-session`.
 4. **Judgment and prose.** Who: `judgment_prose`. Why: investigation, standalone review, and non-brain prose. Default reasoning `medium` and model `inherit-session`.
 5. **Runners.** Who: `no_runners[0]`, `[1]`, `[2]`. Why: develop independent variants. Each may use the implement model; S and M seats remain non-Opus.
 6. **Judges.** Who: `no_judges[0]`, `[1]`. Why: they pick among variants and must not use the implement model. S and M seats are non-Opus.
 7. **Reviewers.** Who: `no_reviewers[0]`, `[1]`, `[2]`. Why: they attack the winner and must not use the implement model. Opus is allowed on at most one seat, and only on `no_reviewers[2]` when size is L.
 
-**(d) Show and confirm.** Show every role and each of the L panel seats with `reasoning` and `model`. Say that size S, M, and L take the first 1, 2, or 3 runner seats, first 1 or 2 judge seats, and first 1, 2, or 3 reviewer seats. Ask accept as-is or change specific entries. Validate model independence after resolving `inherit-session`. Say that every stored slug is non-fast and that a run spawns with `[fast=false]`.
+**(d) Show and confirm.** Show every role and each of the L panel seats with `reasoning` and `model`. Explain that S/M/L set ceilings and that settled designs skip runners/judges, with independent review required for significant risk. See panels.md. Reasoning may escalate for concrete difficulty per models.md. Ask accept as-is or change specific entries. Validate model independence after resolving `inherit-session`. Say that every stored slug is non-fast and that a run spawns with `[fast=false]`.
 
 ## Step 3 — Validate
 
@@ -87,10 +87,10 @@ Create `<meta-root>/.dev-stack/` if needed. Overwrite **`runtime.yaml`** idempot
 version: 1
 roles:
   planning:
-    reasoning: high
+    reasoning: medium
     model: <string>
   brain:
-    reasoning: high
+    reasoning: medium
     model: <sol-or-opus-slug>
   feature_refactoring:
     reasoning: <low|medium|high>

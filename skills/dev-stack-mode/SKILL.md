@@ -1,6 +1,6 @@
 ---
 name: dev-stack-mode
-description: Rigorous meta-workspace orchestrator. Feature and bug runs read the brain, grill, ask once about spec and tasks, size the task, confirm the release, then cut a branch only in the repos in scope. Shipping requires explicit opt-in.
+description: Rigorous meta-workspace orchestrator. Feature and bug runs reuse agreed requirements, consult relevant brain pages, size by risk and uncertainty, then confirm the release and cut scoped branches. Shipping requires explicit opt-in.
 disable-model-invocation: true
 ---
 
@@ -13,20 +13,21 @@ Use at the **meta root**. This folder’s absolute path is `<mode>`.
 | `dev-stack/skills/dev-stack-mode/SKILL.md` under the workspace | workspace root |
 | `skills/dev-stack-mode/SKILL.md` at the workspace root | workspace root |
 
-Read a skill when its phase starts, at most once. Do not preload the catalog.
+Read a skill when its phase starts, at most once per owner, only when needed. Reuse verified findings and excerpts; do not preload the catalog.
 
 ## Non-negotiables
 
 - Restate the goal and the smallest change that meets it, then proceed.
-- **Delegates.** First kickoff line: `Read <mode>/worker.md before anything else.` Second line: the telemetry file path from [telemetry.md](telemetry.md). Attach `<meta>/.dev-stack/stories/<id>/context.md`. Attach a SKILL.md, a playbook, or a brain page only when a concrete finding needs that file. Spawn with the seat’s non-fast model and fast disabled, per [models.md](models.md). Do not launch built-in explore or computer-use.
-- **Telemetry.** At the start, pick one new file under `<meta>/.dev-stack/telemetry/`. Read [telemetry.md](telemetry.md) once. Before the final reply, append the `run` line. A run without that line is not finished. Do not read the folder back.
+- **Simplicity.** Apply laziness-protocol to the solution and the workflow. Apply subtract-before-you-add when evolving existing structure. Reuse existing contracts, decisions, tests and mechanisms.
+- **Delegates.** Delegate only for distinct value or required role routing/review. Follow [panels.md](panels.md) for capacity and [models.md](models.md) for settings. First kickoff line: `Read <mode>/worker.md before anything else.` Second line: the telemetry path (or unavailable in pack-in-place). Include phase, stable delegate ID and resolved role settings. Pass a compact scoped brief or relevant excerpt of story context; attach only necessary files. Use isolated/empty-history spawn when supported.
+- **Telemetry.** At the start, pick one new file under `<meta>/.dev-stack/telemetry/`. Read [telemetry.md](telemetry.md) once. Record phase durations, launches, assignments and usage as phases finish. Before the final reply, append the `run` line (except pack-in-place). A telemetry-enabled run without that line is not finished. Do not read the folder back.
 - **Code.** Name the data shape first. Across a boundary, settle usage and types before implementation.
 - **Red then Green.** Every implementation writes a failing test, runs it, then makes the change that makes it pass. A feature loads `tdd-plan` and does not stop there. A bug loads `tdd`, and that cheap failing test is required. The two skills stay separate. Before Red, verify the test project path exists.
 - **Shipping is opt-in.** The lead runs [Shipping](#shipping) only with the operator's explicit approval for the work in scope. Implementation and review finish before commit, push, or PR.
 - **Prose.** Read `../unslop/SKILL.md` once before the reply the operator will read. Drafts the operator asked for use `../technical-writing/SKILL.md` once.
-- **Brain and stories** live under `<meta>/.dev-stack/`. Do not write them under `docs/` or inside the `dev-stack/` pack. If `docs/brain/README.md` exists, read it once.
-- **Judges and reviewers** never use a code-role model. Panel counts and the Opus rule are in [panels.md](panels.md).
-- **No fast models.** Never use a `-fast` slug or fast mode. Every spawn passes an explicit non-fast model and fast disabled (`"false"` where the platform expects a string). If that model is unavailable, stop and report. Do not fall back to fast. See [models.md](models.md).
+- **Brain and stories** live under `<meta>/.dev-stack/`. Do not write them under `docs/` or inside the `dev-stack/` pack. Use the legacy index only when the current index is absent.
+- **Judges and independent reviewers** never use a code-role model. Panel counts and the Opus rule are in [panels.md](panels.md).
+- **No fast models.** Follow the hard rule and spawn settings in [models.md](models.md).
 - **TOON** is only for agent-to-agent handoffs. See [toon.md](toon.md). Brain pages and specs stay prose.
 - A principle leaf is read when a step names it, once. Name the principle and the choice it changed. Cite only a leaf you read.
 
@@ -46,15 +47,15 @@ Meta: encode-lessons-in-structure.
 
 ## Runtime
 
-Read `<meta>/.dev-stack/runtime.yaml`. If it is missing, tell the operator to run **setup-dev-stack** and stop. Then apply [models.md](models.md): reject any `model` that contains `fast` or any `fast: true`. Run `../setup-dev-stack/scripts/check-models.sh` on that file when the script is present.
+Read `<meta>/.dev-stack/runtime.yaml`. If it is missing, tell the operator to run **setup-dev-stack** and stop. Apply the validation and routing in [models.md](models.md) once.
 
 Also read `project.yaml` when it exists. `docs_index` is `.dev-stack/brain/README.md`. `journal` is `.dev-stack/brain/link-usage.json`.
 
-- **`roles.planning`** — grill, to-spec, to-tasks. Default reasoning high.
+- **`roles.planning`** — grill, to-spec, to-tasks. Default reasoning medium; escalate for difficult decisions.
 - **`roles.brain`** — project-mapping and every brain page write or edit. Independent model and reasoning chosen at setup (Sol or Opus recommended).
 - **Code roles** `feature_refactoring`, `bug_fix`, `perf_issue` — implement. Default reasoning medium.
 - **`roles.judgment_prose`** — investigation and prose that is not a brain page.
-- **`panels.*`** — L lists (3 runners, 2 judges, 3 reviewers). Size takes the first N seats per [panels.md](panels.md).
+- **`panels.*`** — L lists (3 runners, 2 judges, 3 reviewers). Size sets ceilings; select only necessary seats per [panels.md](panels.md).
 - Every role and panel seat has independent `model` and `reasoning` settings. Resolve and enforce them before performing that role's work, using [models.md](models.md). Lead-only instructions concern orchestration; substantive work uses its assigned role.
 
 `inherit-session` means the original operator chat model. It is not a copy of another role or the model of the current delegate. Resolve it to that chat’s slug before spawn. If the slug is fast, stop and report.
@@ -64,8 +65,8 @@ Also read `project.yaml` when it exists. `docs_index` is `.dev-stack/brain/READM
 | Phase | Read once |
 |-------|-----------|
 | Run start | `telemetry.md`, `models.md` |
-| Grill | `../grill-reqs/SKILL.md` |
-| Spec, if the operator says yes | `../to-spec/SKILL.md` then `../to-tasks/SKILL.md` |
+| Grill, if material gaps remain | `../grill-reqs/SKILL.md` |
+| Spec/tasks, only when needed and approved | `../to-spec/SKILL.md` then `../to-tasks/SKILL.md` |
 | Panel | `panels.md` |
 | Feature implement | `../implement/SKILL.md`, which then reads `../tdd-plan/SKILL.md` |
 | Bug fix | `../tdd/SKILL.md` |
@@ -76,15 +77,15 @@ Also read `project.yaml` when it exists. `docs_index` is `.dev-stack/brain/READM
 
 ## Feature and bug chain
 
-Other playbooks do not run this chain. They read the brain index when it exists and do not start full-meta mapping.
+Other playbooks do not run this chain. Consult the brain index only when relevant and reuse verified findings. They do not start full-meta mapping.
 
-1. **Read the brain.** `<meta>/.dev-stack/brain/README.md`, or `docs/brain/README.md` once if that is all that exists. Do not create the brain. Full-meta mapping is a separate operator request and writes only under `.dev-stack/brain/` with `roles.brain`.
-2. **Grill.** `roles.planning`. One change. Code stays read-only. Page edits, if any, use `roles.brain`. Keep the agreement for implement when spec and tasks are skipped.
-3. **Spec and tasks, one ask.** Recommend yes on a feature, skip on a small bug. Yes writes `.dev-stack/stories/<id>/spec.md` and `tasks/` under `roles.planning`. Each task states proof: surface, what is real vs mocked, exact assertions. No writes under `docs/`.
-4. **Size, before any git action.** S, M, or L by [panels.md](panels.md). Append a `sizing` row to `.dev-stack/stories/<id>/decisions.tsv`: decision is S, M, or L, why is the signal that set it, evidence is the five signals. Write `context.md` once, under 150 lines.
-5. **Release, then branch.** A release is one sprint. Confirm `git.yaml` `release.last_known` with the operator and update `release.last_known` and `repos.<key>.current_release` for repos in scope. Then cut the branch only in repos the spec names, or the grill agreement when the spec was skipped. Feature uses `kinds.feature`. A sprint bug uses `kinds.bugfix`. A production defect on trunk uses `kinds.hotfix`; ask once if unclear. Refactor and perf still use Git policy below, and they confirm the release before the cut.
-6. **Playbook.** Feature code role `feature_refactoring`. Bug code role `bug_fix`. Panels follow the size. Red then Green. Code review uses a reviewer seat, not the code role. The leading session applies the fixes.
-7. **Brain touch.** `roles.brain`. Only pages this change touched. Do not remap.
+1. **Consult relevant brain pages.** Read the index once if present, choose only pages relevant to the work, and reuse verified findings. If no brain exists, work from source and tests.
+2. **Resolve requirements.** A complete issue, spec or agreed design is a valid implementation contract. Grill under roles.planning only for consequential gaps; do not reopen confirmed decisions.
+3. **Plan only what is missing.** Reuse acceptance criteria and verification boundaries. Ask once about spec/tasks only when a new artifact adds value. If requested and approved, write only missing information under the story. Record proof (surface, real vs mocked, assertions).
+4. **Size before git actions.** Follow [panels.md](panels.md) and record size, risk, design certainty, selected phases and evidence in decisions.tsv. Keep the existing issue/spec as context; write context.md only when a compact handoff adds value. Record important decisions even when no spec is written.
+5. **Release, then branch.** A release is one sprint. Confirm `git.yaml` `release.last_known` with the operator and update `release.last_known` and `repos.<key>.current_release` for repos in scope. Then cut the branch only in repos the spec names, or the existing issue/agreement when the spec was skipped. Feature uses `kinds.feature`. A sprint bug uses `kinds.bugfix`. A production defect on trunk uses `kinds.hotfix`; ask once if unclear. Refactor and perf still use Git policy below, and they confirm the release before the cut.
+6. **Playbook.** Feature code role `feature_refactoring`. Bug code role `bug_fix`. Run only selected panel phases. Red then Green. Independent review follows the panel policy; do not repeat it. The leading session applies the fixes.
+7. **Brain touch, if needed.** Check whether verified behavior, contracts or decisions make existing pages stale. Invoke roles.brain only for affected content. Skip when no information changed; do not remap.
 8. **Shipping decision.** Follow [Shipping](#shipping). Append a `close` row with the Shipping outcome as the decision, configured vs actual model for the lead and each delegate as evidence, and match or mismatch as the result. Actual is the harness slug that ran. Append the telemetry `run` line before the final reply.
 
 ## Shipping
@@ -103,7 +104,7 @@ An explicit Shipping-only request routes directly to `playbooks/shipping.md` for
 
 ## Git policy
 
-For refactor and perf, run this before the first edit. For feature and bug, run it only at chain step 5.
+For refactor and perf, apply the same adaptive sizing and run this before the first edit. For feature and bug, run it only at chain step 5.
 
 1. Read `<meta>/.dev-stack/git.yaml`. If missing, stop and ask for setup.
 2. Match the repo to a `repos` key. If ambiguous, ask once.
@@ -116,7 +117,7 @@ Investigation and judgment do not cut a branch unless the operator asks. Shippin
 
 ## Playbooks
 
-Match a primary file under `playbooks/`. Copy its steps, then run them. Tell the operator the playbook name and the code role. When implementation is the primary playbook, apply the Shipping decision after it returns. Use one telemetry file for the run, including any Shipping phase.
+Match a primary file under `playbooks/`. Run its applicable steps; reuse completed evidence. Tell the operator the playbook name and the code role. When implementation is the primary playbook, apply the Shipping decision after it returns. Use one telemetry file for the run, including any Shipping phase.
 
 | Playbook | Code or runtime role | File |
 |----------|----------------------|------|
@@ -142,4 +143,4 @@ One owner. One precise question. At most 6 read-only queries. Stop after 2 failu
 
 ## Reply
 
-Append this run's telemetry `run` line first. Do not send the reply while that line is missing. State what changed, the proof, and open risks. State configured vs actual model for the lead and each delegate. Actual is the harness slug that ran, not the configured name. Flag a mismatch. For a feature or bug, name `roles.planning`, `roles.brain`, the code role, and the size. Do not summarize `.dev-stack/telemetry/`.
+Append this run's telemetry `run` line first when a telemetry path exists. State what changed, the proof, and open risks. State configured vs actual model for the lead and each delegate. Actual is the harness slug that ran, not the configured name. Flag a mismatch. For a feature or bug, name roles actually used, the size, selected phases and significant omissions. Do not summarize `.dev-stack/telemetry/`.

@@ -11,11 +11,11 @@ Review the proposed change in context with application code, tests, and configur
 
 When runtime.yaml exists, follow [model routing](../dev-stack-mode/models.md#role-routing) before starting this role; use the configured model and reasoning.
 
-Do not use the implementer code role for this review (`feature_refactoring`, `bug_fix`, or `perf_issue`). Use a `panels.no_reviewers` entry when dev-stack-mode supplies one. Otherwise use `roles.judgment_prose`. `inherit-session` on a reviewer entry means the session model, not a copy of the code-role model. Spawn with that non-fast model and fast disabled. Never use a `-fast` slug.
+For independent review, do not use the implementer code role (`feature_refactoring`, `bug_fix`, or `perf_issue`). When dev-stack-mode explicitly selects low-risk self-review, the implementation role can apply this checklist locally. For independent review use a `panels.no_reviewers` entry when dev-stack-mode supplies one. Otherwise use `roles.judgment_prose`. `inherit-session` on a reviewer entry means the session model, not a copy of the code-role model. Spawn with that non-fast model and fast disabled. Never use a `-fast` slug.
 
 ## Project brain and stories
 
-Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. Read `<meta>/.dev-stack/project.yaml` when it exists and open `docs_index` (`.dev-stack/brain/README.md`). If that index is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. For a named story, look in `<meta>/.dev-stack/stories/`. Do not write review notes inside the pack or under `docs/`.
+Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. Read `<meta>/.dev-stack/project.yaml` when it exists and reuse supplied brain findings or open `docs_index` if needed (`.dev-stack/brain/README.md`). If that index is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. For a named story, look in `<meta>/.dev-stack/stories/`. Do not write review notes inside the pack or under `docs/`.
 
 ## Establish the diff and sources
 

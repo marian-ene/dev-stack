@@ -11,11 +11,11 @@ Keep application code, test files, and configuration read-only. This skill only 
 
 When runtime.yaml exists, follow [model routing](../dev-stack-mode/models.md#role-routing) before starting this role; use the configured model and reasoning.
 
-Planning this cycle uses `roles.planning` when a delegate is spawned only to write the plan: the configured reasoning (default `high`) and non-fast model, with fast disabled. The later Red and Green edits belong to implement, which uses the code role (`feature_refactoring` or `bug_fix`), default reasoning `medium`. Do not use the code role's model for a judge or reviewer.
+Inline test selection uses the code role; standalone or delegated planning uses `roles.planning`: the configured reasoning (default `medium`) and non-fast model, with fast disabled. The later Red and Green edits belong to implement, which uses the code role (`feature_refactoring` or `bug_fix`), default reasoning `medium`. Do not use the code role's model for a judge or reviewer.
 
 ## Project brain and stories
 
-Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. Read `<meta>/.dev-stack/project.yaml` when it exists and open `docs_index` (`.dev-stack/brain/README.md`). If that index is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. Write a standalone plan under `<meta>/.dev-stack/stories/`, never under `docs/` and never inside the pack.
+Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. Read `<meta>/.dev-stack/project.yaml` when it exists and reuse supplied brain findings or open `docs_index` if needed (`.dev-stack/brain/README.md`). If that index is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. Write a standalone plan under `<meta>/.dev-stack/stories/`, never under `docs/` and never inside the pack.
 
 Read the acceptance criteria in the relevant `<meta>/.dev-stack/stories/` spec or task, or use the supplied bug report. Read applicable project instructions, verification guidance in the project brain, and nearby code and tests. Prepare one Red–Green cycle per observable behavior for the implementer.
 

@@ -11,12 +11,12 @@ Learn enough about the repository to give a developer or another agent a verifie
 
 When runtime.yaml exists, follow [model routing](../dev-stack-mode/models.md#role-routing) before starting this role; use the configured model and reasoning.
 
-When `<meta>/.dev-stack/runtime.yaml` exists, every write or edit of a brain page runs under `roles.brain`: the configured reasoning (default `high`) and non-fast model (Sol or Opus, chosen at setup). Do not use `roles.planning` or a code role (`feature_refactoring`, `bug_fix`, `perf_issue`) for those writes. Never use a `-fast` slug.
+When `<meta>/.dev-stack/runtime.yaml` exists, every write or edit of a brain page runs under `roles.brain`: the configured reasoning (default `medium`) and non-fast model (Sol or Opus, chosen at setup). Do not use `roles.planning` or a code role (`feature_refactoring`, `bug_fix`, `perf_issue`) for those writes. Never use a `-fast` slug.
 
 Two uses. Do not mix them.
 
 - **Full-meta mode.** The operator starts it on purpose (a direct request to map the meta folder, the project, or the whole brain). It is not part of a feature or bug story.
-- **Story touch update.** dev-stack-mode calls this skill only at the end of a feature or bug, and only to update pages that change touched. The story itself does not build the brain. That call does not write a telemetry file. The mode run lists the pages.
+- **Story touch update.** dev-stack-mode calls this skill only when an existing page needs a substantive update after a change. The story itself does not build the brain. That call does not write a telemetry file. The mode run lists the pages.
 
 ## Telemetry
 
@@ -56,7 +56,7 @@ A named component or flow is not full-meta mode. It narrows the scope to that co
 
 ## Story touch update
 
-A feature or bug run does not build the brain. It reads `<meta>/.dev-stack/brain/README.md` when that index exists. If that file is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. At the end, dev-stack-mode may ask for a touch update: limit the pass to the pages that change edited and the code that change edited. Write those updates only under `<meta>/.dev-stack/brain/`. Do not interview. Do not open a repository-wide pass. Do not create the index or fill in unmapped areas. If the brain has no page for the change, say so and leave the brain unbuilt.
+A feature or bug run does not build the brain. It reads `<meta>/.dev-stack/brain/README.md` when that index exists. If that file is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. At the end, dev-stack-mode may ask for a touch update: reuse the verified change summary and affected existing pages; consult only sources required to validate the update. Skip invocation altogether if no existing information changed. Write those updates only under `<meta>/.dev-stack/brain/`. Do not interview. Do not open a repository-wide pass. Do not create the index or fill in unmapped areas. If the brain has no page for the change, say so and leave the brain unbuilt.
 
 ## Choose the scope
 

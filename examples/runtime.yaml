@@ -2,10 +2,10 @@
 # Written by setup-dev-stack. Locked schema — do not add keys without updating setup-dev-stack.
 #
 # Every role and every panel seat has independent model and reasoning settings.
-# planning: grill, to-spec, to-tasks. Default reasoning high.
+# planning: grill, to-spec, to-tasks. Default reasoning medium.
 # brain: project-mapping and every brain page edit. Strong model (Sol or Opus). Not implement.
 # feature_refactoring, bug_fix, perf_issue: implement. Default reasoning stays medium.
-# Panel lists below are the L lists (3, 2, 3). Size takes the first N seats in each list.
+# Panel lists below are the L lists (3, 2, 3). Size sets ceilings; select only needed seats per panels.md.
 # S and M seats are non-Opus. Opus at most once, and only on no_reviewers[2] when size is L.
 # Judges and reviewers do not use a code-role model.
 # inherit-session means the original operator chat model. Setup stores the slug the operator types.
@@ -16,10 +16,10 @@
 version: 1
 roles:
   planning:
-    reasoning: high
+    reasoning: medium
     model: inherit-session
   brain:
-    reasoning: high
+    reasoning: medium
     model: sol
   feature_refactoring:
     reasoning: medium

@@ -12,13 +12,11 @@ Copy the numbered steps below into the todo list in order.
 
 1. **Frame the decision** — Restate what must be decided, the constraints, and what “good” looks like. If the ask is vague, narrow it with one clarifying question only when you cannot proceed otherwise.
 
-2. **Throughput checkpoint** — One line only: `throughput checkpoint: n/a, judgment only`.
+2. **Enumerate options (panel)** — Size the decision and select only useful panel phases and seats per `../panels.md`: each selected runner in `panels.no_runners` develops a distinct viable option (including “do nothing” or “defer”) with tradeoffs; lead picks a frontrunner with reasons; selected judges in `panels.no_judges` compare using **only** their panel models; selected reviewers in `panels.no_reviewers` hunt holes. Spawn each seat with that seat’s non-fast model and fast disabled. Read **principle-experience-first** for product tradeoffs and **principle-attack-the-premise** when every option shares a hidden premise.
 
-3. **Enumerate options (panel)** — Run **runners → judges → reviewers** per `../panels.md`: each runner in `panels.no_runners` develops a distinct viable option (including “do nothing” or “defer”) with tradeoffs; lead picks a frontrunner with reasons; judges in `panels.no_judges` compare using **only** their panel models; reviewers in `panels.no_reviewers` hunt holes. Spawn each seat with that seat’s non-fast model and fast disabled. Read **principle-experience-first** for product tradeoffs and **principle-attack-the-premise** when every option shares a hidden premise.
+3. **Recommend** — Synthesize the available evidence into one option table and **name one recommendation** with reasons and evidence. State what you would reject and why. If the premise of the question is wrong, say so plainly. Report panel models and reviewer flags per dev-stack-mode Panel reporting.
 
-4. **Recommend** — Synthesize the panel into one option table and **name one recommendation** with reasons and evidence. State what you would reject and why. If the premise of the question is wrong, say so plainly. Report panel models and reviewer flags per dev-stack-mode Panel reporting.
-
-5. **Stop** — Deliver the recommendation. Do not implement until the operator explicitly continues on a code playbook. **Stop here.** Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
+4. **Stop** — Deliver the recommendation. Do not implement until the operator explicitly continues on a code playbook. **Stop here.** Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
 
 ## Reply
 

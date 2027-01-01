@@ -11,13 +11,13 @@ Synthesize the decisions already made into a spec another developer or agent can
 
 When runtime.yaml exists, follow [model routing](../dev-stack-mode/models.md#role-routing) before starting this role; use the configured model and reasoning.
 
-When `<meta>/.dev-stack/runtime.yaml` exists, run under `roles.planning`: the configured reasoning (default `high`) and non-fast model. Never use a `-fast` slug. Do not use `feature_refactoring`, `bug_fix`, or `perf_issue` for this skill.
+When `<meta>/.dev-stack/runtime.yaml` exists, run under `roles.planning`: the configured reasoning (default `medium`) and non-fast model. Never use a `-fast` slug. Do not use `feature_refactoring`, `bug_fix`, or `perf_issue` for this skill.
 
 dev-stack-mode asks once whether to write this spec and the tasks. Skip this skill when the operator says no. On a feature, a written spec stays the contract for the configured implement model. When it is skipped, implement follows the grill agreement and this skill does not run.
 
 ## Project brain and stories
 
-Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. Read `<meta>/.dev-stack/project.yaml` when it exists and open `docs_index` (`.dev-stack/brain/README.md`). If that index is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. Write the spec at `<meta>/.dev-stack/stories/<spec-name>/spec.md`, never under `docs/` and never inside the pack. In pack-in-place, do not create `.dev-stack/stories/` in the pack. Do not copy pages from another repository. A path the developer supplies must still stay under `<meta>/.dev-stack/`.
+Resolve `<meta>` as the parent of the `dev-stack/` directory that contains this skill. Read `<meta>/.dev-stack/project.yaml` when it exists and reuse supplied brain findings or open `docs_index` if needed (`.dev-stack/brain/README.md`). If that index is missing and `<meta>/docs/brain/README.md` exists, read the old index once and do not write to it. Write the spec at `<meta>/.dev-stack/stories/<spec-name>/spec.md`, never under `docs/` and never inside the pack. In pack-in-place, do not create `.dev-stack/stories/` in the pack. Do not copy pages from another repository. A path the developer supplies must still stay under `<meta>/.dev-stack/`.
 
 ## Gather the decisions
 
