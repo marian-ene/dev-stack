@@ -14,7 +14,7 @@ Copy the numbered steps below into the todo list in order.
 
 2. **Name the missing structure** — Read **principle-model-the-domain** and apply it. Boring code stays when the shape is already clear and local. The reshape must delete branches or invalid states, not add indirection.
 
-3. **Name the target shape (panel)** — Read **principle-foundational-thinking**, **principle-redesign-from-first-principles**, and **architect** when the target crosses a boundary. Run **runners → judges → reviewers** per `../panels.md`: each runner in `panels.no_runners` proposes a distinct target layout, types, and call graph; lead picks; judges in `panels.no_judges` compare; reviewers in `panels.no_reviewers` hole-check behavior-preservation and blast radius. Spawn each seat with that seat’s non-fast model and fast disabled. **Record the target shape** before moves.
+3. **Name the target shape** — Reuse known architecture; read architect for unsettled boundaries and apply only selected design phases from ../panels.md. Record the target shape.
 
 4. **Subtract before you add** — Delete dead code, collapse one-caller wrappers, drop redundant validators, and remove orphan references before introducing the new shape. Read **principle-subtract-before-you-add** and **principle-laziness-protocol** and apply them. A speculative cleanup that “might help” gets reverted.
 
@@ -22,7 +22,7 @@ Copy the numbered steps below into the todo list in order.
 
 6. **Prove behavior unchanged** — Read **principle-prove-it-works** and apply it on the real artifact, not “it compiles.” For larger reshapes, run an equivalence check: a script that diffs old-vs-new outputs, a recorded baseline replayed against the new code, or a smoke run via the **control** skill on the matching surface users touch.
 
-7. **Confirm reader load** — Read **principle-minimize-reader-load** and apply it. If the diff does not lower reader load somewhere, revert it. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook. Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
+7. **Review and confirm reader load** — Apply ../panels.md to review the integrated diff and proof, independently for significant risk. Read **principle-minimize-reader-load** and apply it. If the diff does not lower reader load somewhere, revert it. **Stop here.** Report proof; leave working tree changes unstaged or staged only if the operator asked—still no commit, push, or PR from this playbook. Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
 
 ## Reply
 

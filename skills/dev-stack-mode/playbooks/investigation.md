@@ -10,11 +10,9 @@ Copy the numbered steps below into the todo list in order.
 
 1. **Trace the question** — Trace the code, config, and runtime paths the question is about. For structure, flow, placement, and “how does this work” questions, read the **how** skill and apply it. For motivation questions, read the **why** skill and apply it. When the operator supplied an existing profiling or trace artifact (cpuprofile, trace, spindump, heap snapshot), stop and route to **trace-forensics.md** instead of guessing from source alone.
 
-2. **Throughput checkpoint** — One line only: `throughput checkpoint: n/a, read-only investigation`.
+2. **Produce the answer** — Write the investigation output with evidence for cause and mechanism. Use **Overview**, **Key concepts**, **How it works**, **Where things live**, and **Gotchas** when explaining a system. For a decision between alternatives, use a tradeoffs table and a recommendation. Cite paths, symbols, and observations; label guesses.
 
-3. **Produce the answer** — Write the investigation output with evidence for cause and mechanism. Use **Overview**, **Key concepts**, **How it works**, **Where things live**, and **Gotchas** when explaining a system. For a decision between alternatives, use a tradeoffs table and a recommendation. Cite paths, symbols, and observations; label guesses.
-
-4. **Finish** — Read the **unslop** skill and apply it to the investigation output. Lead with the conclusion the operator asked for. For “are we sure?” questions, state your judgment with reasons and push back if the premise is wrong. **Stop here**—no follow-on implementation in this playbook. Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
+3. **Finish** — Read the **unslop** skill and apply it to the investigation output. Lead with the conclusion the operator asked for. For “are we sure?” questions, state your judgment with reasons and push back if the premise is wrong. **Stop here**—no follow-on implementation in this playbook. Telemetry: the lead writes this run's one file before the final reply, per `../telemetry.md`. This playbook is unfinished while that `run` line is missing.
 
 ## Reply
 

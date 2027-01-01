@@ -11,8 +11,8 @@ When evolving a system, remove complexity first, then build. Default to subtract
 Make simplification a continual investment. Leave the design slightly simpler and more capable behind the same or smaller surface than you found it.
 
 - Sequence removal before construction
-- Cut before you polish (get to the minimum before investing in quality)
+- Remove redundant steps, rules and documentation when the remaining path preserves the required outcome
 - Design for observed usage, not speculative edge cases
 - No speculative validators, parsers, or guards beyond what the spec demands
-- Simplify prompts (remove redundant instructions, excessive templates)
+- Apply laziness-protocol for deciding the smallest remaining change
 - When a reference has no novel content, delete it rather than leaving a stub

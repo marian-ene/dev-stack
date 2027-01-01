@@ -11,9 +11,9 @@ Interview the developer about the requirements for one change until its behavior
 
 When runtime.yaml exists, follow [model routing](../dev-stack-mode/models.md#role-routing) before starting this role; use the configured model and reasoning.
 
-When `<meta>/.dev-stack/runtime.yaml` exists, this interview runs under `roles.planning`: the configured reasoning (default `high`) and non-fast model. Do not use a code role. Never use a `-fast` slug. Any write or edit of a brain page uses `roles.brain`, not `roles.planning` and not the implement model.
+When `<meta>/.dev-stack/runtime.yaml` exists, this interview runs under `roles.planning`: the configured reasoning (default `medium`) and non-fast model. Do not use a code role. Never use a `-fast` slug. Any write or edit of a brain page uses `roles.brain`, not `roles.planning` and not the implement model.
 
-dev-stack-mode runs this skill after reading the brain and before the optional spec, for one change. The story does not build the brain. If the operator skips spec and tasks, the agreement from this skill is what implement follows. A direct invocation uses the same role.
+dev-stack-mode runs this skill only for unresolved material requirements before any needed spec, for one change. The story does not build the brain. If the operator skips spec and tasks, the agreement from this skill is what implement follows. A direct invocation uses the same role.
 
 ## Where the brain lives
 
